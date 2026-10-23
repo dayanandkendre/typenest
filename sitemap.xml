@@ -24,12 +24,6 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://typenest.in/leaderboard.html</loc>
-    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
     <loc>https://typenest.in/blog.html</loc>
     <lastmod>2026-09-11T16:00:00+00:00</lastmod>
     <changefreq>daily</changefreq>
@@ -46,43 +40,13 @@
        2. PRACTICE & LEARN HUBS (HIGH PRIORITY)
   ========================================= -->
   <url>
-    <loc>https://typenest.in/learn/learn.html</loc>
-    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://typenest.in/learn/toprow.html</loc>
-    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://typenest.in/learn/bottomrow.html</loc>
-    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://typenest.in/learn/words.html</loc>
-    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://typenest.in/learn/numbers.html</loc>
-    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://typenest.in/learn/advanced.html</loc>
-    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
     <loc>https://typenest.in/vocab/index.html</loc>
+    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://typenest.in/curriculum/index.html</loc>
     <lastmod>2026-09-11T16:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -110,12 +74,6 @@
   </url>
   <url>
     <loc>https://typenest.in/advanced-typing.html</loc>
-    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://typenest.in/certificate.html</loc>
     <lastmod>2026-09-11T16:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
@@ -295,12 +253,6 @@
     <lastmod>2026-09-11T16:00:00+00:00</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://typenest.in/profile.html</loc>
-    <lastmod>2026-09-11T16:00:00+00:00</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.30</priority>
   </url>
   <url>
     <loc>https://typenest.in/privacy.html</loc>

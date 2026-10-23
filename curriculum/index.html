@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <title>Curriculum - 100-Level Touch Typing Path | TypeNest Academy</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/curriculum-matrix.css">
+  <script src="/assets/js/layout.js" defer></script>
+</head>
+<body>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+
+<div id="tn-header"></div>
+
+<main class="wrap">
+  <!-- Top Navigation Bar with Exit & Home Button -->
+  <div class="flex items-center justify-between gap-4 py-3 px-1 mb-4 border-b border-slate-800">
+    <div class="flex items-center gap-2">
+      <a href="/index.html" class="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-2 transition border border-slate-700 shadow-sm" title="Go back to TypeNest Home">
+        <i class="fa-solid fa-arrow-left text-indigo-400"></i>
+        <span>Back to Home</span>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a href="/arcade/index.html" class="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/20 text-xs font-semibold flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-gamepad"></i>
+        <span class="hidden sm:inline">Arcade</span>
+      </a>
+      <a href="/learn/learn.html" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-bullseye"></i>
+        <span class="hidden sm:inline">Drills</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Header Section -->
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">100-Level Touch Typing Path</h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1">Master keyboard ergonomics from Home Row to Elite Speed</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span id="cnt" class="text-xs font-mono text-indigo-400 font-bold bg-indigo-500/10 px-3 py-1.5 rounded-xl border border-indigo-500/20">0 / 100 cleared</span>
+      <button id="reset" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-semibold flex items-center gap-1.5 transition" title="Clear all progress">
+        <i class="fa-solid fa-rotate-right"></i>
+        <span class="hidden sm:inline">Reset</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Progress Bar Container -->
+  <div class="w-full bg-slate-800/80 rounded-full h-2.5 mb-6 overflow-hidden border border-slate-700">
+    <div id="bar" class="bg-gradient-to-r from-indigo-500 to-sky-400 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+  </div>
+
+  <!-- Chapters Filter Tabs -->
+  <div class="tabs flex flex-wrap gap-2 mb-6" id="tabs"></div>
+
+  <!-- Multi-Column Grid Matrix -->
+  <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+</main>
+
+<script src="js/curriculum-data.js"></script>
+<script src="js/learn-engine.js"></script>
+<footer id="tn-static-footer" class="border-t border-slate-800 bg-[#0f172a] px-4 py-6 text-xs text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"><span>&copy; 2026 TypeNest Academy</span><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/faq.html">FAQ</a><a href="/blog.html">Guides</a></footer>
+</body>
+</html>
