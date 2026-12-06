@@ -20,16 +20,17 @@ button{font:900 1rem Orbitron;color:#fff;background:#f43f5e;border:0;border-radi
 #inp{position:fixed;opacity:0;left:0;top:0;width:1px;height:1px}
 .mu{cursor:pointer;background:none;border:1px solid rgba(148,163,184,.3);box-shadow:none;padding:6px 12px;font:700 .8rem Rajdhani}
 .shk{animation:sh .3s}@keyframes sh{25%{transform:translate(-8px,3px)}75%{transform:translate(8px,-3px)}}
-</style></head><body>
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+</style>  <link rel="canonical" href="https://typenest.in/arcade/space-typer/">
+</head><body>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 <canvas id="c"></canvas>
-<div id="hud"><a href="../index.html" title="Back">←</a>
+<div id="hud"><a href="/arcade/" title="Back">←</a>
 <div class="st"><small>WAVE</small><b id="w">1</b></div><div class="st"><small>ACC</small><b id="a">100%</b></div>
 <div class="st"><small>SCORE</small><b id="s">0</b></div><div class="st" id="hp">♥♥♥</div><button class="mu" id="mu">SOUND</button></div>
 <div id="bar">Type the first letter of an alien to lock on and fire.</div>
-<input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-<div class="ov" id="ov"><div class="md"><h1>SPACE TYPER</h1><p id="m">Alien ships are descending. Type their words to destroy them before they reach your shield. Every 5th wave brings a Mothership.</p><button id="go">LAUNCH</button><p><a href="../index.html" style="color:#38bdf8">Back to arcade</a></p></div></div>
+<input id="inp" aria-label="Type the approaching word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<div class="ov" id="ov"><div class="md"><h1>SPACE TYPER</h1><p id="m">Alien ships are descending. Type their words to destroy them before they reach your shield. Every 5th wave brings a Mothership.</p><button id="go">LAUNCH</button><p><a href="/arcade/" style="color:#38bdf8">Back to arcade</a></p></div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d'),inp=$('inp');
@@ -113,6 +114,6 @@ addEventListener('pointerdown',()=>run&&inp.focus());
 $('go').onclick=start;draw();
 })();
 </script>
-<script>const s=document.createElement('script');s.src='/assets/js/layout.js';s.defer=true;document.head.appendChild(s)</script>
+<script type="module" src="/assets/js/layout.js"></script>
 <footer id="tn-static-footer" class="border-t border-slate-800 bg-[#0f172a] px-4 py-6 text-xs text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"><span>&copy; 2026 TypeNest Academy</span><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/faq.html">FAQ</a><a href="/blog.html">Guides</a></footer>
 </body></html>

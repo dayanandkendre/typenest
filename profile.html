@@ -19,9 +19,10 @@
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
   </style>
+  <meta name="robots" content="noindex, follow">
 </head>
 <body class="bg-[#0b0f19] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 
   <!-- Main Profile Container -->
@@ -30,21 +31,21 @@
     <!-- Profile Hero Card -->
     <div class="bg-[#111827]/80 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       
-      <div class="flex items-center gap-5">
+      <div class="flex w-full min-w-0 items-center gap-4 sm:gap-5 md:w-auto">
         <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-emerald-400 p-1 flex items-center justify-center shadow-lg shadow-indigo-600/30 flex-shrink-0">
           <div class="w-full h-full bg-[#0b0f19] rounded-[14px] flex items-center justify-center text-2xl font-extrabold text-white overflow-hidden" id="profileBigAvatar">
             TN
           </div>
         </div>
-        <div>
-          <div class="flex items-center gap-3">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight" id="profileNameDisplay">Loading...</h1>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight [overflow-wrap:anywhere]" id="profileNameDisplay">Loading...</h1>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Active Typist</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1 flex items-center gap-2">
+          <p class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-2">
             <span><i class="fa-solid fa-bolt text-indigo-400"></i> Tier: <strong id="userTierBadge" class="text-slate-200">Practitioner</strong></span>
             <span>•</span>
-            <span id="userEmailDisplay" class="text-slate-400">user@typenest.in</span>
+            <span id="userEmailDisplay" class="min-w-0 text-slate-400 [overflow-wrap:anywhere]">user@typenest.in</span>
           </p>
         </div>
       </div>
@@ -52,8 +53,8 @@
       <!-- Quick Edit Name -->
       <div class="flex items-center gap-2 bg-[#0b0f19] p-1.5 rounded-2xl border border-slate-800 w-full sm:w-auto">
         <i class="fa-solid fa-user-pen text-indigo-400 text-xs pl-2"></i>
-        <input type="text" id="usernameInput" value="" class="bg-transparent text-xs text-white px-2 py-1.5 focus:outline-none w-36 sm:w-44 font-semibold" placeholder="Display Name">
-        <button id="saveProfileBtn" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition shadow-md">
+        <input type="text" id="usernameInput" maxlength="120" aria-label="Display name" value="" class="bg-transparent text-xs text-white px-2 py-1.5 focus:outline-none min-w-0 w-full sm:w-44 font-semibold" placeholder="Display Name">
+        <button id="saveProfileBtn" class="shrink-0 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition shadow-md">
           Save
         </button>
       </div>
@@ -158,6 +159,7 @@
 
   <!-- Live Firebase Data Logic -->
   <script type="module">
+    import { avatar, displayText, sessionRow } from "./assets/js/safe-render.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
     import { 
@@ -193,6 +195,7 @@
         activeUser = user;
         loadData(user);
       } else {
+        activeUser = null;
         const loginModal = document.getElementById("loginModal");
         if (loginModal) loginModal.classList.remove("hidden");
       }
@@ -211,26 +214,24 @@
       const statCount = document.getElementById("statTestsCount");
       const tierBadge = document.getElementById("userTierBadge");
 
-      const displayName = user.displayName || "Typist";
-      const photoURL = user.photoURL || "";
+      const storedProfile = snap.exists() ? snap.data() : {};
+      const displayName = displayText(storedProfile.displayName, displayText(user.displayName, "Typist"));
+      const photoURL = storedProfile.photoURL || user.photoURL || "";
 
       if (nameDisplay) nameDisplay.innerText = displayName;
       if (nameInput) nameInput.value = displayName;
       if (emailDisplay) emailDisplay.innerText = user.email || "";
 
       if (avatarBox) {
-        if (photoURL) {
-          avatarBox.innerHTML = `<img src="${photoURL}" class="w-full h-full rounded-[14px] object-cover">`;
-        } else {
-          avatarBox.innerText = displayName.substring(0, 2).toUpperCase();
-        }
+        avatarBox.replaceChildren(avatar(photoURL, 'w-full h-full rounded-[14px] object-cover',
+          displayName.slice(0, 2).toUpperCase()));
       }
 
       if (snap.exists()) {
-        const data = snap.data();
-        const topWpm = data.topWpm || 0;
+        const data = storedProfile;
+        const topWpm = Number(displayText(data.topWpm, "0"));
         if (statWPM) statWPM.innerText = topWpm;
-        if (statAcc) statAcc.innerText = `${data.avgAcc || 100}%`;
+        if (statAcc) statAcc.innerText = `${displayText(data.avgAcc, "100")}%`;
         if (statCount) statCount.innerText = data.testsCompleted || 0;
 
         // Unlock badges based on WPM
@@ -258,14 +259,7 @@
           if (!querySnap.empty) {
             sessionList.innerHTML = "";
             querySnap.forEach((d) => {
-              const s = d.data();
-              const div = document.createElement("div");
-              div.className = "py-3 flex items-center justify-between";
-              div.innerHTML = `
-                <span class="text-slate-400"><i class="fa-regular fa-clock mr-2"></i>${s.preset || "Classic Test"}</span>
-                <span class="text-indigo-400 font-bold text-sm">${s.wpm} WPM <span class="text-emerald-400 text-xs font-normal">(${s.accuracy}% Accuracy)</span></span>
-              `;
-              sessionList.appendChild(div);
+              sessionList.appendChild(sessionRow(d.data()));
             });
           }
         } catch (e) {
@@ -279,7 +273,7 @@
     if (saveBtn) {
       saveBtn.addEventListener("click", async () => {
         const newName = document.getElementById("usernameInput").value.trim();
-        if (!newName || !activeUser) return;
+        if (!newName || newName.length > 120 || !activeUser || auth.currentUser?.uid !== activeUser.uid) return;
         try {
           await updateDoc(doc(db, "users", activeUser.uid), { displayName: newName });
           document.getElementById("profileNameDisplay").innerText = newName;

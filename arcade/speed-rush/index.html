@@ -36,18 +36,19 @@ button{font:900 1rem Orbitron;color:#1a1204;background:#f59e0b;border:0;border-r
 .shk{animation:sh .25s}@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 @media (max-width:560px){.st{width:74px}.st.t{width:118px}.st b{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body>
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+</style>  <link rel="canonical" href="https://typenest.in/arcade/speed-rush/">
+</head><body>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 <canvas id="c"></canvas>
-<div id="hud"><a href="../index.html" title="Back">←</a>
+<div id="hud"><a href="/arcade/" title="Back">←</a>
 <div class="st t"><small>TIME</small><div id="tm"></div></div><div class="st"><small>WPM</small><b id="wp">0</b></div>
 <div class="st"><small>CPS</small><b id="cp">0.0</b></div><div class="st"><small>STREAK</small><b id="sk">0</b></div><div class="st"><small>SCORE</small><b id="sc">0</b></div></div>
 <div id="mid"><div id="word"></div><div id="mean"></div><div id="nxt"></div></div>
 <div id="big"></div>
 <div id="mode"><b id="md2">STANDARD</b><div id="bar"><i id="bf"></i></div><div id="hint">5 flawless words = Overdrive 1.5x · 10 = Blitz 2.0x · a typo resets the streak</div></div>
-<input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-<div class="ov" id="ov"><div class="md"><h1>SPEED RUSH</h1><p id="m">60 seconds. Destroy as many words as you can. Build a streak to unlock Overdrive and Blitz Mode.</p><button id="go">START</button><p><a href="../index.html" style="color:#38bdf8">Back to arcade</a></p></div></div>
+<input id="inp" aria-label="Type the Speed Rush word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<div class="ov" id="ov"><div class="md"><h1>SPEED RUSH</h1><p id="m">60 seconds. Destroy as many words as you can. Build a streak to unlock Overdrive and Blitz Mode.</p><button id="go">START</button><p><a href="/arcade/" style="color:#38bdf8">Back to arcade</a></p></div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d'),inp=$('inp'),DUR=60000;
@@ -130,6 +131,6 @@ addEventListener('pointerdown',()=>(run||cnt)&&inp.focus());
 $('go').onclick=go;requestAnimationFrame(t=>{last=t;loop(t)});
 })();
 </script>
-<script>const s=document.createElement('script');s.src='/assets/js/layout.js';s.defer=true;document.head.appendChild(s)</script>
+<script type="module" src="/assets/js/layout.js"></script>
 <footer id="tn-static-footer" class="border-t border-slate-800 bg-[#0f172a] px-4 py-6 text-xs text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"><span>&copy; 2026 TypeNest Academy</span><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/faq.html">FAQ</a><a href="/blog.html">Guides</a></footer>
 </body></html>

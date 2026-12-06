@@ -186,12 +186,12 @@ input.addEventListener("input", async function () {
     localStorage.setItem("bottomLevel" + level + "Score", accuracy + "%");
 
     // Firebase Sync
-    const uid = localStorage.getItem("tn_uid") || (auth.currentUser && auth.currentUser.uid);
+    const uid = auth.currentUser?.uid;
     if (uid) {
       try {
         const userRef = doc(db, "users", uid);
         const userSnap = await getDoc(userRef);
-        if (userSnap.exists()) {
+        if (userSnap.exists() && auth.currentUser?.uid === uid) {
           const oldProgress = userSnap.data()?.progress?.bottomrow || 1;
           await updateDoc(userRef, {
             "progress.bottomrow": Math.max(oldProgress, level + 1)

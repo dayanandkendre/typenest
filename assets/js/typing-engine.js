@@ -91,17 +91,7 @@
   // ---------------------------------------------------------------------------
   // SECTION 2: CORE TYPING STATE & ENGINE VARIABLES
   // ---------------------------------------------------------------------------
-  let targetText = "";
-  let currentIndex = 0;
-  let correctCount = 0;
-  let errorCount = 0;
-  let totalTypedCount = 0;
-  let startTime = null;
-  let durationSeconds = 60;
-  let timeRemaining = 60;
-  let timerInterval = null;
-  let isTestActive = false;
-  let isTestCompleted = false;
+  let test;
 
 
   // ---------------------------------------------------------------------------
@@ -109,7 +99,7 @@
   // ---------------------------------------------------------------------------
   function injectAdaptiveKeyboard() {
     const keyboardContainer = document.getElementById('keyboardWrapper');
-    if (!keyboardContainer) return;
+    if (!keyboardContainer || keyboardContainer.firstElementChild) return;
 
     keyboardContainer.innerHTML = `
       <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-5 shadow-lg hidden md:block select-none">
@@ -218,242 +208,50 @@
   }
 
   // Active key highlighter on virtual keyboard
-  function updateKeyHighlight() {
-    document.querySelectorAll('.key-cap').forEach(el => el.classList.remove('key-active'));
-    if (currentIndex < targetText.length) {
-      const expected = targetText[currentIndex].toLowerCase();
-      const keyCap = document.querySelector(`.key-cap[data-key="${expected}"]`);
-      if (keyCap) keyCap.classList.add('key-active');
+  function updateKeyHighlight(_cursor, expected) {
+    const key = expected?.toLowerCase();
+    for (const keyCap of document.querySelectorAll('.key-cap')) {
+      keyCap.classList.toggle('key-active', keyCap.dataset.key === key);
     }
   }
 
-
-  // ---------------------------------------------------------------------------
-  // SECTION 4: SESSION INITIALIZATION & HUD METRICS (WPM, Accuracy, Timer)
-  // ---------------------------------------------------------------------------
   window.startTypingSession = function (text, duration = 60) {
-    clearInterval(timerInterval);
-    isTestActive = false;
-    isTestCompleted = false;
-    currentIndex = 0;
-    correctCount = 0;
-    errorCount = 0;
-    totalTypedCount = 0;
-    startTime = null;
-    durationSeconds = duration;
-    timeRemaining = duration;
-
-    targetText = text;
-
-    const display = document.getElementById('textDisplay');
-    if (!display) return;
-    display.innerHTML = '';
-
-    for (let i = 0; i < targetText.length; i++) {
-      const span = document.createElement('span');
-      span.id = `char-${i}`;
-      span.textContent = targetText[i];
-      if (i === 0) span.className = 'typing-cursor text-slate-300 font-semibold';
-      display.appendChild(span);
-    }
-
-    updateHUD();
-    updateKeyHighlight();
+    getTypingTest()?.reset(text, duration);
   };
 
-  function updateHUD() {
-    let elapsedMins = startTime ? (Date.now() - startTime) / 60000 : 0;
-    let wpm = elapsedMins > 0.03 ? Math.round((correctCount / 5) / elapsedMins) : 0;
-    let accuracy = totalTypedCount > 0 ? Math.max(0, Math.round((correctCount / totalTypedCount) * 100)) : 100;
+  function updateHUD(stats) {
+    document.getElementById('statWPM').textContent = stats.netWpm;
+    document.getElementById('statAccuracy').firstChild.textContent = stats.accuracy;
+    document.getElementById('statErrors').textContent = stats.errors;
+    const chars = document.getElementById('statChars');
+    if (chars) chars.textContent = stats.totalChars;
 
-    const elWpm = document.getElementById('statWPM');
-    const elAcc = document.getElementById('statAccuracy');
-    const elErr = document.getElementById('statErrors');
-    const elChars = document.getElementById('statChars');
-    const elTimer = document.getElementById('statTimer');
+    const timer = document.getElementById('statTimer');
+    if (!timer) return;
 
-    if (elWpm) elWpm.innerText = wpm;
-    if (elAcc) elAcc.innerHTML = `${accuracy}<span class="text-lg font-normal">%</span>`;
-    if (elErr) elErr.innerText = errorCount;
-    if (elChars) elChars.innerText = totalTypedCount;
-
-    if (elTimer) {
-      if (durationSeconds > 0) {
-        const mins = Math.floor(timeRemaining / 60);
-        const secs = timeRemaining % 60;
-        elTimer.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-      } else {
-        const mins = Math.floor(timeRemaining / 60);
-        const secs = timeRemaining % 60;
-        elTimer.innerText = `Zen ${mins}:${secs.toString().padStart(2, '0')}`;
-      }
-    }
+    const seconds = stats.duration
+      ? Math.ceil((stats.duration * 1000 - stats.elapsedMs) / 1000)
+      : Math.floor(stats.elapsedMs / 1000);
+    const mins = Math.floor(seconds / 60);
+    const secs = String(seconds % 60).padStart(2, '0');
+    timer.textContent = stats.duration
+      ? String(mins).padStart(2, '0') + ':' + secs
+      : 'Zen ' + mins + ':' + secs;
   }
-
-
-  // ---------------------------------------------------------------------------
-  // SECTION 5: LIVE KEYDOWN EVENT LISTENER & INPUT EVALUATION
-  // ---------------------------------------------------------------------------
-  window.addEventListener('keydown', function (e) {
-    initAudio();
-
-    if (e.key === 'Tab' || e.key === 'Alt' || e.key === 'Control' || e.key === 'Meta') return;
-    if (e.key === 'Escape') {
-      if (window.resetCurrentTest) window.resetCurrentTest();
-      return;
-    }
-    if (isTestCompleted) return;
-
-    const activeEl = document.activeElement;
-    if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
-      if (activeEl.id !== 'mobileInputSink') return;
-    }
-    if (activeEl && activeEl.tagName === 'BUTTON') activeEl.blur();
-
-    if (e.key === ' ' || e.code === 'Space') {
-      e.preventDefault();
-    }
-
-    // Start timer on first keystroke
-    if (!isTestActive) {
-      isTestActive = true;
-      startTime = Date.now();
-      if (durationSeconds > 0) {
-        timerInterval = setInterval(() => {
-          timeRemaining--;
-          updateHUD();
-          if (timeRemaining <= 0) finishSession();
-        }, 1000);
-      } else {
-        timerInterval = setInterval(() => {
-          timeRemaining++;
-          updateHUD();
-        }, 1000);
-      }
-    }
-
-    const expectedChar = targetText[currentIndex];
-    const charSpan = document.getElementById(`char-${currentIndex}`);
-
-    // Backspace handling
-    if (e.key === 'Backspace') {
-      e.preventDefault();
-      if (currentIndex > 0) {
-        if (charSpan) charSpan.className = '';
-        currentIndex--;
-        const prevSpan = document.getElementById(`char-${currentIndex}`);
-        if (prevSpan) prevSpan.className = 'typing-cursor text-slate-300';
-        updateKeyHighlight();
-      }
-      return;
-    }
-
-    if (e.key.length > 1 && e.key !== 'Enter') return;
-
-    totalTypedCount++;
-
-    // Character accuracy check and sound triggers
-    if (e.key === expectedChar) {
-      playKeyClickSound();
-      correctCount++;
-      if (charSpan) charSpan.className = 'text-emerald-400 font-medium';
-    } else {
-      playErrorSound();
-      errorCount++;
-      if (charSpan) charSpan.className = 'text-rose-400 bg-rose-500/20 underline decoration-rose-500 rounded px-0.5';
-    }
-
-    currentIndex++;
-
-    if (currentIndex < targetText.length) {
-      const nextSpan = document.getElementById(`char-${currentIndex}`);
-      if (nextSpan) nextSpan.classList.add('typing-cursor');
-      updateKeyHighlight();
-    } else {
-      finishSession();
-    }
-    updateHUD();
-  });
-
 
   // ---------------------------------------------------------------------------
   // SECTION 6: FIREBASE CLOUD PROGRESS SYNC (Leaderboard & Profile Aggregates)
   // ---------------------------------------------------------------------------
-  async function saveProgressToFirebase(finalWPM, finalAcc, netWPM, totalTypedCount, errorCount) {
-    const uid = localStorage.getItem("tn_uid");
-    const username = localStorage.getItem("tn_username") || "Typist";
-    const photoURL = localStorage.getItem("tn_photo") || "";
-
-    localStorage.setItem("tn_last_wpm", finalWPM);
-    localStorage.setItem("tn_last_acc", finalAcc);
-
-    if (!uid) return;
-
+  async function saveProgressToFirebase({ netWpm, accuracy, totalChars, errors, duration }) {
     try {
-      const { initializeApp, getApps } = await import("https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js");
-      const { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, serverTimestamp } = 
-        await import("https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js");
-
-      const firebaseConfig = {
-        apiKey: "AIzaSyAXzw_g1r7kvYC2d6_d4RqDOoTF_svAphc",
-        authDomain: "typenext-5bd90.firebaseapp.com",
-        projectId: "typenext-5bd90",
-        storageBucket: "typenext-5bd90.firebasestorage.app",
-        messagingSenderId: "848488048236",
-        appId: "1:848488048236:web:a742a647977a48ca63da49",
-        measurementId: "G-B5WGZM350T"
-      };
-
-      const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
-      const db = getFirestore(app);
-
-      // 6.1 Leaderboard Document Update
-      const leaderRef = doc(db, "leaderboard", uid);
-      const leaderSnap = await getDoc(leaderRef);
-      const prevWpm = leaderSnap.exists() ? (leaderSnap.data().wpm || 0) : 0;
-
-      if (finalWPM >= prevWpm) {
-        await setDoc(leaderRef, {
-          name: username,
-          wpm: finalWPM,
-          accuracy: finalAcc,
-          preset: durationSeconds > 0 ? `${durationSeconds / 60}m Sprint` : "Arena Challenge",
-          photoURL: photoURL,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-      }
-
-      // 6.2 User Profile Aggregate Stats
-      const userRef = doc(db, "users", uid);
-      const userSnap = await getDoc(userRef);
-
-      if (userSnap.exists()) {
-        const uData = userSnap.data();
-        const tests = (uData.testsCompleted || 0) + 1;
-        const topWpm = Math.max(uData.topWpm || 0, finalWPM);
-        const prevAccSum = (uData.avgAcc || 100) * (uData.testsCompleted || 0);
-        const newAvgAcc = Math.round((prevAccSum + finalAcc) / tests);
-
-        await updateDoc(userRef, {
-          topWpm: topWpm,
-          avgAcc: newAvgAcc,
-          testsCompleted: tests,
-          lastActive: serverTimestamp()
-        });
-
-        // 6.3 Recent Session Log Entry
-        await addDoc(collection(db, "users", uid, "sessions"), {
-          wpm: finalWPM,
-          netWpm: netWPM,
-          accuracy: finalAcc,
-          chars: totalTypedCount,
-          errors: errorCount,
-          preset: durationSeconds > 0 ? `${durationSeconds / 60}m Test` : "Arena Challenge",
-          createdAt: serverTimestamp()
-        });
-      }
-    } catch (e) {
-      console.error("Firebase save error:", e);
+      const { saveTypingResult } = await import("./firebase-service.js");
+      await saveTypingResult({
+        wpm: netWpm, netWpm, accuracy, chars: totalChars, errors,
+        preset: duration > 0 ? `${duration / 60}m Test` : "Arena Challenge",
+        rankingPreset: duration > 0 ? `${duration / 60}m Sprint` : "Arena Challenge"
+      });
+    } catch (error) {
+      console.error("Firebase save error:", error);
     }
   }
 
@@ -461,31 +259,9 @@
   // ---------------------------------------------------------------------------
   // SECTION 7: SESSION COMPLETION & ACCURACY CALCULATIONS
   // ---------------------------------------------------------------------------
-  function finishSession() {
-    clearInterval(timerInterval);
-    isTestActive = false;
-    isTestCompleted = true;
-
-    let elapsedMins = (Date.now() - (startTime || Date.now())) / 60000;
-    if (elapsedMins < 0.05) elapsedMins = 0.05;
-
-    const grossWPM = Math.round((totalTypedCount / 5) / elapsedMins);
-    const finalWPM = Math.round((correctCount / 5) / elapsedMins);
-    const finalAcc = totalTypedCount > 0 ? Math.round((correctCount / totalTypedCount) * 100) : 100;
-    const netWPM = Math.max(0, Math.round(finalWPM - (errorCount / elapsedMins)));
-
-    saveProgressToFirebase(finalWPM, finalAcc, netWPM, totalTypedCount, errorCount);
-
-    showResultsModal({
-      wpm: finalWPM,
-      grossWpm: grossWPM,
-      netWpm: netWPM,
-      accuracy: finalAcc,
-      totalChars: totalTypedCount,
-      correctChars: correctCount,
-      errors: errorCount,
-      timeTaken: Math.round(elapsedMins * 60)
-    });
+  function finishSession(stats) {
+    if (stats.totalChars) saveProgressToFirebase(stats);
+    showResultsModal(stats);
   }
 
 
@@ -494,8 +270,8 @@
   // ---------------------------------------------------------------------------
   function injectResultsModal() {
     const modalHTML = `
-    <div id="resultsModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-      <div class="bg-gradient-to-b from-[#111827] to-[#0b0f19] border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+    <div id="resultsModal" role="dialog" aria-modal="true" aria-labelledby="typingResultsTitle" aria-describedby="typingResultsSummary" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="bg-gradient-to-b from-[#111827] to-[#0b0f19] border border-slate-800 rounded-3xl max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
         
         <!-- Header & Tier Badge -->
         <div class="flex items-center justify-between pb-4 border-b border-slate-800/80">
@@ -504,7 +280,7 @@
               <i class="fa-solid fa-chart-line"></i>
             </div>
             <div>
-              <h3 class="text-xl font-black text-white tracking-tight">Performance Summary</h3>
+              <h3 id="typingResultsTitle" class="text-xl font-black text-white tracking-tight">Performance Summary</h3>
               <p class="text-slate-400 text-xs">Standard Speed & Accuracy Breakdown</p>
             </div>
           </div>
@@ -513,12 +289,14 @@
           </span>
         </div>
 
+        <p id="typingResultsSummary" class="sr-only"></p>
+
         <!-- Hero Stats (WPM & Accuracy) -->
         <div class="grid grid-cols-2 gap-3.5 my-5">
           <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800/90 text-center relative overflow-hidden">
             <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">Net Speed (WPM)</span>
-            <div id="modalWPM" class="text-4xl font-black text-indigo-400 font-mono mt-1">0</div>
-            <span class="text-[10px] text-slate-500">Gross: <span id="modalGrossWPM" class="text-slate-300">0</span></span>
+            <div id="modalWPM" class="text-4xl font-black text-indigo-400 font-mono mt-1"><span id="modalNetWPM">0</span></div>
+            <span class="text-[10px] text-slate-500">Gross: <span id="modalGrossWPM" class="text-slate-300">0</span> · CPM: <span id="modalCPM" class="text-slate-300">0</span></span>
           </div>
           <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800/90 text-center relative overflow-hidden">
             <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">Accuracy</span>
@@ -532,6 +310,7 @@
           <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
             <span class="text-[10px] text-slate-400 block font-medium">Characters</span>
             <span id="modalChars" class="text-sm font-bold text-white font-mono">0</span>
+            <span class="block text-[10px] text-slate-400">Attempts: <span id="modalAttempts">0</span></span>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
             <span class="text-[10px] text-slate-400 block font-medium">Correct</span>
@@ -550,7 +329,7 @@
         <!-- Action Buttons -->
         <div class="space-y-2.5">
           <div class="flex gap-2.5">
-            <button onclick="closeResultsModal(); if(window.resetCurrentTest) window.resetCurrentTest();" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25">
+            <button onclick="closeResultsModal(); window.resetCurrentTest(); document.getElementById('mobileInputSink').focus();" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25">
               <i class="fa-solid fa-rotate-right"></i> Try Again (Esc)
             </button>
             <a href="leaderboard.html" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition flex items-center gap-1.5">
@@ -570,30 +349,32 @@
   }
 
   function showResultsModal(stats) {
-    document.getElementById('modalWPM').innerText = stats.wpm;
+    document.getElementById('modalNetWPM').textContent = stats.netWpm;
+    document.getElementById('modalCPM').textContent = stats.cpm;
+    document.getElementById('modalAttempts').textContent = stats.attempts;
     document.getElementById('modalGrossWPM').innerText = stats.grossWpm;
     document.getElementById('modalAccuracy').innerText = stats.accuracy + '%';
     document.getElementById('modalErrors').innerText = stats.errors;
     document.getElementById('modalChars').innerText = stats.totalChars;
     document.getElementById('modalCorrectChars').innerText = stats.correctChars;
-    document.getElementById('modalTime').innerText = `${stats.timeTaken}s`;
+    document.getElementById('modalTime').innerText = `${Math.round(stats.elapsedMs / 1000)}s`;
 
     const tierBadge = document.getElementById('modalTierBadge');
     const ratingEl = document.getElementById('modalRating');
 
-    if (stats.wpm >= 100) {
+    if (stats.netWpm >= 100) {
       tierBadge.innerText = 'Grandmaster';
       tierBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-purple-500/20 text-purple-300 border-purple-500/40';
       ratingEl.innerText = '★★★★★';
-    } else if (stats.wpm >= 80) {
+    } else if (stats.netWpm >= 80) {
       tierBadge.innerText = 'Master';
       tierBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-amber-500/20 text-amber-300 border-amber-500/40';
       ratingEl.innerText = '★★★★☆';
-    } else if (stats.wpm >= 60) {
+    } else if (stats.netWpm >= 60) {
       tierBadge.innerText = 'Professional';
       tierBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-indigo-500/20 text-indigo-300 border-indigo-500/40';
       ratingEl.innerText = '★★★☆☆';
-    } else if (stats.wpm >= 40) {
+    } else if (stats.netWpm >= 40) {
       tierBadge.innerText = 'Intermediate';
       tierBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
       ratingEl.innerText = '★★☆☆☆';
@@ -603,7 +384,11 @@
       ratingEl.innerText = '★☆☆☆☆';
     }
 
-    document.getElementById('resultsModal').classList.remove('hidden');
+    document.getElementById('typingResultsSummary').textContent =
+      stats.netWpm + ' net words per minute, ' + stats.accuracy + ' percent accuracy.';
+    const modal = document.getElementById('resultsModal');
+    modal.classList.remove('hidden');
+    modal.querySelector('button').focus({ preventScroll: true });
 
     if (typeof confetti === 'function' && stats.accuracy >= 90) {
       confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
@@ -618,11 +403,56 @@
   // ---------------------------------------------------------------------------
   // SECTION 9: DOM READY BOOTSTRAP & AUDIO UNLOCK LISTENERS
   // ---------------------------------------------------------------------------
-  document.addEventListener("DOMContentLoaded", function () {
+  function getTypingTest() {
+    if (test) return test;
+    const input = document.getElementById('mobileInputSink');
+    const display = document.getElementById('textDisplay');
+    if (!input || !display) return null;
+
     injectAdaptiveKeyboard();
     injectResultsModal();
+    test = window.TypeNestTypingTest.create({
+      input,
+      display,
+      mode: 'practice',
+      onUpdate: updateHUD,
+      onFinish: finishSession,
+      onCursor: updateKeyHighlight,
+      onAttempt: correct => correct ? playKeyClickSound() : playErrorSound(),
+      onReset: () => {
+        window.closeResultsModal();
+        window.resetCurrentTest();
+      }
+    });
+    document.getElementById('resultsModal').addEventListener('keydown', event => {
+      const controls = event.currentTarget.querySelectorAll('button:not([disabled]), a[href]');
+      if (event.key === 'Tab' && controls.length) {
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+      if (event.key === 'Escape') {
+        window.closeResultsModal();
+        window.resetCurrentTest();
+        document.getElementById('mobileInputSink').focus({ preventScroll: true });
+      }
+    });
 
-    // User chya paylyach interaction var audio context activate honyasathi
+    return test;
+  }
+
+  injectAdaptiveKeyboard();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!getTypingTest()) return;
+
+    // Unlock browser audio on a user gesture.
     window.addEventListener('click', initAudio, { once: true });
     window.addEventListener('touchstart', initAudio, { once: true });
     window.addEventListener('keydown', initAudio, { once: true });

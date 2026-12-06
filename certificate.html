@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TypeNest Academy | Official Certificate of Proficiency</title>
+  <title>TypeNest Academy | Typing Practice Certificate</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -14,6 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    #certificateFrame[hidden] { display: none !important; }
+
     @media print {
       body * {
         visibility: hidden;
@@ -37,9 +39,10 @@
       }
     }
   </style>
+  <meta name="robots" content="noindex, follow">
 </head>
 <body class="bg-[#0b0f19] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 
   
@@ -61,26 +64,30 @@
     <div class="no-print bg-[#111827]/70 border border-slate-800/80 rounded-2xl p-4 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div>
         <h1 class="text-xl font-extrabold text-white flex items-center gap-2">
-          <i class="fa-solid fa-award text-indigo-400"></i> Official Verified Certificate
+          <i class="fa-solid fa-award text-indigo-400"></i> Typing Practice Certificate
         </h1>
-        <p class="text-xs text-slate-400 mt-0.5">Edit your name or print this certificate for resumes and portfolios.</p>
+        <p class="text-xs text-slate-400 mt-0.5">Print a record of your latest completed practice test.</p>
       </div>
 
       <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto">
         <div class="flex items-center gap-2 bg-[#0b0f19] border border-slate-800 px-3 py-1.5 rounded-xl flex-1 sm:flex-none">
           <i class="fa-solid fa-user-pen text-xs text-indigo-400"></i>
-          <input type="text" id="recipientInput" value="Jordan Davis" placeholder="Your Full Name" class="bg-transparent text-xs text-white focus:outline-none w-36 sm:w-44 font-medium" oninput="updateName(this.value)">
+          <input type="text" id="recipientInput" disabled aria-label="Name on practice certificate" placeholder="Your Full Name" class="bg-transparent text-xs text-white focus:outline-none w-36 sm:w-44 font-medium" oninput="updateName(this.value)">
         </div>
 
-        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-indigo-600/30">
+        <button id="printCertificate" type="button" disabled class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-indigo-600/30">
           <i class="fa-solid fa-print"></i> Print / PDF
         </button>
       </div>
     </div>
 
-    <!-- Authentic Printable Certificate Canvas -->
+    <p id="certificateStatus" role="status" class="text-sm text-slate-300 mb-4">
+      Complete a <a class="underline" href="/">typing test</a> in this tab to print your practice result.
+    </p>
+
+    <!-- Printable practice result -->
     <div class="flex justify-center p-2 sm:p-6 bg-slate-950/70 rounded-3xl border border-slate-800/80 shadow-2xl">
-      <div id="certificateFrame" class="w-full max-w-3xl bg-[#fdfbf7] text-slate-900 rounded-2xl p-8 sm:p-14 border-[10px] border-double border-[#854d0e]/50 shadow-2xl relative overflow-hidden font-sans">
+      <div id="certificateFrame" hidden class="w-full max-w-3xl bg-[#fdfbf7] text-slate-900 rounded-2xl p-8 sm:p-14 border-[10px] border-double border-[#854d0e]/50 shadow-2xl relative overflow-hidden font-sans">
         
         <!-- Ornate Corners & Background Watermark -->
         <div class="absolute inset-3 border border-[#854d0e]/20 pointer-events-none rounded-lg"></div>
@@ -96,56 +103,56 @@
           </div>
 
           <h2 class="text-3xl sm:text-5xl font-serif font-bold text-[#451a03] tracking-wide pt-2">
-            Certificate of Proficiency
+            Practice Result
           </h2>
 
-          <p class="text-xs uppercase tracking-widest text-[#92400e] font-semibold pt-1">This is to proudly certify that</p>
+          <p class="text-xs uppercase tracking-widest text-[#92400e] font-semibold pt-1">Practice participant</p>
 
           <div id="certName" class="text-3xl sm:text-4xl font-serif italic font-bold text-[#1e1b4b] py-2 border-b-2 border-[#854d0e]/30 max-w-md mx-auto">
-            Jordan Davis
+            Practice participant
           </div>
 
           <p class="text-xs sm:text-sm text-[#78350f]/90 max-w-lg mx-auto leading-relaxed pt-1">
-            has demonstrated verified proficiency in Touch Typing and Standard Keyboard Layouts, having accomplished the benchmark evaluation standards recorded below:
+            Recorded by TypeNest during a local practice test. This self-reported result has no independent verification.
           </p>
 
-          <!-- Verified Key Metrics -->
+          <!-- Practice metrics -->
           <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-lg mx-auto my-6 font-mono">
             <div class="p-3 bg-white/90 rounded-xl border border-amber-900/20 text-center shadow-sm">
-              <span class="block text-[10px] uppercase font-bold text-amber-900 font-sans">Typing Speed</span>
-              <span id="certWPM" class="text-2xl sm:text-3xl font-extrabold text-indigo-950">75</span>
+              <span class="block text-[10px] uppercase font-bold text-amber-900 font-sans">Net Typing Speed</span>
+              <span id="certWPM" class="text-2xl sm:text-3xl font-extrabold text-indigo-950"></span>
               <span class="text-xs font-semibold text-slate-600 block">WPM</span>
             </div>
             <div class="p-3 bg-white/90 rounded-xl border border-amber-900/20 text-center shadow-sm">
               <span class="block text-[10px] uppercase font-bold text-amber-900 font-sans">Accuracy</span>
-              <span id="certAcc" class="text-2xl sm:text-3xl font-extrabold text-emerald-950">98.5</span>
+              <span id="certAcc" class="text-2xl sm:text-3xl font-extrabold text-emerald-950"></span>
               <span class="text-xs font-semibold text-slate-600 block">%</span>
             </div>
             <div class="p-3 bg-white/90 rounded-xl border border-amber-900/20 text-center shadow-sm">
-              <span class="block text-[10px] uppercase font-bold text-amber-900 font-sans">Rank Status</span>
-              <span id="certRank" class="text-sm sm:text-base font-extrabold text-amber-950 block mt-1">Professional</span>
-              <span class="text-[9px] text-slate-500 font-sans uppercase">Certified</span>
+              <span class="block text-[10px] uppercase font-bold text-amber-900 font-sans">Test Mode</span>
+              <span id="certRank" class="text-sm sm:text-base font-extrabold text-amber-950 block mt-1"></span>
+              <span class="text-[9px] text-slate-500 font-sans uppercase">Practice</span>
             </div>
           </div>
 
-          <!-- Certificate Footer: Signature and Authentic Gold Ribbon Seal -->
+          <!-- Certificate details and practice seal -->
           <div class="pt-6 flex items-end justify-between px-2 sm:px-8 border-t border-amber-900/20">
             <div class="text-left text-xs text-amber-900 font-mono">
-              <p class="text-[11px] text-slate-800">Date: <span id="certDate">October 24, 2026</span></p>
-              <p class="text-[10px] text-slate-500 mt-0.5">Credential ID: <span id="certID">TN-84920-X8</span></p>
+              <p class="text-[11px] text-slate-800">Date: <span id="certDate"></span></p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Elapsed: <span id="certTime"></span> · Target: <span id="certDuration"></span></p>
             </div>
 
             <!-- Gold Foil Medal Badge -->
             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 border-4 border-amber-100 flex items-center justify-center shadow-xl relative -mb-2">
               <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full border border-amber-800/40 flex flex-col items-center justify-center text-center">
                 <i class="fa-solid fa-ribbon text-amber-950 text-base sm:text-lg"></i>
-                <span class="text-[7px] font-black uppercase text-amber-950 tracking-tighter">OFFICIAL</span>
+                <span class="text-[7px] font-black uppercase text-amber-950 tracking-tighter">PRACTICE</span>
               </div>
             </div>
 
             <div class="text-right text-xs text-amber-900">
-              <div class="font-serif italic text-base text-slate-900 font-bold">D.Kendre</div>
-              <div class="border-t border-amber-900/40 pt-1 text-[11px] font-semibold">Chief Academic Examiner</div>
+              <div class="font-serif italic text-base text-slate-900 font-bold">TypeNest</div>
+              <div class="border-t border-amber-900/40 pt-1 text-[11px] font-semibold">Self-reported practice</div>
             </div>
           </div>
 
@@ -155,50 +162,58 @@
 
   </main>
 
+  <script src="assets/js/typing-test.js"></script>
   <script>
+    const frame = document.getElementById('certificateFrame');
+    const recipient = document.getElementById('recipientInput');
+    const printButton = document.getElementById('printCertificate');
+    const statusMessage = document.getElementById('certificateStatus');
+
     function updateName(name) {
-      document.getElementById('certName').innerText = name.trim() || 'Jordan Davis';
-      localStorage.setItem('tn_username', name.trim() || 'Jordan Davis');
+      const displayName = name.trim() || 'Practice participant';
+      document.getElementById('certName').textContent = displayName;
+      try {
+        sessionStorage.setItem('tn_certificate_name', name.trim());
+      } catch {
+        // The name can still be edited for the current print.
+      }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      // 1. Load Typist Name
-      const savedName = localStorage.getItem('tn_username');
-      if (savedName) {
-        document.getElementById('recipientInput').value = savedName;
-        document.getElementById('certName').innerText = savedName;
-      }
+    function showResult() {
+      const result = window.TypeNestTypingTest.readResult();
+      frame.hidden = !result;
+      statusMessage.hidden = Boolean(result);
+      printButton.disabled = !result;
+      recipient.disabled = !result;
+      if (!result) return false;
 
-      // 2. Load latest Speed and Accuracy from test
-      const savedWPM = localStorage.getItem('tn_last_wpm') || '78';
-      const savedAcc = localStorage.getItem('tn_last_acc') || '98';
+      document.getElementById('certWPM').textContent = result.netWpm;
+      document.getElementById('certAcc').textContent = result.accuracy;
+      document.getElementById('certRank').textContent = result.mode === 'timed' ? 'Timed test' : 'Practice';
+      document.getElementById('certTime').textContent = (result.elapsedMs / 1000).toFixed(1) + 's';
+      document.getElementById('certDuration').textContent = result.duration ? result.duration + 's' : 'Untimed';
+      document.getElementById('certDate').textContent = new Intl.DateTimeFormat(undefined, {
+        dateStyle: 'medium', timeStyle: 'short'
+      }).format(new Date(result.completedAt));
+      return true;
+    }
 
-      document.getElementById('certWPM').innerText = savedWPM;
-      document.getElementById('certAcc').innerText = savedAcc;
-
-      // 3. Set Rank Badge dynamically
-      const wpmNum = parseInt(savedWPM, 10);
-      let rank = "Practitioner";
-      if (wpmNum >= 100) rank = "Grandmaster";
-      else if (wpmNum >= 80) rank = "Master";
-      else if (wpmNum >= 60) rank = "Professional";
-      else if (wpmNum >= 40) rank = "Intermediate";
-
-      document.getElementById('certRank').innerText = rank;
-
-      // 4. Set current date & dynamic Serial ID
-      const today = new Date();
-      const options = { year: 'numeric', month: 'long', day: 'numeric' };
-      document.getElementById('certDate').innerText = today.toLocaleDateString('en-US', options);
-
-      const randomSerial = 'TN-' + Math.floor(10000 + Math.random() * 90000) + '-X' + Math.floor(1 + Math.random() * 9);
-      document.getElementById('certID').innerText = randomSerial;
+    try {
+      recipient.value = sessionStorage.getItem('tn_certificate_name') || localStorage.getItem('tn_username') || '';
+    } catch {
+      recipient.value = '';
+    }
+    document.getElementById('certName').textContent = recipient.value || 'Practice participant';
+    showResult();
+    window.addEventListener('pageshow', showResult);
+    window.addEventListener('beforeprint', showResult);
+    printButton.addEventListener('click', () => {
+      if (showResult()) window.print();
     });
   </script>
-  
+
   <!-- Reusable Modular Scripts -->
   <script type="module" src="assets/js/layout.js"></script>
-  <script src="assets/js/typing-engine.js"></script>
   
 <footer id="tn-static-footer" class="border-t border-slate-800 bg-[#0f172a] px-4 py-6 text-xs text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"><span>&copy; 2026 TypeNest Academy</span><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/faq.html">FAQ</a><a href="/blog.html">Guides</a></footer>
 </body>

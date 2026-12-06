@@ -5,13 +5,13 @@
 <title>Vocab Word Defender – Learn English Vocabulary with Typing | TypeNest Academy</title>
 <meta name="description" content="Play Vocab Word Defender arcade typing game on TypeNest. Master English vocabulary with Marathi meanings, 25 challenging levels, real-time WPM, and boss battles.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://typenest.in/vocab-word-defender/index.html">
-<meta property="og:type" content="website"><meta property="og:url" content="https://typenest.in/vocab-word-defender/index.html">
+<link rel="canonical" href="https://typenest.in/vocab-word-defender/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://typenest.in/vocab-word-defender/">
 <meta property="og:title" content="Vocab Word Defender – Play & Learn English Vocabulary">
 <meta property="og:description" content="Defend against falling words, boost your typing speed, and learn English vocabulary with Marathi meanings. Free 25-level typing arcade.">
 <script>(function(){let t=localStorage.getItem('tn_theme')||'dark';document.documentElement.dataset.theme=t;document.documentElement.classList.toggle('dark',t==='dark')})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&family=Noto+Sans+Devanagari:wght@600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Vocab Word Defender","url":"https://typenest.in/vocab-word-defender/index.html","description":"An educational arcade typing game to improve typing speed and English vocabulary with Marathi meanings.","genre":["Educational Game","Arcade","Typing Game"],"gamePlatform":["Web Browser"],"applicationCategory":"Game","operatingSystem":"Any","author":{"@type":"Person","name":"Dayanand Dinkar Kendre"},"publisher":{"@type":"Organization","name":"TypeNest Academy","url":"https://typenest.in"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Vocab Word Defender","url":"https://typenest.in/vocab-word-defender/","description":"An educational arcade typing game to improve typing speed and English vocabulary with Marathi meanings.","genre":["Educational Game","Arcade","Typing Game"],"gamePlatform":["Web Browser"],"applicationCategory":"Game","operatingSystem":"Any","author":{"@type":"Person","name":"Dayanand Dinkar Kendre"},"publisher":{"@type":"Organization","name":"TypeNest Academy","url":"https://typenest.in"}}</script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#030712;color:#e8eefc;font:700 16px Rajdhani,sans-serif;touch-action:manipulation}
 body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);opacity:.5}
@@ -48,12 +48,12 @@ h1{font:900 clamp(2rem,6vw,4rem)/1 Orbitron;margin:8px 0 8px;background:linear-g
 @media (max-width:560px){.lv{grid-template-columns:repeat(5,1fr);gap:6px}.tile{padding:10px 2px;font-size:1rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 <div id="tn-layout"></div>
 <main id="map">
  <div class="top"><div><span class="kick">TYPENEST ARCADE · SKY DEFENSE</span><h1>Vocab Word Defender</h1>
- <p class="sub">Type falling English words before they cross the danger line. Every word shows its Marathi meaning.</p><p style="margin:10px 0 0"><a href="/arcade/index.html">← Back to arcade</a></p></div>
+ <p class="sub">Type falling English words before they cross the danger line. Every word shows its Marathi meaning.</p><p style="margin:10px 0 0"><a href="/arcade/">← Back to arcade</a></p></div>
  <div class="chips"><div class="chip" id="mb">Best: 0</div><div class="chip" id="mu">Unlocked: 1/25</div></div></div>
  <div id="tiers"></div>
 </main>
@@ -62,7 +62,7 @@ h1{font:900 clamp(2rem,6vw,4rem)/1 Orbitron;margin:8px 0 8px;background:linear-g
  <div id="hud"><button id="bk" aria-label="Back to levels">←</button><div class="st"><small id="tn">TIER</small><b id="lv">1</b></div>
  <div class="st"><small>WPM</small><b id="wp">0</b></div><div class="st"><small>ACC</small><b id="ac">100%</b></div>
  <div class="st"><small>COMBO</small><b id="cb">x1.0</b></div><div class="st"><small>SCORE</small><b id="sc">0</b></div><div class="st" id="hp"></div></div>
- <div id="obj"></div><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+ <div id="obj"></div><input id="inp" aria-label="Type the displayed vocabulary word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
 </section>
 <div class="ov h" id="ov"><div class="md" id="md"></div></div>
 <script>
@@ -158,6 +158,6 @@ addEventListener('pointerdown',()=>run&&inp.focus());
 addEventListener('storage',e=>{if(e.key==='tn_theme'){const t=e.newValue||'dark';document.documentElement.dataset.theme=t;document.documentElement.classList.toggle('dark',t==='dark')}});
 })();
 </script>
-<script>(function(){const s=document.createElement('script');s.src='/assets/js/layout.js';s.defer=true;s.onerror=function(){console.info('layout.js unavailable')};document.head.appendChild(s)})()</script>
+<script type="module" src="/assets/js/layout.js"></script>
 <footer id="tn-static-footer" class="border-t border-slate-800 bg-[#0f172a] px-4 py-6 text-xs text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"><span>&copy; 2026 TypeNest Academy</span><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/faq.html">FAQ</a><a href="/blog.html">Guides</a></footer>
 </body></html>

@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
         
         <!-- Brand Column -->
         <div class="lg:col-span-2 space-y-4">
-          <a href="index.html" class="flex items-center gap-3">
+          <a href="/" class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-sky-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
               <i class="fa-solid fa-keyboard text-white text-lg"></i>
             </div>
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="space-y-3">
           <h3 class="text-xs uppercase font-extrabold text-white tracking-wider">Practice & Drills</h3>
           <ul class="space-y-2 font-medium">
-            <li><a href="index.html" class="hover:text-indigo-400 transition">Typing Arena</a></li>
+            <li><a href="/" class="hover:text-indigo-400 transition">Typing Arena</a></li>
             <li><a href="tests.html" class="hover:text-indigo-400 transition">Timed Speed Tests</a></li>
             <li><a href="number-typing-practice.html" class="hover:text-indigo-400 transition">Number Row Practice</a></li>
             <li><a href="punctuation-typing-practice.html" class="hover:text-indigo-400 transition">Punctuation Drills</a></li>

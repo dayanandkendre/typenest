@@ -19,9 +19,10 @@
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
   </style>
+  <link rel="canonical" href="https://typenest.in/leaderboard.html">
 </head>
 <body class="bg-[#0b0f19] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 
   <!-- Main Container -->
@@ -33,7 +34,7 @@
         <h1 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
           <i class="fa-solid fa-trophy text-amber-400"></i> Global Typist Leaderboard
         </h1>
-        <p class="text-slate-400 text-sm mt-1">Live worldwide speed rankings verified by anti-cheat timing algorithms.</p>
+        <p class="text-slate-400 text-sm mt-1">Scores are reported by each player’s browser and are not independently verified.</p>
       </div>
 
       <!-- Filter Tabs -->
@@ -89,6 +90,7 @@
 
   <!-- Live Leaderboard Script via Firebase -->
   <script type="module">
+    import { displayText, leaderboardRow } from "./assets/js/safe-render.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
     import { 
       getFirestore, 
@@ -138,53 +140,28 @@
 
         querySnapshot.forEach((docItem) => {
           const row = docItem.data();
+          const score = Number(displayText(row.wpm, "0"));
           const isCurrentUser = (docItem.id === currentUid);
 
           // Calculate Badges based on WPM
           let badge = "Novice";
           let badgeClass = "bg-slate-700/40 text-slate-300 border-slate-600/50";
 
-          if (row.wpm >= 100) {
+          if (score >= 100) {
             badge = "Grandmaster";
             badgeClass = "bg-purple-500/20 text-purple-300 border-purple-500/40";
-          } else if (row.wpm >= 80) {
+          } else if (score >= 80) {
             badge = "Master";
             badgeClass = "bg-amber-500/20 text-amber-300 border-amber-500/40";
-          } else if (row.wpm >= 60) {
+          } else if (score >= 60) {
             badge = "Professional";
             badgeClass = "bg-indigo-500/20 text-indigo-300 border-indigo-500/40";
-          } else if (row.wpm >= 40) {
+          } else if (score >= 40) {
             badge = "Intermediate";
             badgeClass = "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
           }
 
-          const tr = document.createElement("tr");
-          tr.className = isCurrentUser 
-            ? "bg-indigo-950/40 text-indigo-200 border-l-4 border-indigo-500" 
-            : "hover:bg-slate-800/40 transition";
-
-          tr.innerHTML = `
-            <td class="py-3.5 px-6 font-bold flex items-center gap-2">
-              ${rank === 1 ? '<i class="fa-solid fa-crown text-amber-400 text-sm"></i>' : `#${rank}`}
-            </td>
-            <td class="py-3.5 px-6 font-sans font-medium text-white flex items-center gap-2.5">
-              ${row.photoURL 
-                ? `<img src="${row.photoURL}" class="w-6 h-6 rounded-full object-cover">` 
-                : `<span class="w-6 h-6 rounded-full bg-indigo-600 text-[10px] flex items-center justify-center font-bold">TN</span>`
-              }
-              <span>${row.name || "Anonymous Typist"}${isCurrentUser ? " (You)" : ""}</span>
-            </td>
-            <td class="py-3.5 px-6 text-slate-400 font-sans text-xs">${row.preset || "Classic Test"}</td>
-            <td class="py-3.5 px-6 text-right font-extrabold text-indigo-400 text-base">${row.wpm}</td>
-            <td class="py-3.5 px-6 text-right text-emerald-400">${row.accuracy}%</td>
-            <td class="py-3.5 px-6 text-right">
-              <span class="px-2.5 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider border ${badgeClass}">
-                ${badge}
-              </span>
-            </td>
-          `;
-
-          tbody.appendChild(tr);
+          tbody.appendChild(leaderboardRow(row, rank, badge, badgeClass, isCurrentUser));
           rank++;
         });
 

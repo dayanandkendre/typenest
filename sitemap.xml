@@ -30,7 +30,7 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://typenest.in/arcade/index.html</loc>
+    <loc>https://typenest.in/arcade/</loc>
     <lastmod>2026-09-11T16:00:00+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.80</priority>
@@ -40,13 +40,13 @@
        2. PRACTICE & LEARN HUBS (HIGH PRIORITY)
   ========================================= -->
   <url>
-    <loc>https://typenest.in/vocab/index.html</loc>
+    <loc>https://typenest.in/vocab/</loc>
     <lastmod>2026-09-11T16:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://typenest.in/curriculum/index.html</loc>
+    <loc>https://typenest.in/curriculum/</loc>
     <lastmod>2026-09-11T16:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -525,5 +525,37 @@
     <lastmod>2026-10-03T06:30:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+
+  <!-- Public games, drills and learning routes -->
+  <url>
+    <loc>https://typenest.in/arcade/ghost-racer/</loc>
+  </url>
+  <url>
+    <loc>https://typenest.in/arcade/space-typer/</loc>
+  </url>
+  <url>
+    <loc>https://typenest.in/arcade/speed-rush/</loc>
+  </url>
+  <url>
+    <loc>https://typenest.in/arcade/vocab-defender/</loc>
+  </url>
+  <url>
+    <loc>https://typenest.in/vocab-word-defender/</loc>
+  </url>
+  <url>
+    <loc>https://typenest.in/difficult-words-typing-practice.html</loc>
+  </url>
+  <url>
+    <loc>https://typenest.in/number-typing-practice.html</loc>
+  </url>
+  <url>
+    <loc>https://typenest.in/punctuation-typing-practice.html</loc>
+  </url>
+  <url>
+    <loc>https://typenest.in/learn.html</loc>
+  </url>
+  <url>
+    <loc>https://typenest.in/leaderboard.html</loc>
   </url>
 </urlset>

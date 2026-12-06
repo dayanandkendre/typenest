@@ -1,18 +1,16 @@
 // assets/js/firebase-service.js
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { avatar, displayText, leaderboardRow, photoUrl, sessionRow } from "./safe-render.js";
+import { auth, db } from "./firebase-config.js";
 import { 
-  getAuth, 
   signInWithPopup, 
   GoogleAuthProvider, 
   onAuthStateChanged, 
   signOut 
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 import { 
-  getFirestore, 
   doc, 
   getDoc, 
-  setDoc, 
-  updateDoc, 
+  runTransaction,
   collection, 
   addDoc, 
   query, 
@@ -22,19 +20,7 @@ import {
   serverTimestamp 
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAXzw_g1r7kvYC2d6_d4RqDOoTF_svAphc",
-  authDomain: "typenext-5bd90.firebaseapp.com",
-  projectId: "typenext-5bd90",
-  storageBucket: "typenext-5bd90.firebasestorage.app",
-  messagingSenderId: "848488048236",
-  appId: "1:848488048236:web:a742a647977a48ca63da49",
-  measurementId: "G-B5WGZM350T"
-};
-
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+export { auth, db };
 const provider = new GoogleAuthProvider();
 
 // Google 1-Click Login
@@ -43,22 +29,7 @@ export async function loginWithGoogle() {
     const result = await signInWithPopup(auth, provider);
     const user = result.user;
 
-    // Check ki user profile exist ahe ka, nasel tar create kara
-    const userRef = doc(db, "users", user.uid);
-    const docSnap = await getDoc(userRef);
-
-    if (!docSnap.exists()) {
-      await setDoc(userRef, {
-        uid: user.uid,
-        displayName: user.displayName || "Typist",
-        email: user.email,
-        photoURL: user.photoURL || "",
-        topWpm: 0,
-        avgAcc: 100,
-        testsCompleted: 0,
-        createdAt: serverTimestamp()
-      });
-    }
+    await ensureUserProfile(user);
 
     // Modal band kara
     const loginModal = document.getElementById("loginModal");
@@ -111,56 +82,113 @@ export function initAuthObserver() {
   });
 }
 
-// Typing result Firestore madhe auto-save karne
-export async function saveTypingResult({ wpm, accuracy, preset }) {
-  const user = auth.currentUser;
-  if (!user) {
-    // Guest user asel tar localstorage madhe theva
+const MAX_RANKED_WPM = 300;
+const MAX_PROFILE_TESTS = 1000000;
+
+function profileName(user) {
+  return user.displayName?.trim().slice(0, 120) || "Typist";
+}
+
+function profilePhoto(user) {
+  const url = photoUrl(user.photoURL);
+  return url.length <= 2048 ? url : "";
+}
+
+export async function ensureUserProfile(user) {
+  if (auth.currentUser?.uid !== user.uid) return;
+  const userRef = doc(db, "users", user.uid);
+  await runTransaction(db, async transaction => {
+    const profile = await transaction.get(userRef);
+    if (profile.exists() || auth.currentUser?.uid !== user.uid) return;
+
+    transaction.set(userRef, {
+      uid: user.uid,
+      displayName: profileName(user),
+      email: user.email,
+      photoURL: profilePhoto(user),
+      topWpm: 0,
+      avgAcc: 100,
+      testsCompleted: 0,
+      createdAt: serverTimestamp()
+    });
+  });
+}
+
+export async function saveTypingResult({
+  wpm, accuracy, preset = "1 min Test", netWpm, chars, errors,
+  rankingPreset = preset
+}) {
+  try {
     localStorage.setItem("tn_last_wpm", wpm);
     localStorage.setItem("tn_last_acc", accuracy);
+  } catch {
+    // Browser storage can be disabled without preventing authenticated saves.
+  }
+
+  await auth.authStateReady();
+  const user = auth.currentUser;
+  if (!user || !Number.isSafeInteger(wpm) || wpm < 0 ||
+      !Number.isInteger(accuracy) || accuracy < 0 || accuracy > 100) return;
+
+  const session = { wpm, accuracy, preset, createdAt: serverTimestamp() };
+  if (netWpm !== undefined || chars !== undefined || errors !== undefined) {
+    if (netWpm !== wpm || !Number.isInteger(chars) || chars < 1 || chars > 100000 ||
+        !Number.isInteger(errors) || errors < 0 || errors > chars) return;
+    Object.assign(session, { netWpm, chars, errors });
+  }
+
+  try {
+    await addDoc(collection(db, "users", user.uid, "sessions"), session);
+  } catch (error) {
+    console.error("Typing history save failed:", error);
     return;
   }
 
   try {
+    await ensureUserProfile(user);
     const userRef = doc(db, "users", user.uid);
-    const userSnap = await getDoc(userRef);
-    const currentData = userSnap.exists() ? userSnap.data() : { topWpm: 0, testsCompleted: 0, avgAcc: 100 };
+    await runTransaction(db, async transaction => {
+      const profile = await transaction.get(userRef);
+      if (!profile.exists() || auth.currentUser?.uid !== user.uid) return;
 
-    const newTestsCount = (currentData.testsCompleted || 0) + 1;
-    const newTopWpm = Math.max(currentData.topWpm || 0, wpm);
-    const prevTotalAcc = (currentData.avgAcc || 100) * (currentData.testsCompleted || 0);
-    const newAvgAcc = Math.round((prevTotalAcc + accuracy) / newTestsCount);
+      const data = profile.data();
+      const count = Number.isInteger(data.testsCompleted) && data.testsCompleted >= 0
+        ? data.testsCompleted : 0;
+      if (count >= MAX_PROFILE_TESTS) return;
 
-    // 1. Update user main aggregate profile
-    await updateDoc(userRef, {
-      topWpm: newTopWpm,
-      avgAcc: newAvgAcc,
-      testsCompleted: newTestsCount,
-      lastActive: serverTimestamp()
+      const previousAccuracy = Number.isInteger(data.avgAcc) && data.avgAcc >= 0 && data.avgAcc <= 100
+        ? data.avgAcc : 100;
+      const updates = {
+        avgAcc: Math.round((previousAccuracy * count + accuracy) / (count + 1)),
+        testsCompleted: count + 1,
+        lastActive: serverTimestamp()
+      };
+      if (wpm <= MAX_RANKED_WPM && !(data.topWpm >= wpm)) updates.topWpm = wpm;
+      transaction.update(userRef, updates);
     });
-
-    // 2. Add history session log
-    await addDoc(collection(db, "users", user.uid, "sessions"), {
-      wpm,
-      accuracy,
-      preset: preset || "1 min Test",
-      createdAt: serverTimestamp()
-    });
-
-    // 3. Add to global leaderboard collection
-    await setDoc(doc(db, "leaderboard", user.uid), {
-      name: user.displayName || "Typist",
-      wpm: newTopWpm,
-      accuracy: newAvgAcc,
-      preset: preset || "Sprint Challenge",
-      photoURL: user.photoURL || "",
-      updatedAt: serverTimestamp()
-    });
-
-    localStorage.setItem("tn_last_wpm", newTopWpm);
-    localStorage.setItem("tn_last_acc", newAvgAcc);
   } catch (error) {
-    console.error("Error saving typing progress:", error);
+    console.error("Typing profile update failed:", error);
+  }
+
+  if (wpm > MAX_RANKED_WPM || auth.currentUser?.uid !== user.uid) return;
+  try {
+    const leaderRef = doc(db, "leaderboard", user.uid);
+    await runTransaction(db, async transaction => {
+      const previous = await transaction.get(leaderRef);
+      if (auth.currentUser?.uid !== user.uid ||
+          (previous.exists() && previous.data().wpm > wpm)) return;
+
+      transaction.set(leaderRef, {
+        name: profileName(user),
+        wpm,
+        accuracy,
+        preset: rankingPreset,
+        photoURL: profilePhoto(user),
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    });
+  } catch (error) {
+    console.error("Public leaderboard update failed:", error);
   }
 }
 
@@ -191,11 +219,9 @@ export async function loadUserProfile() {
       if (statCount) statCount.innerText = data.testsCompleted || 0;
 
       if (avatarEl) {
-        if (data.photoURL || user.photoURL) {
-          avatarEl.innerHTML = `<img src="${data.photoURL || user.photoURL}" class="w-full h-full rounded-[14px] object-cover">`;
-        } else {
-          avatarEl.innerText = (data.displayName || "TY").substring(0, 2).toUpperCase();
-        }
+        const name = displayText(data.displayName, displayText(user.displayName, 'TY'));
+        avatarEl.replaceChildren(avatar(data.photoURL || user.photoURL,
+          'w-full h-full rounded-[14px] object-cover', name.slice(0, 2).toUpperCase()));
       }
     }
 
@@ -208,14 +234,7 @@ export async function loadUserProfile() {
       if (!querySnap.empty) {
         sessionList.innerHTML = "";
         querySnap.forEach((docItem) => {
-          const s = docItem.data();
-          const tr = document.createElement("div");
-          tr.className = "py-3 flex items-center justify-between";
-          tr.innerHTML = `
-            <span class="text-slate-400"><i class="fa-regular fa-clock mr-2"></i>${s.preset}</span>
-            <span class="text-indigo-400 font-bold text-sm">${s.wpm} WPM <span class="text-emerald-400 text-xs font-normal">(${s.accuracy}% Accuracy)</span></span>
-          `;
-          sessionList.appendChild(tr);
+          sessionList.appendChild(sessionRow(docItem.data()));
         });
       }
     }
@@ -240,36 +259,17 @@ export async function loadGlobalLeaderboard() {
     let rank = 1;
     snap.forEach((docItem) => {
       const row = docItem.data();
+      const score = Number(displayText(row.wpm, "0"));
       let badge = "Practitioner";
-      if (row.wpm >= 100) badge = "Grandmaster";
-      else if (row.wpm >= 80) badge = "Master";
-      else if (row.wpm >= 60) badge = "Professional";
-      else if (row.wpm >= 40) badge = "Intermediate";
+      if (score >= 100) badge = "Grandmaster";
+      else if (score >= 80) badge = "Master";
+      else if (score >= 60) badge = "Professional";
+      else if (score >= 40) badge = "Intermediate";
 
-      const tr = document.createElement("tr");
-      tr.className = "hover:bg-slate-800/40 transition";
-      tr.innerHTML = `
-        <td class="py-3.5 px-6 font-bold flex items-center gap-2">
-          ${rank === 1 ? '<i class="fa-solid fa-crown text-amber-400 text-sm"></i>' : `#${rank}`}
-        </td>
-        <td class="py-3.5 px-6 font-sans font-medium text-white flex items-center gap-2.5">
-          ${row.photoURL ? `<img src="${row.photoURL}" class="w-6 h-6 rounded-full object-cover">` : `<span class="w-6 h-6 rounded-full bg-indigo-600 text-[10px] flex items-center justify-center font-bold">TN</span>`}
-          <span>${row.name}</span>
-        </td>
-        <td class="py-3.5 px-6 text-slate-400 font-sans text-xs">${row.preset || "Classic Test"}</td>
-        <td class="py-3.5 px-6 text-right font-extrabold text-indigo-400 text-base">${row.wpm}</td>
-        <td class="py-3.5 px-6 text-right text-emerald-400">${row.accuracy}%</td>
-        <td class="py-3.5 px-6 text-right">
-          <span class="px-2.5 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider ${
-            badge === 'Grandmaster' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40' :
-            badge === 'Master' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' :
-            'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40'
-          }">
-            ${badge}
-          </span>
-        </td>
-      `;
-      tbody.appendChild(tr);
+      const badgeClass = badge === 'Grandmaster' ? 'bg-purple-500/20 text-purple-300 border-purple-500/40'
+        : badge === 'Master' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+        : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40';
+      tbody.appendChild(leaderboardRow(row, rank, badge, badgeClass));
       rank++;
     });
   } catch (err) {

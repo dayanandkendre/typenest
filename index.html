@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Canvas Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -62,10 +62,25 @@
   </script>
 
   <style>
+    /* Reserve the shared header row while the static links remain usable. */
+    #tn-static-nav {
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: nowrap;
+      min-height: 65px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    #tn-static-nav a { flex-shrink: 0; }
+    @media (min-width: 640px) { #tn-static-nav { min-height: 81px; } }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
     ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+    /* Five 40px key rows, four 6px gaps, the legend and the card padding. */
+    @media (min-width: 768px) { #keyboardWrapper { min-block-size: 18.375rem; } }
+    @media (prefers-reduced-motion: reduce) { .typing-cursor { animation: none !important; } }
 
     @keyframes blinkCursor {
       0%, 100% { border-color: #6366f1; }
@@ -86,13 +101,15 @@
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 
   <!-- Header is automatically injected by layout.js -->
 
   <!-- Main Content Container with Tabs -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <h1 class="sr-only">Free Typing Test and Practice Arena</h1>
 
     <!-- Test Control Bar & Category Selectors -->
     <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 shadow-xl backdrop-blur flex flex-wrap items-center justify-between gap-4">
@@ -102,32 +119,32 @@
         <span class="text-xs uppercase tracking-wider font-semibold text-slate-400 mr-1 flex items-center gap-1.5">
           <i class="fa-solid fa-filter text-indigo-400"></i> Mode:
         </span>
-        <button onclick="setTestCategory('beginner', this)" id="cat-beginner" class="cat-pill active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">
+        <button onclick="setTestCategory('beginner')" id="cat-beginner" class="cat-pill active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">
           Beginner Words
         </button>
-        <button onclick="setTestCategory('advanced', this)" id="cat-advanced" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+        <button onclick="setTestCategory('advanced')" id="cat-advanced" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
           Advanced Prose
         </button>
-        <button onclick="setTestCategory('punctuation', this)" id="cat-punctuation" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+        <button onclick="setTestCategory('punctuation')" id="cat-punctuation" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
           Punctuation
         </button>
-        <button onclick="setTestCategory('numbers', this)" id="cat-numbers" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+        <button onclick="setTestCategory('numbers')" id="cat-numbers" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
           Numbers & Row
         </button>
-        <button onclick="setTestCategory('tricky', this)" id="cat-tricky" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+        <button onclick="setTestCategory('tricky')" id="cat-tricky" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
           Difficult Words
         </button>
       </div>
 
       <!-- Duration Controls (1m, 3m, 5m, Zen Mode) -->
-      <div class="flex items-center gap-1.5 bg-slate-950/60 p-1 rounded-xl border border-slate-800">
+      <div class="flex max-w-full flex-wrap items-center gap-1.5 bg-slate-950/60 p-1 rounded-xl border border-slate-800">
         <span class="text-xs font-semibold text-slate-400 px-2 flex items-center gap-1">
           <i class="fa-regular fa-clock text-indigo-400"></i> Time:
         </span>
-        <button onclick="setTimerDuration(60, this)" id="dur-60" class="dur-btn active px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">1 min</button>
-        <button onclick="setTimerDuration(180, this)" id="dur-180" class="dur-btn px-3 py-1 rounded-lg text-xs font-bold bg-transparent text-slate-400 hover:text-white transition">3 min</button>
-        <button onclick="setTimerDuration(300, this)" id="dur-300" class="dur-btn px-3 py-1 rounded-lg text-xs font-bold bg-transparent text-slate-400 hover:text-white transition">5 min</button>
-        <button onclick="setTimerDuration(0, this)" id="dur-0" class="dur-btn px-3 py-1 rounded-lg text-xs font-bold bg-transparent text-slate-400 hover:text-white transition">Zen Mode</button>
+        <button onclick="setTimerDuration(60)" id="dur-60" class="dur-btn active px-2 sm:px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">1 min</button>
+        <button onclick="setTimerDuration(180)" id="dur-180" class="dur-btn px-2 sm:px-3 py-1 rounded-lg text-xs font-bold bg-transparent text-slate-400 hover:text-white transition">3 min</button>
+        <button onclick="setTimerDuration(300)" id="dur-300" class="dur-btn px-2 sm:px-3 py-1 rounded-lg text-xs font-bold bg-transparent text-slate-400 hover:text-white transition">5 min</button>
+        <button onclick="setTimerDuration(0)" id="dur-0" class="dur-btn px-2 sm:px-3 py-1 rounded-lg text-xs font-bold bg-transparent text-slate-400 hover:text-white transition">Zen Mode</button>
       </div>
     </div>
 
@@ -136,7 +153,7 @@
       
       <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 flex items-center justify-between">
         <div>
-          <div class="text-xs uppercase font-bold tracking-wider text-slate-400">Speed (WPM)</div>
+          <div class="text-xs uppercase font-bold tracking-wider text-slate-400">Net Speed (WPM)</div>
           <div id="statWPM" class="text-3xl sm:text-4xl font-extrabold text-indigo-400 tracking-tight mt-1 font-mono">0</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
@@ -166,7 +183,7 @@
 
       <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 flex items-center justify-between">
         <div>
-          <div class="text-xs uppercase font-bold tracking-wider text-slate-400">Errors / Chars</div>
+          <div class="text-xs uppercase font-bold tracking-wider text-slate-400">Uncorrected / Characters</div>
           <div class="text-2xl sm:text-3xl font-extrabold text-rose-400 tracking-tight mt-1 font-mono">
             <span id="statErrors">0</span> <span class="text-slate-500 text-lg">/</span> <span id="statChars" class="text-slate-300 text-lg">0</span>
           </div>
@@ -190,17 +207,15 @@
           <button onclick="openCustomTextModal(this)" class="hover:text-indigo-400 transition flex items-center gap-1.5">
             <i class="fa-solid fa-pen-nib"></i> Custom Text
           </button>
-          <button onclick="resetTypingTest(this)" class="hover:text-indigo-400 transition flex items-center gap-1.5" title="Restart (Esc)">
+          <button onclick="resetTypingTest()" class="hover:text-indigo-400 transition flex items-center gap-1.5" title="Restart (Esc)">
             <i class="fa-solid fa-rotate-right"></i> Reset Test
           </button>
         </div>
       </div>
 
-      <!-- Hidden input for focus -->
-      <input type="text" id="mobileInputSink" class="absolute opacity-0 pointer-events-none -left-full top-0" autocomplete="off" autocapitalize="off" spellcheck="false">
-
       <!-- Text Container Area -->
-      <div id="typingArea" onclick="focusTypingEngine()" class="cursor-text relative min-h-[140px] max-h-[220px] overflow-y-auto font-mono text-xl sm:text-2xl leading-relaxed tracking-wider select-none p-2 rounded-xl bg-slate-950/40 border border-slate-800/60 transition-all focus:outline-none">
+      <div id="typingArea" onclick="focusTypingEngine()" class="cursor-text relative min-h-[140px] max-h-[220px] overflow-y-auto font-mono text-xl sm:text-2xl leading-relaxed tracking-wider select-none focus-within:ring-2 focus-within:ring-indigo-500/60 p-2 rounded-xl bg-slate-950/40 border border-slate-800/60 transition-all focus:outline-none">
+        <textarea id="mobileInputSink" class="absolute w-px h-px opacity-0 pointer-events-none top-0" aria-label="Type the practice passage" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
         <div id="textDisplay" class="text-slate-500 whitespace-pre-wrap break-words"></div>
       </div>
     </div>
@@ -296,7 +311,7 @@
           <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800/80 space-y-1.5">
             <h4 class="font-bold text-slate-200">Are TypeNest certificates official government credentials?</h4>
             <p class="text-slate-400 leading-relaxed">
-              No. TypeNest provides a printable TypeNest completion certificate for users who achieve verified speed targets. It is an independently issued practice credential and is not a government examination certificate or recognized civil qualification.
+              TypeNest can print a self-reported record of the latest completed test in the same browser tab. It shows your net WPM, accuracy and test details. Use it as a practice record and check with the examination body for official qualifications.
             </p>
           </div>
         </div>
@@ -309,7 +324,7 @@
       <div class="max-w-3xl space-y-3">
         <h2 id="how-to-use-h" class="text-2xl font-extrabold text-white tracking-tight">How to Use TypeNest to Improve Your Typing</h2>
         <p class="text-sm text-slate-400 leading-relaxed">TypeNest is a free practice site built around one idea: accuracy first, speed second. Most people who plateau at a low speed are not typing too slowly, they are correcting too much. Every typing test on this page reports gross WPM, net WPM, accuracy and an error count, so you can see whether your limit is raw speed or correction time.</p>
-        <p class="text-sm text-slate-400 leading-relaxed">A simple routine works for most learners. Start with the <a href="learn/learn.html" class="text-indigo-300 underline">step-by-step lessons</a> or the <a href="beginner.html" class="text-indigo-300 underline">beginner course</a> until the home row feels automatic. Then take a one-minute test once a day and note your net WPM and accuracy. When accuracy stays above 95%, move up to longer tests, punctuation and number drills, or the more difficult word sets. If you want a break from drills, the <a href="arcade/index.html" class="text-indigo-300 underline">typing games</a> train the same reflexes in a different format.</p>
+        <p class="text-sm text-slate-400 leading-relaxed">A simple routine works for most learners. Start with the <a href="learn/learn.html" class="text-indigo-300 underline">step-by-step lessons</a> or the <a href="beginner.html" class="text-indigo-300 underline">beginner course</a> until the home row feels automatic. Then take a one-minute test once a day and note your net WPM and accuracy. When accuracy stays above 95%, move up to longer tests, punctuation and number drills, or the more difficult word sets. If you want a break from drills, the <a href="/arcade/" class="text-indigo-300 underline">typing games</a> train the same reflexes in a different format.</p>
         <p class="text-sm text-slate-400 leading-relaxed">If you are preparing for a government typing exam in Maharashtra, read our guides to the GCC-TBC exam and to Marathi typing layouts (Inscript and Remington Gail) before you pick a practice plan. These guides explain the exam format in plain language, and TypeNest does not claim any affiliation with the exam bodies. The guides below are a good place to start.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"><a href="touch-typing-guide.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">Touch Typing Guide</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">Finger placement, home row and posture, step by step.</p></a><a href="how-long-to-learn-touch-typing-timeline.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">How Long Does It Take to Learn Touch Typing?</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">A realistic week-by-week timeline.</p></a><a href="typing-accuracy-guide.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">Typing Accuracy Guide</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">Why accuracy comes before speed and how to build it.</p></a><a href="how-wpm-and-accuracy-are-calculated.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">How WPM and Accuracy Are Calculated</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">Gross vs net WPM, with worked examples.</p></a><a href="government-typing-exam-gcc-tbc-guide.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">GCC-TBC Typing Exam Guide</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">What to expect in the Maharashtra typing exam.</p></a><a href="ssc-cgl-chsl-dest-typing-test-guide.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">SSC CGL / CHSL Typing Test Guide</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">Format, targets and practice approach.</p></a><a href="marathi-typing-inscript-mangal-font-guide.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">Marathi Typing: Inscript and Mangal Font</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">Setting up and learning Marathi typing.</p></a><a href="remington-gail-vs-inscript-keyboard-layout.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">Remington Gail vs Inscript</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">Which Marathi layout suits you.</p></a><a href="typing-ergonomics-guide.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">Typing Ergonomics Guide</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">Posture and wrist position for long sessions.</p></a><a href="how-to-overcome-typing-speed-plateau.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">How to Break a Typing Speed Plateau</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">What to change when your WPM stops improving.</p></a><a href="typing-warmup-exercises-before-speed-tests.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">Typing Warm-Up Exercises</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">A 5-minute routine before a test.</p></a><a href="blog.html" class="block p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/50 transition"><h4 class="font-bold text-slate-200 text-sm">All Guides and Tips</h4><p class="text-slate-400 text-xs mt-1 leading-relaxed">Browse every article on TypeNest.</p></a></div>
@@ -317,17 +332,17 @@
   </main>
 
   <!-- Custom Text Modal -->
-  <div id="customTextModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
-      <button onclick="closeCustomTextModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
+  <div id="customTextModal" role="dialog" aria-modal="true" aria-labelledby="customTextTitle" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative max-h-[calc(100dvh-2rem)] overflow-y-auto">
+      <button type="button" aria-label="Close custom practice dialog" onclick="closeCustomTextModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
-      <h3 class="text-lg font-bold text-white flex items-center gap-2">
+      <h3 id="customTextTitle" class="text-lg font-bold text-white flex items-center gap-2">
         <i class="fa-solid fa-pen-nib text-indigo-400"></i> Insert Custom Practice Text
       </h3>
       <p class="text-xs text-slate-400 mt-1">Paste your study notes, interview answers, or code excerpts to practice.</p>
 
-      <textarea id="customTextInput" rows="5" class="w-full mt-4 bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-slate-200 font-mono focus:outline-none focus:border-indigo-500 resize-none" placeholder="Paste custom practice paragraph here..."></textarea>
+      <textarea id="customTextInput" aria-label="Custom practice passage" rows="5" class="w-full mt-4 bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-slate-200 font-mono focus:outline-none focus:border-indigo-500 resize-none" placeholder="Paste custom practice paragraph here..."></textarea>
 
       <div class="flex justify-end gap-2 mt-4">
         <button onclick="closeCustomTextModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
@@ -337,6 +352,8 @@
   </div>
 
   <!-- Page Logic Controller with 125+ High-Quality Test Presets -->
+  <script src="assets/js/typing-test.js"></script>
+  <script src="assets/js/typing-engine.js"></script>
 <script>
   const TEXT_PRESETS = {
     beginner: [
@@ -499,8 +516,7 @@
     initPageTest();
   };
 
-  function resetTypingTest(btn) {
-    if (btn) btn.blur();
+  function resetTypingTest() {
     initPageTest();
   }
 
@@ -509,8 +525,7 @@
     if (sink) sink.focus();
   }
 
-  function setTestCategory(cat, btn) {
-    if (btn) btn.blur();
+  function setTestCategory(cat) {
     currentCategory = cat;
     document.querySelectorAll('.cat-pill').forEach(b => {
       b.classList.remove('bg-indigo-600', 'text-white');
@@ -524,8 +539,7 @@
     initPageTest();
   }
 
-  function setTimerDuration(seconds, btn) {
-    if (btn) btn.blur();
+  function setTimerDuration(seconds) {
     durationSeconds = seconds;
     document.querySelectorAll('.dur-btn').forEach(b => {
       b.classList.remove('bg-indigo-600', 'text-white');
@@ -539,32 +553,55 @@
     initPageTest();
   }
 
+  const customTextDialog = document.getElementById('customTextModal');
+  let customTextTrigger;
+
   function openCustomTextModal(btn) {
-    if (btn) btn.blur();
-    document.getElementById('customTextModal').classList.remove('hidden');
+    customTextTrigger = btn;
+    customTextDialog.classList.remove('hidden');
     document.getElementById('customTextInput').focus();
   }
 
-  function closeCustomTextModal() {
-    document.getElementById('customTextModal').classList.add('hidden');
+  function closeCustomTextModal(restoreFocus = true) {
+    customTextDialog.classList.add('hidden');
+    if (restoreFocus) customTextTrigger?.focus();
   }
+
+  customTextDialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      closeCustomTextModal();
+    } else if (event.key === 'Tab') {
+      const controls = customTextDialog.querySelectorAll('button, textarea');
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
   function applyCustomText() {
     const text = document.getElementById('customTextInput').value.trim();
     if (text.length > 5) {
-      closeCustomTextModal();
+      closeCustomTextModal(false);
       initPageTest(text);
+      focusTypingEngine();
     }
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    initPageTest();
-  });
+  initPageTest();
+  if (matchMedia('(pointer: fine)').matches && document.activeElement === document.body) {
+    document.getElementById('mobileInputSink').focus({ preventScroll: true });
+  }
 </script>
 
   <!-- Reusable Modular Scripts -->
   <script type="module" src="assets/js/layout.js"></script>
-  <script src="assets/js/typing-engine.js"></script>
 <footer id="tn-static-footer" class="border-t border-slate-800 bg-[#0f172a] px-4 py-6 text-xs text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"><span>&copy; 2026 TypeNest Academy</span><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/faq.html">FAQ</a><a href="/blog.html">Guides</a></footer>
 </body>
 </html>

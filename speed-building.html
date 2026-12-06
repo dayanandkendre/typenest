@@ -72,7 +72,7 @@
   </style>
 </head>
 <body class="bg-[#0b0f19] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 
   <!-- Header is automatically injected by assets/js/layout.js -->
@@ -102,7 +102,7 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
       <div class="bg-[#111827]/60 border border-slate-800/80 rounded-2xl p-4 flex items-center justify-between">
         <div>
-          <div class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Speed (WPM)</div>
+          <div class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Net Speed (WPM)</div>
           <div id="statWPM" class="text-3xl font-extrabold text-indigo-400 font-mono mt-0.5">0</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-base"><i class="fa-solid fa-bolt"></i></div>
@@ -145,7 +145,7 @@
       </div>
 
       <!-- Hidden input for mobile keyboard touch focus -->
-      <input type="text" id="mobileInputSink" class="absolute opacity-0 pointer-events-none -left-full top-0" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <textarea id="mobileInputSink" class="absolute w-px h-px opacity-0 pointer-events-none top-0" aria-label="Type the practice passage" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
 
       <div id="typingArea" onclick="focusSpeedEngine()" class="cursor-text relative min-h-[140px] max-h-[220px] overflow-y-auto font-mono text-xl sm:text-2xl leading-relaxed tracking-wider select-none p-3 rounded-2xl bg-[#0b0f19]/70 border border-slate-800">
         <div id="textDisplay" class="text-slate-500 whitespace-pre-wrap break-words"></div>
@@ -217,6 +217,7 @@
 
   <!-- Reusable Modular Scripts -->
   <script type="module" src="assets/js/layout.js"></script>
+  <script src="assets/js/typing-test.js"></script>
   <script src="assets/js/typing-engine.js"></script>
 <footer id="tn-static-footer" class="border-t border-slate-800 bg-[#0f172a] px-4 py-6 text-xs text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"><span>&copy; 2026 TypeNest Academy</span><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/faq.html">FAQ</a><a href="/blog.html">Guides</a></footer>
 </body>

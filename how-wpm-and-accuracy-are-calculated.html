@@ -103,7 +103,7 @@
     </script>
 </head>
 <body class="bg-[#0b0f19] text-slate-100 selection:bg-indigo-500 selection:text-white min-h-screen flex flex-col antialiased">
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 
     <!-- DYNAMIC HEADER NAVBAR CONTAINER -->
@@ -115,7 +115,7 @@
         <header class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
             <!-- Breadcrumbs -->
             <nav class="flex items-center gap-2 text-sm text-slate-400 mb-6 font-medium">
-                <a href="index.html" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
+                <a href="/" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
                     <i class="fa-solid fa-house text-xs"></i>
                     <span>Home</span>
                 </a>
@@ -276,6 +276,9 @@
                         <span>How Accuracy Percentage Is Calculated</span>
                     </h2>
                     <p>Accuracy shows how precise you were. Software works it out either from individual characters or from whole-word matches.</p>
+                    <p class="text-slate-300 leading-relaxed">
+                        In the main TypeNest tests, one committed text character counts as one attempt, including a space or newline. A letter and its combining marks count as one character. Gross CPM uses all attempts, gross WPM divides that rate by five, and net WPM subtracts the rate of incorrect positions still in the passage. Accuracy uses correct attempts, including mistakes made before a correction. The test rounds rates only after calculating them.
+                    </p>
                     <h3 class="text-xl font-bold text-white mt-6 mb-2">Character-Based Accuracy Formula</h3>
                     <div class="p-3 my-3 bg-slate-800/60 rounded-xl border border-slate-700/60 font-mono text-indigo-300 text-sm">
                         Accuracy (%) = [(Total Correct Keystrokes ÷ Total Keystrokes Pressed) × 100]

@@ -8,21 +8,14 @@
 // -----------------------------------------------------------------------------
 // SECTION 1: FIREBASE SDK IMPORTS
 // -----------------------------------------------------------------------------
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { avatar, displayText, photoUrl, textElement } from "./safe-render.js";
+import { auth, ensureUserProfile } from "./firebase-service.js";
 import { 
-  getAuth, 
   signInWithPopup, 
   GoogleAuthProvider, 
   onAuthStateChanged,
   signOut 
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-import { 
-  getFirestore, 
-  doc, 
-  getDoc, 
-  setDoc, 
-  serverTimestamp 
-} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 // -----------------------------------------------------------------------------
 // SECTION 2: INSTANT ANTI-FOUC THEME CHECK (Zero Delay Execution)
@@ -39,19 +32,6 @@ import {
 // -----------------------------------------------------------------------------
 // SECTION 3: FIREBASE CLIENT INITIALIZATION
 // -----------------------------------------------------------------------------
-const firebaseConfig = {
-  apiKey: "AIzaSyAXzw_g1r7kvYC2d6_d4RqDOoTF_svAphc",
-  authDomain: "typenext-5bd90.firebaseapp.com",
-  projectId: "typenext-5bd90",
-  storageBucket: "typenext-5bd90.firebasestorage.app",
-  messagingSenderId: "848488048236",
-  appId: "1:848488048236:web:a742a647977a48ca63da49",
-  measurementId: "G-B5WGZM350T"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
 // -----------------------------------------------------------------------------
@@ -66,6 +46,22 @@ document.addEventListener("DOMContentLoaded", function () {
     const styleEl = document.createElement("style");
     styleEl.id = "tn-theme-overrides";
     styleEl.innerHTML = `
+      #siteHeader { border-bottom-width: 1px; }
+      #siteHeader .tn-header-row { min-height: 64px; }
+      @media (min-width: 640px) {
+        #siteHeader .tn-header-row { min-height: 80px; }
+      }
+      #mobileNavMenu { max-height: calc(100vh - 65px); max-height: calc(100dvh - 65px); overflow-y: auto; }
+      @media (min-width: 640px) {
+        #mobileNavMenu { max-height: calc(100vh - 81px); max-height: calc(100dvh - 81px); }
+      }
+      #siteHeader :is(a, button):focus-visible, #loginModal :is(button, input):focus-visible {
+        outline: 2px solid #818cf8;
+        outline-offset: 2px;
+      }
+      #mobileLoginBtn span { overflow-wrap: anywhere; }
+      #mobileLoginBtn img, #loginBtn img, #loginBtn i { flex-shrink: 0; }
+
       /* Light Mode Base Settings */
       html:not(.dark) body { background-color: #f8fafc !important; color: #0f172a !important; }
 
@@ -187,10 +183,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---------------------------------------------------------------------------
   const navbarHTML = `
   <header id="siteHeader" class="sticky top-0 z-50 bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-800 transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+    <div class="tn-header-row max-w-7xl mx-auto px-4 sm:px-6 xl:px-6 flex items-center justify-between gap-2">
       
       <!-- Logo + Tagline -->
-      <a href="/index.html" class="flex items-center gap-2.5 sm:gap-3 group py-1 flex-shrink-0">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 group py-1 flex-shrink-0">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-sky-400 flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform flex-shrink-0">
           <i class="fa-solid fa-keyboard text-white text-base sm:text-lg"></i>
         </div>
@@ -200,18 +196,18 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
       </a>
 
-      <!-- Desktop Nav (Clean, No-Overflow Layout) -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-800/60 p-1.5 rounded-2xl border border-slate-700/60 text-xs sm:text-sm font-medium">
-        <a href="/index.html" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${currentPath === 'index.html' && !isVocabActive && !isArcadeActive && !fullPath.includes('/curriculum/') ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
+      <!-- Desktop navigation -->
+      <nav aria-label="Main" class="hidden xl:flex items-center gap-1 whitespace-nowrap bg-slate-800/60 p-1.5 rounded-2xl border border-slate-700/60 text-xs sm:text-sm font-medium">
+        <a href="/" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${currentPath === 'index.html' && !isVocabActive && !isArcadeActive && !fullPath.includes('/curriculum/') ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
           <i class="fa-solid fa-house text-xs"></i> Arena
         </a>
-        <a href="/curriculum/index.html" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${fullPath.includes('/curriculum/') ? 'text-indigo-400 bg-slate-700/70 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
+        <a href="/curriculum/" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${fullPath.includes('/curriculum/') ? 'text-indigo-400 bg-slate-700/70 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
           <i class="fa-solid fa-graduation-cap text-xs text-indigo-400"></i> Learn
         </a>
-        <a href="/arcade/index.html" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${isArcadeActive ? 'text-amber-400 bg-slate-700/70 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
+        <a href="/arcade/" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${isArcadeActive ? 'text-amber-400 bg-slate-700/70 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
           <i class="fa-solid fa-gamepad text-xs text-amber-400"></i> Arcade
         </a>
-        <a href="/vocab/index.html" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${isVocabActive ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
+        <a href="/vocab/" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${isVocabActive ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
           <i class="fa-solid fa-spell-check text-xs"></i> Vocab
         </a>
         <a href="/learn/learn.html" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${isLearnActive && !fullPath.includes('/curriculum/') ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
@@ -229,20 +225,20 @@ document.addEventListener("DOMContentLoaded", function () {
       </nav>
 
       <!-- Right Action Controls (Sound, Theme, Auth) -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         ${isTypingPage ? `
-        <button id="soundToggleBtn" onclick="toggleSound()" title="Toggle Keystroke Audio" class="hidden sm:flex w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 hover:border-indigo-500/50 text-indigo-400 hover:text-white transition items-center justify-center shadow-sm">
+        <button id="soundToggleBtn" type="button" aria-label="Toggle keystroke audio" onclick="toggleSound()" title="Toggle Keystroke Audio" class="hidden sm:flex w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 hover:border-indigo-500/50 text-indigo-400 hover:text-white transition items-center justify-center shadow-sm">
           <i id="soundIcon" class="fa-solid fa-volume-high text-sm"></i>
         </button>
         ` : ''}
 
-        <button id="themeToggleBtn" title="Toggle Theme" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-indigo-500/50 text-slate-300 hover:text-white transition flex items-center justify-center shadow-sm flex-shrink-0">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle color theme" title="Toggle Theme" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-indigo-500/50 text-slate-300 hover:text-white transition flex items-center justify-center shadow-sm flex-shrink-0">
           <i id="themeIcon" class="fa-solid ${isCurrentDark ? 'fa-sun text-amber-400' : 'fa-moon text-indigo-400'} text-base"></i>
         </button>
 
         <!-- User Desktop Button with Dropdown Container -->
         <div class="relative hidden sm:block">
-          <button id="loginBtn" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow-md shadow-indigo-600/20">
+          <button id="loginBtn" type="button" class="flex w-32 items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow-md shadow-indigo-600/20">
             <span>👤</span>
             <span id="userNavText">Login</span>
           </button>
@@ -266,24 +262,24 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
 
         <!-- Mobile Hamburger Button -->
-        <button id="mobileMenuToggle" class="md:hidden w-10 h-10 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-700 transition flex items-center justify-center shadow-sm flex-shrink-0">
+        <button id="mobileMenuToggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="mobileNavMenu" class="xl:hidden w-11 h-11 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-700 transition flex items-center justify-center shadow-sm flex-shrink-0">
           <i class="fa-solid fa-bars text-lg"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Slide-Down Menu -->
-    <div id="mobileNavMenu" class="hidden md:hidden bg-[#0b0f19] border-b border-slate-800 px-5 py-5 space-y-2 text-base shadow-2xl">
-      <a href="/index.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${currentPath === 'index.html' && !isVocabActive && !isArcadeActive && !fullPath.includes('/curriculum/') ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
+    <nav id="mobileNavMenu" aria-label="Main" class="hidden xl:hidden bg-[#0b0f19] border-b border-slate-800 px-5 py-5 space-y-2 text-base shadow-2xl">
+      <a href="/" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${currentPath === 'index.html' && !isVocabActive && !isArcadeActive && !fullPath.includes('/curriculum/') ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
         <i class="fa-solid fa-house text-sm w-5"></i> Typing Arena
       </a>
-      <a href="/curriculum/index.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${fullPath.includes('/curriculum/') ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
+      <a href="/curriculum/" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${fullPath.includes('/curriculum/') ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
         <i class="fa-solid fa-graduation-cap text-sm w-5 text-indigo-400"></i> 100-Level Learn
       </a>
-      <a href="/arcade/index.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${isArcadeActive ? 'bg-amber-500/20 text-amber-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
+      <a href="/arcade/" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${isArcadeActive ? 'bg-amber-500/20 text-amber-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
         <i class="fa-solid fa-gamepad text-sm w-5 text-amber-400"></i> Arcade Games Hub
       </a>
-      <a href="/vocab/index.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${isVocabActive ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
+      <a href="/vocab/" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${isVocabActive ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
         <i class="fa-solid fa-spell-check text-sm w-5"></i> Learn Vocab
       </a>
       <a href="/learn/learn.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${isLearnActive && !fullPath.includes('/curriculum/') ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
@@ -299,7 +295,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <i class="fa-solid fa-trophy text-sm w-5"></i> Leaderboard Ranks
       </a>
       <a href="/certificate.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${currentPath === 'certificate.html' ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
-        <i class="fa-solid fa-award text-sm w-5"></i> Verified Certificate
+        <i class="fa-solid fa-award text-sm w-5"></i> Practice Certificate
       </a>
       <a href="/blog.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${currentPath === 'blog.html' ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
         <i class="fa-solid fa-newspaper text-sm w-5"></i> Typing Guides & Tips
@@ -315,20 +311,20 @@ document.addEventListener("DOMContentLoaded", function () {
           <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout Account
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
   <!-- Login Modal Popup -->
-  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginDialogTitle" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="login-box bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl relative text-center">
-      <button id="closeLoginModalBtn" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+      <button id="closeLoginModalBtn" type="button" aria-label="Close sign-in dialog" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl mx-auto mb-3 border border-indigo-500/30">
         <i class="fa-solid fa-arrow-right-to-bracket"></i>
       </div>
-      <h3 class="text-xl font-bold text-white">Sign In to TypeNest</h3>
-      <p class="text-slate-400 text-xs mt-1 mb-5">Save your typing progress, stars & certificates</p>
+      <h3 id="loginDialogTitle" class="text-xl font-bold text-white">Sign In to TypeNest</h3>
+      <p class="text-slate-400 text-xs mt-1 mb-5">Use your profile and save supported typing results</p>
       
       <button id="googleLoginBtn" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs flex items-center justify-center gap-2.5 shadow-md transition cursor-pointer">
         <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
@@ -342,8 +338,8 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
 
       <div class="space-y-2.5 text-left">
-        <input type="email" id="email" placeholder="Email address" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
-        <input type="password" id="password" placeholder="Password" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+        <input type="email" id="email" aria-label="Email address" placeholder="Email address" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+        <input type="password" id="password" aria-label="Password" placeholder="Password" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
         <button class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition">Sign In</button>
       </div>
     </div>
@@ -359,7 +355,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
         
         <div class="sm:col-span-2 space-y-4">
-          <a href="/index.html" class="flex items-center gap-3">
+          <a href="/" class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-sky-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
               <i class="fa-solid fa-keyboard text-white text-base"></i>
             </div>
@@ -394,10 +390,10 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="space-y-3">
           <h3 class="text-xs uppercase font-extrabold text-white tracking-wider">Practice & Drills</h3>
           <ul class="space-y-2 font-medium">
-            <li><a href="/index.html" class="hover:text-indigo-400 transition">Typing Arena</a></li>
-            <li><a href="/arcade/index.html" class="hover:text-amber-300 transition font-semibold text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-gamepad text-xs"></i> Arcade Suite (5 Games)</a></li>
-            <li><a href="/vocab-word-defender/index.html" class="hover:text-indigo-400 transition">Vocab Word Defender</a></li>
-            <li><a href="/vocab/index.html" class="hover:text-indigo-400 transition font-semibold text-indigo-300">Learn Vocab Game</a></li>
+            <li><a href="/" class="hover:text-indigo-400 transition">Typing Arena</a></li>
+            <li><a href="/arcade/" class="hover:text-amber-300 transition font-semibold text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-gamepad text-xs"></i> Arcade Suite (5 Games)</a></li>
+            <li><a href="/vocab-word-defender/" class="hover:text-indigo-400 transition">Vocab Word Defender</a></li>
+            <li><a href="/vocab/" class="hover:text-indigo-400 transition font-semibold text-indigo-300">Learn Vocab Game</a></li>
             <li><a href="/learn/learn.html" class="hover:text-indigo-400 transition">20-Level Drills</a></li>
             <li><a href="/tests.html" class="hover:text-indigo-400 transition">Timed Speed Tests</a></li>
             <li><a href="/number-typing-practice.html" class="hover:text-indigo-400 transition">Number Row Practice</a></li>
@@ -447,9 +443,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---------------------------------------------------------------------------
   // SECTION 7: INJECT HEADER AND FOOTER INTO DOM
   // ---------------------------------------------------------------------------
-  // Remove the static crawler-friendly fallback nav/footer (real ones are injected below)
-  ["tn-static-nav","tn-static-footer"].forEach(function (id) { var el = document.getElementById(id); if (el) el.remove(); });
-  document.body.insertAdjacentHTML("afterbegin", navbarHTML);
+  const staticNav = document.getElementById("tn-static-nav");
+  if (staticNav) staticNav.outerHTML = navbarHTML;
+  else document.body.insertAdjacentHTML("afterbegin", navbarHTML);
+  document.getElementById("tn-static-footer")?.remove();
   document.body.insertAdjacentHTML("beforeend", footerHTML);
 
   // ---------------------------------------------------------------------------
@@ -459,22 +456,38 @@ document.addEventListener("DOMContentLoaded", function () {
   const navMenu = document.getElementById("mobileNavMenu");
   const userDropdown = document.getElementById("userDropdownMenu");
 
-  // 8.1 MOBILE HAMBURGER MENU LISTENER
-  if (menuBtn && navMenu) {
-    menuBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      navMenu.classList.toggle("hidden");
-    });
+  const loginBtn = document.getElementById("loginBtn");
+  const setDisclosure = (button, panel, open) => {
+    panel.classList.toggle("hidden", !open);
+    button.setAttribute("aria-expanded", String(open));
+  };
+  const setMobileMenu = open => setDisclosure(menuBtn, navMenu, open);
+  const setAccountMenu = open => setDisclosure(loginBtn, userDropdown, open);
 
-    document.addEventListener("click", () => {
-      if (!navMenu.classList.contains("hidden")) {
-        navMenu.classList.add("hidden");
+  menuBtn.addEventListener("click", () => setMobileMenu(navMenu.classList.contains("hidden")));
+  document.addEventListener("click", event => {
+    if (!menuBtn.contains(event.target) && !navMenu.contains(event.target)) setMobileMenu(false);
+    if (loginBtn.hasAttribute("aria-expanded") && !loginBtn.contains(event.target) && !userDropdown.contains(event.target)) {
+      setAccountMenu(false);
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    for (const [button, panel] of [[menuBtn, navMenu], [loginBtn, userDropdown]]) {
+      if (!panel.classList.contains("hidden") && (button === document.activeElement || panel.contains(document.activeElement))) {
+        setDisclosure(button, panel, false);
+        button.focus();
+        break;
       }
-      if (userDropdown && !userDropdown.classList.contains("hidden")) {
-        userDropdown.classList.add("hidden");
-      }
-    });
-  }
+    }
+  });
+  matchMedia("(min-width: 1280px)").addEventListener("change", () => {
+    const mobileHadFocus = navMenu.contains(document.activeElement) || document.activeElement === menuBtn;
+    setMobileMenu(false);
+    if (mobileHadFocus && menuBtn.getClientRects().length === 0) {
+      document.querySelector("#siteHeader nav a")?.focus();
+    }
+  });
 
   // 8.2 THEME TOGGLE BUTTON LISTENER
   const themeBtn = document.getElementById("themeToggleBtn");
@@ -488,25 +501,54 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // 8.3 LOGIN MODAL CONTROLS
-  const loginBtn = document.getElementById("loginBtn");
   const mobileLoginBtn = document.getElementById("mobileLoginBtn");
   const loginModal = document.getElementById("loginModal");
   const closeLoginModalBtn = document.getElementById("closeLoginModalBtn");
 
-  const openLoginModal = () => {
-    if (loginModal) {
-      loginModal.classList.remove("hidden");
-      if (navMenu && !navMenu.classList.contains("hidden")) {
-        navMenu.classList.add("hidden");
+  let loginTrigger;
+  let loginWasOpen = false;
+  function openLoginModal(event) {
+    const trigger = event?.currentTarget || document.activeElement;
+    loginTrigger = navMenu.contains(trigger) ? menuBtn : trigger;
+    setMobileMenu(false);
+    loginModal.classList.remove("hidden");
+  }
+
+  const closeLoginModal = () => loginModal.classList.add("hidden");
+  closeLoginModalBtn.addEventListener("click", closeLoginModal);
+  new MutationObserver(() => {
+    const open = !loginModal.classList.contains("hidden");
+    if (open === loginWasOpen) return;
+    loginWasOpen = open;
+    if (open) {
+      loginTrigger ||= document.activeElement;
+      closeLoginModalBtn.focus();
+    } else {
+      if (!loginTrigger?.getClientRects().length || loginTrigger === document.body) {
+        loginTrigger = loginBtn.getClientRects().length ? loginBtn : menuBtn;
+      }
+      loginTrigger.focus();
+      loginTrigger = null;
+    }
+  }).observe(loginModal, { attributes: true, attributeFilter: ["class"] });
+
+  loginModal.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      closeLoginModal();
+    } else if (event.key === "Tab") {
+      const elements = [...loginModal.querySelectorAll("button:not([disabled]), input:not([disabled])")];
+      const first = elements[0];
+      const last = elements.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     }
-  };
-
-  if (closeLoginModalBtn && loginModal) {
-    closeLoginModalBtn.addEventListener("click", () => {
-      loginModal.classList.add("hidden");
-    });
-  }
+  });
 
   // 8.4 GOOGLE LOGIN POPUP EVENT
   const googleBtn = document.getElementById("googleLoginBtn");
@@ -516,21 +558,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const result = await signInWithPopup(auth, googleProvider);
         const user = result.user;
 
-        const userRef = doc(db, "users", user.uid);
-        const docSnap = await getDoc(userRef);
-
-        if (!docSnap.exists()) {
-          await setDoc(userRef, {
-            uid: user.uid,
-            displayName: user.displayName || "Typist",
-            email: user.email,
-            photoURL: user.photoURL || "",
-            topWpm: 0,
-            avgAcc: 100,
-            testsCompleted: 0,
-            createdAt: serverTimestamp()
-          });
-        }
+        await ensureUserProfile(user);
         if (loginModal) loginModal.classList.add("hidden");
       } catch (error) {
         console.error("Google Sign-In Error:", error);
@@ -565,23 +593,25 @@ document.addEventListener("DOMContentLoaded", function () {
     const mobileLogoutBtn = document.getElementById("mobileLogoutBtn");
 
     if (user) {
-      const displayName = user.displayName || user.email.split("@")[0];
-      const avatarHTML = user.photoURL 
-        ? `<img src="${user.photoURL}" class="w-5 h-5 rounded-full border border-indigo-300 object-cover">`
-        : `<span>👤</span>`;
+      const displayName = displayText(user.displayName, displayText(user.email).split('@')[0] || 'Typist');
+      const photo = photoUrl(user.photoURL);
+      const navAvatar = () => avatar(photo, 'w-5 h-5 rounded-full border border-indigo-300 object-cover', '\u{1F464}');
 
       // Logged-in Desktop: Open Dropdown on click
       if (loginBtn) {
-        loginBtn.innerHTML = `${avatarHTML}<span>${displayName}</span> <i class="fa-solid fa-chevron-down text-[10px] ml-0.5"></i>`;
+        loginBtn.setAttribute('aria-controls', 'userDropdownMenu');
+        setAccountMenu(false);
+        loginBtn.replaceChildren(navAvatar(), textElement('span', 'min-w-0 truncate', displayName),
+          textElement('i', 'fa-solid fa-chevron-down text-[10px] ml-0.5'));
         loginBtn.onclick = (e) => {
           e.stopPropagation();
-          if (userDropdown) userDropdown.classList.toggle("hidden");
+          setAccountMenu(userDropdown.classList.contains("hidden"));
         };
       }
 
       // Logged-in Mobile: Direct to profile, show logout button
       if (mobileLoginBtn) {
-        mobileLoginBtn.innerHTML = `${avatarHTML}<span>${displayName} (Profile)</span>`;
+        mobileLoginBtn.replaceChildren(navAvatar(), textElement('span', 'min-w-0', displayName + ' (Profile)'));
         mobileLoginBtn.onclick = () => window.location.href = "/profile.html";
       }
       if (mobileLogoutBtn) {
@@ -590,10 +620,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
       localStorage.setItem("tn_username", displayName);
       localStorage.setItem("tn_uid", user.uid);
-      if (user.photoURL) localStorage.setItem("tn_photo", user.photoURL);
+      if (photo) localStorage.setItem("tn_photo", photo);
+      else localStorage.removeItem("tn_photo");
     } else {
       // Logged-out State
       if (loginBtn) {
+        loginBtn.removeAttribute("aria-expanded");
+        loginBtn.removeAttribute("aria-controls");
         loginBtn.innerHTML = `<span>👤</span><span id="userNavText">Login</span>`;
         loginBtn.onclick = openLoginModal;
       }
@@ -608,6 +641,7 @@ document.addEventListener("DOMContentLoaded", function () {
         userDropdown.classList.add("hidden");
       }
       localStorage.removeItem("tn_uid");
+      localStorage.removeItem("tn_photo");
     }
   });
 });

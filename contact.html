@@ -40,7 +40,7 @@
   </style>
 </head>
 <body class="bg-[#0b0f19] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
 
   <!-- Main Container -->
@@ -87,7 +87,7 @@
             <a href="mailto:typenest.in@gmail.com" class="text-sm font-bold text-white hover:text-emerald-400 transition break-all mt-0.5 block">
               typenest.in@gmail.com
             </a>
-            <p class="text-xs text-slate-400 mt-1">Typical response within 24–48 business hours.</p>
+            <p class="text-xs text-slate-400 mt-1">For a bug or correction, include the page address and what happened.</p>
           </div>
         </div>
 
@@ -111,29 +111,29 @@
           <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
             <i class="fa-solid fa-paper-plane text-indigo-400 text-lg"></i> Send Us a Direct Message
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Fill out the fields below. Messages are saved securely and delivered straight to our team.</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">We use your name, email address, subject and message to review and respond to your request. The form stores these details and the submission time in Google Cloud Firestore. Leave out passwords, payment details and other sensitive information. See the <a href="privacy.html#s2" class="text-indigo-300 underline">Privacy Policy</a> for more information.</p>
         </div>
 
         <form id="contactForm" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Your Full Name</label>
-              <input type="text" id="senderName" required placeholder="John Doe" class="w-full bg-[#0b0f19] border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 transition">
+              <label for="senderName" class="block text-xs font-semibold text-slate-400 mb-1.5">Your Full Name</label>
+              <input type="text" id="senderName" maxlength="120" required placeholder="John Doe" class="w-full bg-[#0b0f19] border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 transition">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Your Email Address</label>
-              <input type="email" id="senderEmail" required placeholder="you@example.com" class="w-full bg-[#0b0f19] border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 transition">
+              <label for="senderEmail" class="block text-xs font-semibold text-slate-400 mb-1.5">Your Email Address</label>
+              <input type="email" id="senderEmail" maxlength="254" required placeholder="you@example.com" class="w-full bg-[#0b0f19] border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 transition">
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Subject</label>
-            <input type="text" id="msgSubject" required placeholder="Feedback on Speed Tests / Exam Drills / Bug Report" class="w-full bg-[#0b0f19] border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 transition">
+            <label for="msgSubject" class="block text-xs font-semibold text-slate-400 mb-1.5">Subject</label>
+            <input type="text" id="msgSubject" maxlength="200" required placeholder="Feedback on Speed Tests / Exam Drills / Bug Report" class="w-full bg-[#0b0f19] border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 transition">
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Your Message</label>
-            <textarea id="msgBody" rows="5" required placeholder="Type your detailed thoughts or questions here..." class="w-full bg-[#0b0f19] border border-slate-800 rounded-xl p-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 transition resize-none"></textarea>
+            <label for="msgBody" class="block text-xs font-semibold text-slate-400 mb-1.5">Your Message</label>
+            <textarea id="msgBody" rows="5" maxlength="5000" required placeholder="Type your detailed thoughts or questions here..." class="w-full bg-[#0b0f19] border border-slate-800 rounded-xl p-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 transition resize-none"></textarea>
           </div>
 
           <div class="pt-2 flex items-center gap-4">
@@ -145,7 +145,7 @@
         </form>
 
         <div id="formSuccessMessage" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm">
-          <i class="fa-solid fa-circle-check mr-2"></i> Thank you! Your message has been securely submitted to TypeNest. We will get back to you shortly.
+          <i class="fa-solid fa-circle-check mr-2"></i> Thank you. Your message was submitted to TypeNest.
         </div>
       </div>
 
@@ -176,15 +176,38 @@
     const successMsg = document.getElementById("formSuccessMessage");
 
     if (form) {
+      const fields = [
+        ["name", document.getElementById("senderName"), "your name"],
+        ["email", document.getElementById("senderEmail"), "your email address"],
+        ["subject", document.getElementById("msgSubject"), "a subject"],
+        ["message", document.getElementById("msgBody"), "a message"]
+      ];
+      for (const [, field] of fields) {
+        field.addEventListener("input", () => field.setCustomValidity(""));
+      }
+
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (btn.disabled) return;
 
-        const name = document.getElementById("senderName").value.trim();
-        const email = document.getElementById("senderEmail").value.trim();
-        const subject = document.getElementById("msgSubject").value.trim();
-        const message = document.getElementById("msgBody").value.trim();
-
-        if (!name || !email || !message) return;
+        const messageData = {};
+        for (const [key, field, label] of fields) {
+          const value = field.value.trim();
+          let error = "";
+          if (!value) error = 'Please enter ' + label + '.';
+          else if (value.length > field.maxLength) {
+            error = 'Use ' + field.maxLength + ' characters or fewer.';
+          } else if (key === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s.]+$/.test(value)) {
+            error = "Enter a complete email address, such as name@example.com.";
+          }
+          field.setCustomValidity(error);
+          if (error) {
+            field.reportValidity();
+            return;
+          }
+          messageData[key] = value;
+        }
+        if (!form.reportValidity()) return;
 
         btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
         btn.disabled = true;
@@ -192,10 +215,7 @@
         try {
           // Direct save to Firestore 'messages' collection
           await addDoc(collection(db, "messages"), {
-            name: name,
-            email: email,
-            subject: subject,
-            message: message,
+            ...messageData,
             submittedAt: serverTimestamp(),
             platform: "TypeNest Academy Contact Portal"
           });

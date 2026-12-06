@@ -186,12 +186,12 @@ input.addEventListener("input", async function () {
     localStorage.setItem("homeLevel" + level + "Score", accuracy + "%");
 
     // Firebase Sync for Logged in Typist
-    const uid = localStorage.getItem("tn_uid") || (auth.currentUser && auth.currentUser.uid);
+    const uid = auth.currentUser?.uid;
     if (uid) {
       try {
         const userRef = doc(db, "users", uid);
         const userSnap = await getDoc(userRef);
-        if (userSnap.exists()) {
+        if (userSnap.exists() && auth.currentUser?.uid === uid) {
           const oldProgress = userSnap.data()?.progress?.home || 1;
           await updateDoc(userRef, {
             "progress.home": Math.max(oldProgress, level + 1)

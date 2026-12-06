@@ -76,7 +76,7 @@ function index(){
   };
 
   draw();
-  $('#pct').textContent = cleared + '%';
+  $('#progress').setAttribute('aria-valuenow', cleared);
   $('#bar').style.width = cleared + '%';
   $('#cnt').textContent = cleared + ' / 100 cleared';
 
@@ -100,9 +100,9 @@ const FC = ['#f472b6', '#fb923c', '#fbbf24', '#34d399', '#22d3ee', '#22d3ee', '#
 
 function arena(){
   const n = Math.min(100, Math.max(1, +new URLSearchParams(location.search).get('level') || 1)), L = C.levels[n - 1], p = load();
-  if (!unlocked(p, n)) { location.replace('index.html'); return; }
+  if (!unlocked(p, n)) { location.replace('/curriculum/'); return; }
 
-  $('#crumb').innerHTML = `<a href="index.html">Curriculum</a> <i class="fa-solid fa-chevron-right"></i> ${C.chapters[L.chapter - 1]} <i class="fa-solid fa-chevron-right"></i> Level ${n}`;
+  $('#crumb').innerHTML = `<a href="/curriculum/">Curriculum</a> <i class="fa-solid fa-chevron-right"></i> ${C.chapters[L.chapter - 1]} <i class="fa-solid fa-chevron-right"></i> Level ${n}`;
   $('#ttl').textContent = `${n}. ${L.title}`;
   $('#typ').textContent = L.type + (L.exam ? ' · Backspace penalty ON' : '');
   $('#st-target').textContent = L.minWpm + ' WPM / ' + L.minAcc + '%';
@@ -222,25 +222,25 @@ function arena(){
     $('#m-stars').innerHTML = [1, 2, 3, 4, 5].map(i => `<span class="${i <= s ? 'lit' : ''}">★</span>`).join('');
     $('#m-wpm').textContent = w;
     $('#m-acc').textContent = a.toFixed(1) + '%';
-    $('#m-msg').textContent = pass ? (n === 100 ? 'Grandmaster! Your certificate is unlocked.' : 'Level ' + (n + 1) + ' is now unlocked.') : `Need ≥${L.minAcc}% accuracy and ≥${L.minWpm} WPM to pass.`;
+    $('#m-msg').textContent = pass ? (n === 100 ? 'Grandmaster! You completed the final level.' : 'Level ' + (n + 1) + ' is now unlocked.') : `Need ≥${L.minAcc}% accuracy and ≥${L.minWpm} WPM to pass.`;
 
     const nx = $('#m-next');
     nx.style.display = pass ? '' : 'none';
     if (n === 100 && pass) {
-      nx.textContent = 'Claim Certificate';
+      nx.textContent = 'Save Milestone';
       nx.onclick = () => {
         try { localStorage.setItem('tn_learn_certificate', JSON.stringify({ date: Date.now(), wpm: w, acc: a })); } catch(e){}
         window.dispatchEvent(new CustomEvent('tn:grandmaster', { detail: { wpm: w, acc: a } }));
-        location.href = 'index.html';
+        location.href = '/curriculum/';
       };
     } else {
-      nx.onclick = () => { location.href = n < 100 ? 'arena.html?level=' + (n + 1) : 'index.html'; };
+      nx.onclick = () => { location.href = n < 100 ? 'arena.html?level=' + (n + 1) : '/curriculum/'; };
     }
     $('#modal').classList.add('show');
   }
 
   $('#m-repeat').onclick = () => location.reload();
-  $('#m-home').onclick = () => location.href = 'index.html';
+  $('#m-home').onclick = () => location.href = '/curriculum/';
 
   const mi = $('#mi');
   document.addEventListener('keydown', e => {

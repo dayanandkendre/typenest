@@ -13,9 +13,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
+    /* Reserve the shared header row while the static links remain usable. */
+    #tn-static-nav {
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: nowrap;
+      min-height: 65px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    #tn-static-nav a { flex-shrink: 0; }
+    @media (min-width: 640px) { #tn-static-nav { min-height: 81px; } }
     /* Ultra-clean hidden scrollbar for distraction-free auto-scrolling */
     #arenaBox {
       scroll-behavior: smooth;
@@ -37,9 +48,11 @@
       margin-left: -1px;
     }
   </style>
+  <link rel="canonical" href="https://typenest.in/tests.html">
+  <meta name="description" content="Practice with 1-, 3-, and 5-minute typing tests and review net WPM, gross WPM, accuracy, and uncorrected errors.">
 </head>
 <body class="bg-[#0b0f19] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
-<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/index.html" class="font-bold text-white">TypeNest Academy</a><a href="/index.html">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/index.html">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 
   <!-- Main Container -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
@@ -49,7 +62,7 @@
         <h1 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
           <i class="fa-solid fa-stopwatch text-indigo-400"></i> Standard Timed Typing Tests
         </h1>
-        <p class="text-slate-400 text-sm mt-1">Official time constraints to evaluate real words-per-minute speed and accuracy.</p>
+        <p class="text-slate-400 text-sm mt-1">Choose a time limit and compare your net WPM and accuracy across practice attempts.</p>
       </div>
 
       <!-- Test Length Buttons -->
@@ -64,7 +77,7 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
       <div class="bg-[#111827]/60 border border-slate-800/80 rounded-2xl p-4 flex items-center justify-between">
         <div>
-          <div class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Speed (WPM)</div>
+          <div class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Net Speed (WPM)</div>
           <div id="statWPM" class="text-3xl font-extrabold text-indigo-400 font-mono mt-0.5">0</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-base"><i class="fa-solid fa-bolt"></i></div>
@@ -96,7 +109,7 @@
     <div class="relative bg-[#111827] border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800/90 text-xs text-slate-400">
         <span id="testHeading" class="font-medium text-slate-300 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 1-Minute Official Evaluation Test
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 1-Minute Timed Practice
         </span>
         <div class="flex items-center gap-4">
           <!-- Next Random Passage Button -->
@@ -110,9 +123,10 @@
           </button>
         </div>
       </div>
-      <input type="text" id="sinkInput" class="absolute opacity-0 pointer-events-none -left-full top-0" autocomplete="off">
+
       <!-- Arena Box with Smooth Typing Focus & Fixed Height Viewport -->
-      <div id="arenaBox" onclick="focusSink()" class="cursor-text relative h-[180px] sm:h-[210px] overflow-y-auto font-mono text-xl sm:text-2xl leading-relaxed tracking-wider select-none p-5 rounded-2xl bg-[#0b0f19]/70 border border-slate-800">
+      <div id="arenaBox" onclick="focusSink()" class="cursor-text relative h-[180px] sm:h-[210px] overflow-y-auto font-mono text-xl sm:text-2xl leading-relaxed tracking-wider select-none focus-within:ring-2 focus-within:ring-indigo-500/60 p-5 rounded-2xl bg-[#0b0f19]/70 border border-slate-800">
+        <textarea id="sinkInput" class="absolute w-px h-px opacity-0 pointer-events-none top-0" aria-label="Type the timed passage" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
         <div id="testTextDisplay" class="text-slate-500 whitespace-pre-wrap break-words"></div>
       </div>
     </div>
@@ -121,9 +135,9 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
       <div class="bg-[#111827]/70 border border-slate-800 rounded-2xl p-5 hover:border-indigo-500/40 transition">
         <i class="fa-solid fa-certificate text-indigo-400 text-2xl mb-3"></i>
-        <h3 class="text-base font-bold text-white">Unlock Certification</h3>
-        <p class="text-xs text-slate-400 mt-1">Complete any 3-minute or 5-minute test above 60 WPM to generate a verified credential.</p>
-        <a href="certificate.html" class="inline-block text-xs font-semibold text-indigo-400 hover:underline mt-3">View Certificates &rarr;</a>
+        <h3 class="text-base font-bold text-white">Print Your Practice Result</h3>
+        <p class="text-xs text-slate-400 mt-1">After completing a test, open the practice certificate in this tab to print your result or save it as a PDF.</p>
+        <a href="certificate.html" class="inline-block text-xs font-semibold text-indigo-400 hover:underline mt-3">Open Practice Certificate &rarr;</a>
       </div>
       <div class="bg-[#111827]/70 border border-slate-800 rounded-2xl p-5 hover:border-indigo-500/40 transition">
         <i class="fa-solid fa-ranking-star text-amber-400 text-2xl mb-3"></i>
@@ -141,15 +155,15 @@
   </main>
 
   <!-- Ultra-Premium Results Modal -->
-  <div id="resultsModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-gradient-to-b from-[#111827] to-[#0b0f19] border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+  <div id="resultsModal" role="dialog" aria-modal="true" aria-labelledby="timedResultsTitle" aria-describedby="timedResultsSummary" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-[#111827] to-[#0b0f19] border border-slate-800 rounded-3xl max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
       <div class="flex items-center justify-between pb-4 border-b border-slate-800/80">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl border border-indigo-500/30">
             <i class="fa-solid fa-chart-line"></i>
           </div>
           <div>
-            <h3 class="text-xl font-black text-white tracking-tight">Performance Summary</h3>
+            <h3 id="timedResultsTitle" class="text-xl font-black text-white tracking-tight">Performance Summary</h3>
             <p class="text-slate-400 text-xs">Standard Speed & Accuracy Breakdown</p>
           </div>
         </div>
@@ -158,11 +172,13 @@
         </span>
       </div>
 
+      <p id="timedResultsSummary" class="sr-only"></p>
+
       <div class="grid grid-cols-2 gap-3.5 my-5">
         <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800/90 text-center relative overflow-hidden">
           <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">Net Speed (WPM)</span>
-          <div id="modalWPM" class="text-4xl font-black text-indigo-400 font-mono mt-1">0</div>
-          <span class="text-[10px] text-slate-500">Gross: <span id="modalGrossWPM" class="text-slate-300">0</span></span>
+          <div id="modalWPM" class="text-4xl font-black text-indigo-400 font-mono mt-1"><span id="modalNetWPM">0</span></div>
+          <span class="text-[10px] text-slate-500">Gross: <span id="modalGrossWPM" class="text-slate-300">0</span> · CPM: <span id="modalCPM" class="text-slate-300">0</span></span>
         </div>
         <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800/90 text-center relative overflow-hidden">
           <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">Accuracy</span>
@@ -175,6 +191,7 @@
         <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
           <span class="text-[10px] text-slate-400 block font-medium">Characters</span>
           <span id="modalChars" class="text-sm font-bold text-white font-mono">0</span>
+          <span class="block text-[10px] text-slate-400">Attempts: <span id="modalAttempts">0</span></span>
         </div>
         <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
           <span class="text-[10px] text-slate-400 block font-medium">Correct</span>
@@ -192,7 +209,7 @@
 
       <div class="space-y-2.5">
         <div class="flex gap-2.5">
-          <button onclick="resetTest(); closeResultsModal();" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25">
+          <button onclick="resetTest(); focusSink();" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25">
             <i class="fa-solid fa-rotate-right"></i> Try Again (Esc)
           </button>
           <a href="leaderboard.html" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition flex items-center gap-1.5">
@@ -200,13 +217,14 @@
           </a>
         </div>
         <a href="certificate.html" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white font-semibold text-xs border border-slate-800 transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-award text-amber-400"></i> View Verified Certificate &rarr;
+          <i class="fa-solid fa-award text-amber-400"></i> View Practice Certificate &rarr;
         </a>
       </div>
     </div>
   </div>
 
   <!-- Dedicated Tested Engine Script -->
+  <script src="assets/js/typing-test.js"></script>
   <script type="module">
     let audioCtx = null;
     let isSoundEnabled = true;
@@ -365,17 +383,7 @@
     };
 
     let durationSeconds = 60;
-    let timeRemaining = 60;
-    let timerInterval = null;
-    let isTestActive = false;
-    let isTestCompleted = false;
-
-    let targetText = "";
-    let currentIndex = 0;
-    let correctCount = 0;
-    let errorCount = 0;
-    let totalTypedCount = 0;
-    let startTime = null;
+    let test;
 
     function getRandomPassage(sec) {
       const pool = TEST_PASSAGES[sec] || TEST_PASSAGES[60];
@@ -406,227 +414,48 @@
     }
 
     function initTest(textOverride = null) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      isTestActive = false;
-      isTestCompleted = false;
-      currentIndex = 0;
-      correctCount = 0;
-      errorCount = 0;
-      totalTypedCount = 0;
-      startTime = null;
-      timeRemaining = durationSeconds;
-
-      targetText = textOverride || getRandomPassage(durationSeconds);
-
-      const display = document.getElementById('testTextDisplay');
-      const arena = document.getElementById('arenaBox');
-      if (arena) arena.scrollTop = 0; // Reset scroll to top on test reset
-
-      if (display) {
-        display.innerHTML = '';
-        for (let i = 0; i < targetText.length; i++) {
-          const span = document.createElement('span');
-          span.id = `char-${i}`;
-          span.textContent = targetText[i];
-          if (i === 0) span.className = 'typing-cursor text-slate-300 font-semibold';
-          display.appendChild(span);
-        }
-      }
-      updateHUD();
+      document.getElementById('arenaBox').scrollTop = 0;
+      test.reset(textOverride ?? getRandomPassage(durationSeconds), durationSeconds);
     }
 
-    window.nextPassage = function() {
-      initTest();
-    };
+    window.nextPassage = () => initTest();
 
-    window.addEventListener('keydown', (e) => {
-      initAudio();
-      if (e.key === 'Tab' || e.key === 'Alt' || e.key === 'Control' || e.key === 'Meta') return;
-      if (e.key === 'Escape') { window.resetTest(); return; }
-      if (isTestCompleted) return;
-
-      const activeEl = document.activeElement;
-      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA') && activeEl.id !== 'sinkInput') return;
-      if (activeEl && activeEl.tagName === 'BUTTON') activeEl.blur();
-
-      if (e.key === ' ' || e.code === 'Space') e.preventDefault();
-      if (!isTestActive) startTimer();
-
-      const expectedChar = targetText[currentIndex];
-      const charSpan = document.getElementById(`char-${currentIndex}`);
-
-      if (e.key === 'Backspace') {
-        e.preventDefault();
-        if (currentIndex > 0) {
-          if (charSpan) charSpan.className = '';
-          currentIndex--;
-          const prevSpan = document.getElementById(`char-${currentIndex}`);
-          if (prevSpan) {
-            prevSpan.className = 'typing-cursor text-slate-300';
-            syncCaretScroll(prevSpan);
-          }
-        }
-        return;
-      }
-
-      if (e.key.length > 1 && e.key !== 'Enter') return;
-
-      totalTypedCount++;
-      if (e.key === expectedChar) {
-        playKeyClickSound();
-        correctCount++;
-        if (charSpan) charSpan.className = 'text-emerald-400 font-medium';
-      } else {
-        playErrorSound();
-        errorCount++;
-        if (charSpan) charSpan.className = 'text-rose-400 bg-rose-500/20 underline decoration-rose-500 rounded px-0.5';
-      }
-
-      currentIndex++;
-      if (currentIndex < targetText.length) {
-        const nextSpan = document.getElementById(`char-${currentIndex}`);
-        if (nextSpan) {
-          nextSpan.classList.add('typing-cursor');
-          // Trigger the auto-scroll smoothly without user needing to touch mouse
-          syncCaretScroll(nextSpan);
-        }
-      } else {
-        finishTest();
-      }
-      updateHUD();
-    });
-
-    function startTimer() {
-      isTestActive = true;
-      startTime = Date.now();
-      timerInterval = setInterval(() => {
-        timeRemaining--;
-        updateHUD();
-        if (timeRemaining <= 0) finishTest();
-      }, 1000);
+    function updateHUD(stats) {
+      document.getElementById('statWPM').textContent = stats.netWpm;
+      document.getElementById('statAccuracy').firstChild.textContent = stats.accuracy;
+      document.getElementById('statErrors').textContent = stats.errors;
+      const seconds = Math.ceil((stats.duration * 1000 - stats.elapsedMs) / 1000);
+      document.getElementById('statTimer').textContent =
+        String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
     }
 
-    function updateHUD() {
-      let elapsedMins = startTime ? (Date.now() - startTime) / 60000 : 0;
-      let wpm = elapsedMins > 0.03 ? Math.round((correctCount / 5) / elapsedMins) : 0;
-      let accuracy = totalTypedCount > 0 ? Math.max(0, Math.round((correctCount / totalTypedCount) * 100)) : 100;
-
-      const elWpm = document.getElementById('statWPM');
-      const elAcc = document.getElementById('statAccuracy');
-      const elErr = document.getElementById('statErrors');
-      const elTimer = document.getElementById('statTimer');
-
-      if (elWpm) elWpm.innerText = wpm;
-      if (elAcc) elAcc.innerHTML = `${accuracy}<span class="text-lg font-normal">%</span>`;
-      if (elErr) elErr.innerText = errorCount;
-
-      if (elTimer) {
-        const mins = Math.floor(timeRemaining / 60);
-        const secs = timeRemaining % 60;
-        elTimer.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-      }
-    }
-
-    // Firebase Auto-Save
-    async function saveToFirebase(finalWPM, finalAcc, netWPM) {
-      const uid = localStorage.getItem("tn_uid");
-      const username = localStorage.getItem("tn_username") || "Typist";
-      const photoURL = localStorage.getItem("tn_photo") || "";
-
-      localStorage.setItem("tn_last_wpm", finalWPM);
-      localStorage.setItem("tn_last_acc", finalAcc);
-
-      if (!uid) return;
+    async function saveToFirebase({ netWpm, accuracy, totalChars, errors, duration }) {
       try {
-        const { initializeApp, getApps } = await import("https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js");
-        const { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, serverTimestamp } = 
-          await import("https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js");
-
-        const firebaseConfig = {
-          apiKey: "AIzaSyAXzw_g1r7kvYC2d6_d4RqDOoTF_svAphc",
-          authDomain: "typenext-5bd90.firebaseapp.com",
-          projectId: "typenext-5bd90",
-          storageBucket: "typenext-5bd90.firebasestorage.app",
-          messagingSenderId: "848488048236",
-          appId: "1:848488048236:web:a742a647977a48ca63da49",
-          measurementId: "G-B5WGZM350T"
-        };
-
-        const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
-        const db = getFirestore(app);
-
-        // Update Leaderboard
-        const leaderRef = doc(db, "leaderboard", uid);
-        const leaderSnap = await getDoc(leaderRef);
-        const prevWpm = leaderSnap.exists() ? (leaderSnap.data().wpm || 0) : 0;
-
-        if (finalWPM >= prevWpm) {
-          await setDoc(leaderRef, {
-            name: username,
-            wpm: finalWPM,
-            accuracy: finalAcc,
-            preset: `${durationSeconds / 60}m Timed Test`,
-            photoURL: photoURL,
-            updatedAt: serverTimestamp()
-          }, { merge: true });
-        }
-
-        // Update User Profile Stats & Sessions
-        const userRef = doc(db, "users", uid);
-        const userSnap = await getDoc(userRef);
-        if (userSnap.exists()) {
-          const uData = userSnap.data();
-          const tests = (uData.testsCompleted || 0) + 1;
-          const topWpm = Math.max(uData.topWpm || 0, finalWPM);
-          const prevAccSum = (uData.avgAcc || 100) * (uData.testsCompleted || 0);
-          const newAvgAcc = Math.round((prevAccSum + finalAcc) / tests);
-
-          await updateDoc(userRef, {
-            topWpm: topWpm,
-            avgAcc: newAvgAcc,
-            testsCompleted: tests,
-            lastActive: serverTimestamp()
-          });
-
-          await addDoc(collection(db, "users", uid, "sessions"), {
-            wpm: finalWPM,
-            netWpm: netWPM,
-            accuracy: finalAcc,
-            chars: totalTypedCount,
-            errors: errorCount,
-            preset: `${durationSeconds / 60}m Official Test`,
-            createdAt: serverTimestamp()
-          });
-        }
-      } catch (err) {
-        console.error("Firebase tests save error:", err);
+        const { saveTypingResult } = await import("./assets/js/firebase-service.js");
+        await saveTypingResult({
+          wpm: netWpm, netWpm, accuracy, chars: totalChars, errors,
+          preset: `${duration / 60}m Official Test`,
+          rankingPreset: `${duration / 60}m Timed Test`
+        });
+      } catch (error) {
+        console.error("Firebase tests save error:", error);
       }
     }
 
-    function finishTest() {
-      clearInterval(timerInterval);
-      isTestActive = false;
-      isTestCompleted = true;
+    function finishTest(stats) {
+      const finalWPM = stats.netWpm;
+      const finalAcc = stats.accuracy;
+      if (stats.totalChars) saveToFirebase(stats);
 
-      let elapsedMins = (Date.now() - (startTime || Date.now())) / 60000;
-      if (elapsedMins < 0.05) elapsedMins = 0.05;
-
-      const grossWPM = Math.round((totalTypedCount / 5) / elapsedMins);
-      const finalWPM = Math.round((correctCount / 5) / elapsedMins);
-      const finalAcc = totalTypedCount > 0 ? Math.round((correctCount / totalTypedCount) * 100) : 100;
-      const netWPM = Math.max(0, Math.round(finalWPM - (errorCount / elapsedMins)));
-
-      saveToFirebase(finalWPM, finalAcc, netWPM);
-
-      // Populate Modal
-      document.getElementById('modalWPM').innerText = finalWPM;
-      document.getElementById('modalGrossWPM').innerText = grossWPM;
-      document.getElementById('modalAccuracy').innerText = `${finalAcc}%`;
-      document.getElementById('modalErrors').innerText = errorCount;
-      document.getElementById('modalChars').innerText = totalTypedCount;
-      document.getElementById('modalCorrectChars').innerText = correctCount;
-      document.getElementById('modalTime').innerText = `${Math.round(elapsedMins * 60)}s`;
+      document.getElementById('modalNetWPM').textContent = finalWPM;
+      document.getElementById('modalGrossWPM').textContent = stats.grossWpm;
+      document.getElementById('modalCPM').textContent = stats.cpm;
+      document.getElementById('modalAccuracy').textContent = finalAcc + '%';
+      document.getElementById('modalErrors').textContent = stats.errors;
+      document.getElementById('modalChars').textContent = stats.totalChars;
+      document.getElementById('modalAttempts').textContent = stats.attempts;
+      document.getElementById('modalCorrectChars').textContent = stats.correctChars;
+      document.getElementById('modalTime').textContent = Math.round(stats.elapsedMs / 1000) + 's';
 
       const tierBadge = document.getElementById('modalTierBadge');
       const ratingEl = document.getElementById('modalRating');
@@ -653,7 +482,11 @@
         ratingEl.innerText = '★☆☆☆☆';
       }
 
-      document.getElementById('resultsModal').classList.remove('hidden');
+      document.getElementById('timedResultsSummary').textContent =
+        stats.netWpm + ' net words per minute, ' + stats.accuracy + ' percent accuracy.';
+      const modal = document.getElementById('resultsModal');
+      modal.classList.remove('hidden');
+      modal.querySelector('button').focus({ preventScroll: true });
       if (typeof confetti === 'function' && finalAcc >= 90) {
         confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
       }
@@ -686,16 +519,50 @@
         activeBtn.classList.remove('text-slate-400');
       }
 
-      document.getElementById('testHeading').innerText = `${sec / 60}-Minute Official Evaluation Test`;
+      document.getElementById('testHeading').innerText = `${sec / 60}-Minute Timed Practice`;
       initTest();
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function initializeTimedTest() {
+      const input = document.getElementById('sinkInput');
+      test = window.TypeNestTypingTest.create({
+        input,
+        display: document.getElementById('testTextDisplay'),
+        mode: 'timed',
+        onUpdate: updateHUD,
+        onFinish: finishTest,
+        onCursor: cursor => { if (cursor) syncCaretScroll(cursor); },
+        onAttempt: correct => correct ? playKeyClickSound() : playErrorSound(),
+        onReset: window.resetTest
+      });
+      document.getElementById('resultsModal').addEventListener('keydown', event => {
+        const controls = event.currentTarget.querySelectorAll('button:not([disabled]), a[href]');
+        if (event.key === 'Tab' && controls.length) {
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        if (event.key === 'Escape') {
+          window.resetTest();
+          input.focus({ preventScroll: true });
+        }
+      });
       initTest();
+      if (matchMedia('(pointer: fine)').matches && document.activeElement === document.body) {
+        input.focus({ preventScroll: true });
+      }
       window.addEventListener('click', initAudio, { once: true });
       window.addEventListener('keydown', initAudio, { once: true });
       window.addEventListener('touchstart', initAudio, { once: true });
-    });
+    }
+
+    initializeTimedTest();
   </script>
 
   <!-- Dynamic Header & Footer Layout Script -->
