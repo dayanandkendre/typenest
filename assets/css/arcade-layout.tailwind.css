@@ -1,0 +1,41 @@
+/*! Shared Arcade layout. Rebuild from the repository root with:
+    npx tailwindcss@3.4.17 -c assets/css/arcade-layout.tailwind.config.cjs -i assets/css/arcade-layout.tailwind.css -o assets/css/arcade-layout.css --minify */
+@tailwind base;
+
+@layer base {
+  :where(#siteHeader, #loginModal, #siteFooter, #tn-static-nav, #tn-static-footer),
+  :where(#siteHeader, #loginModal, #siteFooter, #tn-static-nav, #tn-static-footer) :where(*) {
+    box-sizing: border-box;
+    border: 0 solid #e5e7eb;
+  }
+
+  :where(#siteHeader, #loginModal, #siteFooter) :where(h3, p, ul, button, input) {
+    margin: 0;
+  }
+
+  :where(#siteHeader, #loginModal, #siteFooter) :where(ul, button, input) {
+    padding: 0;
+  }
+
+  :where(#siteFooter) :where(ul) {
+    list-style: none;
+  }
+
+  :where(#siteHeader, #loginModal, #siteFooter) :where(button, input) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+  }
+
+  :where(#siteHeader, #loginModal, #siteFooter, #tn-static-nav, #tn-static-footer) :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(#siteHeader, #loginModal, #siteFooter) :where(img, svg) {
+    display: block;
+    vertical-align: middle;
+  }
+}
+
+@tailwind utilities;

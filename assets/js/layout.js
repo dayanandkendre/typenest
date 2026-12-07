@@ -46,15 +46,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const styleEl = document.createElement("style");
     styleEl.id = "tn-theme-overrides";
     styleEl.innerHTML = `
+      :root { --tn-header-height: 65px; }
+      @media (min-width: 640px) {
+        :root { --tn-header-height: 81px; }
+      }
       #siteHeader { border-bottom-width: 1px; }
-      #siteHeader .tn-header-row { min-height: 64px; }
-      @media (min-width: 640px) {
-        #siteHeader .tn-header-row { min-height: 80px; }
-      }
-      #mobileNavMenu { max-height: calc(100vh - 65px); max-height: calc(100dvh - 65px); overflow-y: auto; }
-      @media (min-width: 640px) {
-        #mobileNavMenu { max-height: calc(100vh - 81px); max-height: calc(100dvh - 81px); }
-      }
+      #siteHeader .tn-header-row { min-height: calc(var(--tn-header-height) - 1px); }
+      #mobileNavMenu { max-height: calc(100vh - var(--tn-header-height)); max-height: calc(100dvh - var(--tn-header-height)); overflow-y: auto; }
+      #siteHeader ~ #hud, #siteHeader ~ #game > #hud { top: var(--tn-header-height); }
       #siteHeader :is(a, button):focus-visible, #loginModal :is(button, input):focus-visible {
         outline: 2px solid #818cf8;
         outline-offset: 2px;
@@ -155,7 +154,8 @@ document.addEventListener("DOMContentLoaded", function () {
     "accuracy-mastery.html", 
     "advanced-typing.html"
   ];
-  const isTypingPage = typingPages.includes(currentPath) || fullPath.includes("/vocab/practice.html");
+  const hasTypingSound = typeof window.toggleSound === "function" &&
+    (typingPages.includes(currentPath) || fullPath.includes("/vocab/practice.html"));
 
   // 4.3 ROUTE ACTIVE STATE DETECTORS (Including Master Arcade Hub & Games)
   const isVocabActive = fullPath.includes("/vocab/") && !fullPath.includes("/vocab-word-defender/");
@@ -226,7 +226,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <!-- Right Action Controls (Sound, Theme, Auth) -->
       <div class="flex items-center gap-2 shrink-0">
-        ${isTypingPage ? `
+        ${hasTypingSound ? `
         <button id="soundToggleBtn" type="button" aria-label="Toggle keystroke audio" onclick="toggleSound()" title="Toggle Keystroke Audio" class="hidden sm:flex w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 hover:border-indigo-500/50 text-indigo-400 hover:text-white transition items-center justify-center shadow-sm">
           <i id="soundIcon" class="fa-solid fa-volume-high text-sm"></i>
         </button>
