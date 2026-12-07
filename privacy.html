@@ -86,7 +86,7 @@
     <header class="border-b border-slate-800 pb-5">
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Privacy Policy</h1>
       <p class="text-slate-400 text-xs sm:text-sm mt-1">
-        Last updated: <time datetime="2026-12-06">6 December 2026</time>. Effective: <time datetime="2026-10-02">2 October 2026</time>.
+        Last updated: <time datetime="2026-12-07">7 December 2026</time>. Effective: <time datetime="2026-10-02">2 October 2026</time>.
       </p>
     </header>
 
@@ -101,9 +101,9 @@
         <h2 id="s2" class="text-lg font-bold text-white">2. Information we collect</h2>
         <p>We try to collect only what is needed to run the site:</p>
         <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
-          <li><strong class="text-white">Sign-in information:</strong> If you sign in with Google through Firebase Authentication, we receive your account identifier, display name, email address and profile photo when available. We do not receive or store your Google password.</li>
+          <li><strong class="text-white">Sign-in information:</strong> If you sign in with Google through Firebase Authentication, we receive your account identifier, display name, email address and profile photo when available. TypeNest does not receive your Google password. Where email and password sign-in is offered, the password is sent to Firebase Authentication to verify your identity. TypeNest does not store it in Firestore.</li>
           <li><strong class="text-white">Typing records:</strong> For signed-in users, supported tests can save net WPM, accuracy, character and error counts, test mode and timestamps. The public leaderboard may show your display name, avatar, score and test mode.</li>
-          <li><strong class="text-white">Browser storage:</strong> Preferences such as theme, keystroke sound settings and local drill progress are saved in your browser. The latest completed practice result and the name you enter for printing are kept in the current tab using session storage.</li>
+          <li><strong class="text-white">Browser storage:</strong> Local storage keeps preferences such as theme and sound, lesson and vocabulary progress, and Arcade records, including Ghost Racer replays. After sign-in, TypeNest also stores your account identifier, display name and available profile photo URL for account display and signed-in features. The latest completed practice result and the name you enter for printing are kept in the current tab using session storage.</li>
           <li><strong class="text-white">Contact messages:</strong> When you submit the <a href="contact.html" class="text-indigo-300 underline">contact form</a>, we store your name, email address, subject, message and submission time in Cloud Firestore to review and respond to your request.</li>
         </ul>
       </section>
@@ -113,19 +113,13 @@
           <i class="fa-solid fa-cookie-bite text-indigo-400" aria-hidden="true"></i>
           <span>3. Advertising and cookies</span>
         </h2>
-        <p>Some TypeNest pages include Google AdSense. When ads are served, these practices may apply:</p>
-        <ul class="list-disc pl-5 space-y-2 text-slate-300">
-          <li>Third parties, including Google, may place or read cookies and use web beacons, IP addresses or other identifiers to serve and measure ads. These technologies may collect and share information about your browser and visits.</li>
-          <li>Where personalised ads are enabled and permitted, Google and its partners may use information from your visits to TypeNest and other sites to select ads.</li>
-          <li>You can opt out of personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline font-medium">Google Ads Settings</a>, or learn how Google uses data from partner sites at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline font-medium">policies.google.com</a>.</li>
-          <li>You can also opt out of some third-party vendors' interest-based advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline font-medium">aboutads.info</a>.</li>
-        </ul>
-        <p>If a privacy choices message is shown on TypeNest, use it to manage the choices it offers. You can also block or delete cookies in your browser settings, though some features may not work as expected.</p>
+        <p>This version of TypeNest does not load Google AdSense or Google Analytics. Browser storage supports features such as sign-in, preferences and local practice, as described above.</p>
+        <p>If TypeNest enables advertising or audience measurement in the future, we will update this notice and provide applicable consent choices, including how to change or withdraw them. If Google advertising is enabled, Google and its partners may use cookies, web beacons, IP addresses or other identifiers to serve and measure ads. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline">how Google uses information from partner sites</a>.</p>
       </section>
 
       <section class="space-y-2" aria-labelledby="s4">
         <h2 id="s4" class="text-lg font-bold text-white">4. Third-party services</h2>
-        <p>TypeNest uses Firebase Authentication for sign-in and Cloud Firestore for supported account and typing records and contact messages. Some guides load Google Analytics to help measure site use. Pages also load resources such as Google Fonts and scripts from content delivery networks. These services can receive browser details and your IP address when your browser connects to them.</p>
+        <p>TypeNest uses Firebase Authentication for sign-in and Cloud Firestore for supported account and typing records and contact messages. Pages also load resources such as Google Fonts, icons and scripts from content delivery networks. These services can receive browser details and your IP address when your browser connects to them.</p>
       </section>
 
       <section class="space-y-2" aria-labelledby="s5">
@@ -140,7 +134,7 @@
 
       <section class="space-y-2 bg-[#111827]/50 border border-slate-800 rounded-2xl p-5" aria-labelledby="s7">
         <h2 id="s7" class="text-lg font-bold text-white">7. Children</h2>
-        <p>TypeNest is an educational site and is used by students. We do not knowingly want to collect personal data from children without the consent that applicable law requires. Under India's Digital Personal Data Protection (DPDP) Act, 2023, a child is a person under 18. If you are a parent or guardian and believe your child has provided personal data without your permission, email us and we will review and delete it.</p>
+        <p>Students can use the guides, lessons and local practice without creating an account. Children should use guest practice with a parent or guardian's guidance. Before a child creates an account, posts a public score or sends a message, a parent or guardian should review what will be shared and give permission where required. If you believe a child has shared information without the required permission, contact us to request review or deletion.</p>
       </section>
 
       <section class="space-y-2" aria-labelledby="s8">
