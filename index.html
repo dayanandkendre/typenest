@@ -98,6 +98,39 @@
       color: #ffffff !important;
       box-shadow: 0 0 14px rgba(99, 102, 241, 0.7) !important;
     }
+    main:has(> #home-daily-challenge) { padding-top: 1rem; }
+    main > #home-daily-challenge {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      min-height: 54px;
+      margin-block-start: 0;
+      padding: .2rem .75rem;
+      border: 1px solid #334155;
+      border-radius: .85rem;
+      background: #111a2e;
+      color: #f1f5f9;
+    }
+    main > #home-daily-challenge + div { margin-block-start: .5rem; }
+    #home-daily-challenge:hover { border-color: #818cf8; }
+    #home-daily-challenge:focus-visible { outline: 2px solid #818cf8; outline-offset: 3px; }
+    #home-daily-challenge .daily-calendar { color: #a5b4fc; flex: none; }
+    #home-daily-challenge .daily-label { display: grid; line-height: 1.35; }
+    #home-daily-challenge .daily-title { font-size: .875rem; font-weight: 750; }
+    #home-daily-challenge .daily-subtitle { color: #cbd5e1; font-size: .75rem; }
+    #home-daily-challenge .daily-cta {
+      flex: none;
+      margin-inline-start: auto;
+      padding: .35rem .6rem;
+      border-radius: .5rem;
+      background: #4338ca;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    html:not(.dark) #home-daily-challenge { background: #eef2ff; border-color: #c7d2fe; color: #1e1b4b; }
+    html:not(.dark) #home-daily-challenge .daily-calendar { color: #4338ca; }
+    html:not(.dark) #home-daily-challenge .daily-subtitle { color: #475569; }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
@@ -110,6 +143,15 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
     <h1 class="sr-only">Free Typing Test and Practice Arena</h1>
+
+    <a id="home-daily-challenge" class="home-daily-challenge" href="/daily-challenge/">
+      <i class="fa-solid fa-calendar-day daily-calendar" aria-hidden="true"></i>
+      <span class="daily-label">
+        <span class="daily-title">Daily Typing Challenge</span>
+        <span class="daily-subtitle">60 seconds · New passage every day</span>
+      </span>
+      <span class="daily-cta">Play Today</span>
+    </a>
 
     <!-- Test Control Bar & Category Selectors -->
     <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 shadow-xl backdrop-blur flex flex-wrap items-center justify-between gap-4">

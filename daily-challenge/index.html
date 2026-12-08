@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Daily Typing Challenge | TypeNest</title>
+  <meta name="description" content="Type the same new English passage as other TypeNest players in 60 seconds. Track your net WPM, accuracy and daily streak in your browser.">
+  <link rel="canonical" href="https://typenest.in/daily-challenge/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TypeNest">
+  <meta property="og:title" content="Daily Typing Challenge | TypeNest">
+  <meta property="og:description" content="A new English passage each day, one minute to type it, and personal progress saved in your browser.">
+  <meta property="og:url" content="https://typenest.in/daily-challenge/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/daily-challenge.css">
+  <script src="/assets/js/typing-test.js" defer></script>
+  <script src="/assets/js/daily-challenge.js" defer></script>
+</head>
+<body class="daily-challenge">
+  <a class="dc-skip" href="#challenge">Skip to challenge</a>
+  <header class="dc-header">
+    <div class="dc-wrap">
+      <a class="dc-brand" href="/"><span class="dc-brand-icon" aria-hidden="true">⌨</span>TypeNest</a>
+      <nav aria-label="Main navigation">
+        <a href="/">Typing Arena</a>
+        <a href="/tests.html">Timed Tests</a>
+        <a href="/daily-challenge/" aria-current="page">Daily Challenge</a>
+      </nav>
+    </div>
+  </header>
+  <main id="challenge" class="dc-wrap" tabindex="-1">
+    <header class="dc-intro">
+      <div>
+        <h1>Daily Typing Challenge</h1>
+        <p>One English passage. 60 seconds. A fresh start every day.</p>
+      </div>
+      <div class="dc-intro-side">
+        <div class="dc-date">
+          <span><time id="dc-date"></time><span id="dc-number"></span></span>
+          <span id="dc-countdown"></span>
+        </div>
+        <button class="dc-button dc-secondary" id="dc-show-history" type="button" aria-haspopup="dialog">History</button>
+      </div>
+    </header>
+    <section aria-label="Typing challenge">
+      <dl class="dc-stats" id="dc-stats" aria-label="Live statistics" hidden>
+        <div><dt>Net WPM</dt><dd id="dc-netWpm">0</dd></div>
+        <div><dt>Accuracy</dt><dd id="dc-accuracy">—</dd></div>
+        <div><dt>Time left</dt><dd id="dc-seconds">60s</dd></div>
+        <div><dt>Correct chars</dt><dd id="dc-correctChars">0</dd></div>
+        <div><dt>Typed chars</dt><dd id="dc-totalChars">0</dd></div>
+        <div><dt>Errors left</dt><dd id="dc-errors">0</dd></div>
+      </dl>
+      <div class="dc-panel dc-arena" id="dc-arena">
+        <div class="dc-toolbar">
+          <div class="dc-passage-label">
+            <h2 id="dc-passage-heading">Challenge passage</h2>
+            <p id="dc-status" class="dc-status" role="status" aria-atomic="true">Loading the daily passage…</p>
+          </div>
+          <div class="dc-actions" id="dc-actions" hidden>
+            <button class="dc-button dc-secondary" id="dc-show-result" type="button" aria-haspopup="dialog" hidden>View result</button>
+            <button class="dc-button dc-secondary" id="dc-restart" type="button" disabled>Restart</button>
+            <button class="dc-button" id="dc-start" type="button">Start 60-second test</button>
+          </div>
+        </div>
+        <noscript><p>Enable JavaScript to load the daily passage and use the timer.</p></noscript>
+        <button class="dc-button dc-secondary" id="dc-retry" type="button" hidden>Retry loading</button>
+        <div id="dc-play" hidden>
+          <div id="dc-passage-frame" class="dc-passage" role="region"
+            aria-labelledby="dc-passage-heading" tabindex="0">
+            <div id="dc-display" aria-hidden="true"></div>
+          </div>
+          <p id="dc-readable" class="dc-sr"></p>
+          <p id="dc-instructions">Select Start, then type the passage. Restart clears the current attempt.</p>
+          <textarea id="dc-input" rows="1" aria-label="Type the challenge passage" aria-describedby="dc-instructions dc-readable"
+            autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" disabled></textarea>
+        </div>
+      </div>
+    </section>
+    <div class="dc-below-arena">
+      <p id="dc-storage" role="status" hidden>Browser storage is unavailable or full. New results are available for this visit.</p>
+      <details class="dc-rules" id="dc-rules">
+        <summary>How the challenge works</summary>
+        <div class="dc-rules-copy">
+          <p>Everyone receives the same passage for the date in India Standard Time (IST). The passage changes at midnight IST. A test already in progress keeps its original passage, even if midnight passes.</p>
+          <p>The timer starts when you select Start. If you reach the end of the passage early, your input locks and the result appears after the full minute. Leave at least one typed character to record a result.</p>
+          <p>Net WPM uses five typed characters per word and deducts errors left in your input. Accuracy counts correct typing attempts. Correcting a typo clears the remaining error, while the original mistyped attempt still counts toward accuracy.</p>
+          <p>You can play as a guest and retry any number of times. TypeNest saves result summaries in this browser to calculate personal bests and count consecutive days played. Sharing is optional and shares the date, score and public challenge link.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="dc-footer">
+    <div class="dc-wrap">
+      <span>TypeNest</span>
+      <nav aria-label="Footer navigation">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="dc-dialog" id="dc-result" aria-labelledby="dc-result-title">
+    <header class="dc-result-header">
+      <span class="dc-result-trophy" id="dc-result-trophy" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <path d="M7 4h10v4a5 5 0 0 1-10 0V4ZM7 6H3v1a4 4 0 0 0 4 4m10-5h4v1a4 4 0 0 1-4 4m-5 2v5m-4 2h8m-6-2h4"/>
+        </svg>
+      </span>
+      <div class="dc-result-heading">
+        <h2 id="dc-result-title" tabindex="-1">Challenge Completed!</h2>
+        <p class="dc-result-meta"><span id="dc-result-number"></span><time id="dc-result-date"></time></p>
+      </div>
+      <form method="dialog">
+        <button class="dc-button dc-secondary dc-result-close" type="submit" aria-label="Close result">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+    </header>
+    <div class="dc-result-dashboard" id="dc-result-dashboard" hidden>
+      <dl class="dc-result-scores">
+        <div class="dc-result-speed">
+          <dt>Net speed</dt>
+          <dd>
+            <span class="dc-result-speed-value"><span id="dc-result-wpm"></span> <span class="dc-result-unit">WPM</span></span>
+            <span class="dc-result-badge" id="dc-result-new-best" hidden>New Personal Best</span>
+          </dd>
+        </div>
+        <div class="dc-result-accuracy">
+          <dt>Accuracy</dt>
+          <dd class="dc-result-gauge">
+            <svg viewBox="0 0 96 96" fill="none" aria-hidden="true" focusable="false">
+              <circle class="dc-result-track" cx="48" cy="48" r="41" stroke-width="7"/>
+              <circle id="dc-result-arc" cx="48" cy="48" r="41" stroke-width="7"
+                pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 48 48)"/>
+            </svg>
+            <span id="dc-result-accuracy"></span>
+          </dd>
+        </div>
+      </dl>
+      <dl class="dc-result-metrics">
+        <div><dt>Correct characters</dt><dd id="dc-result-correct"></dd></div>
+        <div><dt>Typed characters</dt><dd id="dc-result-typed"></dd></div>
+        <div><dt>Uncorrected errors</dt><dd id="dc-result-errors"></dd></div>
+        <div><dt>CPM</dt><dd id="dc-result-cpm"></dd></div>
+        <div><dt>Duration</dt><dd id="dc-result-duration"></dd></div>
+      </dl>
+      <dl class="dc-result-progress">
+        <div><dt>Current streak</dt><dd id="dc-result-streak"></dd></div>
+        <div><dt>Personal best</dt><dd id="dc-result-best"></dd></div>
+      </dl>
+      <p class="dc-result-tip"><strong>Tip</strong> <span id="dc-result-tip"></span></p>
+    </div>
+    <div class="dc-result-empty" id="dc-result-empty" hidden>
+      <p><strong>No result recorded.</strong></p>
+      <p>Keep at least one typed character until the minute ends.</p>
+    </div>
+    <div class="dc-result-actions">
+      <button class="dc-button" id="dc-play-again" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7Z"/></svg>
+        Play Again
+      </button>
+      <button class="dc-button dc-secondary" id="dc-share" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M12 15V3M8 7l4-4 4 4m2 4h2v9H4v-9h2"/>
+        </svg>
+        Share Result
+      </button>
+    </div>
+    <p id="dc-share-status" role="status"></p>
+    <div id="dc-copy" hidden>
+      <label for="dc-share-text">Copy this result</label>
+      <textarea id="dc-share-text" rows="3" readonly></textarea>
+    </div>
+  </dialog>
+  <dialog class="dc-dialog" id="dc-progress" aria-labelledby="dc-progress-title">
+    <header class="dc-dialog-header">
+      <h2 id="dc-progress-title" tabindex="-1">Progress &amp; history</h2>
+      <form method="dialog"><button class="dc-button dc-secondary dc-close" type="submit" aria-label="Close history">×</button></form>
+    </header>
+    <dl class="dc-progress">
+      <div><dt>Current streak</dt><dd id="dc-streak">0 days</dd></div>
+      <div><dt>Longest streak</dt><dd id="dc-longest">0 days</dd></div>
+      <div><dt>Days completed</dt><dd id="dc-completed">0</dd></div>
+      <div><dt>Today's best</dt><dd id="dc-today-best">—</dd></div>
+      <div><dt>All-time best</dt><dd id="dc-all-best">—</dd></div>
+    </dl>
+    <h3>Recent challenges</h3>
+    <p id="dc-no-history">Your best result from each completed day will appear here.</p>
+    <ul class="dc-history" id="dc-history" aria-label="Recent challenge results"></ul>
+  </dialog>
+</body>
+</html>

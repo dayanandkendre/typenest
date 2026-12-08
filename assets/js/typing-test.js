@@ -55,7 +55,10 @@
     }
   }
 
-  function create({ input, display, mode, onUpdate, onFinish, onCursor, onAttempt, onReset }) {
+  function create({
+    input, display, mode, onUpdate, onFinish, onCursor, onAttempt, onReset,
+    finishOnPassage = true, persistPracticeResult = true
+  }) {
     let target = [];
     let typed = [];
     let cells = [];
@@ -65,6 +68,7 @@
     let startedAt = null;
     let timer;
     let completed = false;
+    let sealed = false;
     let composition = null;
     let pendingCommit;
     let replacement = null;
@@ -93,19 +97,20 @@
           : 'text-rose-400 bg-rose-500/20 underline decoration-rose-500 rounded px-0.5';
         cells[i].className = appearance;
       }
-      const current = completed ? null : cells[cursor];
+      const current = completed || sealed ? null : cells[cursor];
       if (current) current.classList.add('typing-cursor');
       onCursor?.(current, current ? target[cursor] : null);
     }
 
     function finish(reason) {
+      if (completed) return;
       clearInterval(timer);
       clearTimeout(pendingCommit);
       completed = true;
       input.readOnly = true;
       const stats = snapshot();
       // A timeout after deleting all input does not produce a certificate.
-      if (stats.totalChars > 0) {
+      if (persistPracticeResult && stats.totalChars > 0) {
         try {
           sessionStorage.setItem(resultKey, JSON.stringify({
             ...stats, version: 1, finishedBy: reason, completedAt: Date.now()
@@ -120,11 +125,14 @@
     }
 
     function start() {
+      if (startedAt !== null || completed || !target.length) return;
       startedAt = performance.now();
-      try {
-        sessionStorage.removeItem(resultKey);
-      } catch {
-        // The typing test can run without storage.
+      if (persistPracticeResult) {
+        try {
+          sessionStorage.removeItem(resultKey);
+        } catch {
+          // The typing test can run without storage.
+        }
       }
       timer = setInterval(() => {
         const ms = elapsed();
@@ -134,8 +142,9 @@
     }
 
     function commit(selectedText = null) {
-      if (completed || !target.length) return;
+      if (completed || sealed || !target.length) return;
       if (duration && elapsed() >= duration * 1000) {
+        if (!finishOnPassage) input.value = typed.join('');
         finish('time');
         return;
       }
@@ -169,8 +178,12 @@
         onAttempt?.(correct);
       }
       typed = next;
-      if (typed.length === target.length) finish('passage');
+      if (typed.length === target.length && finishOnPassage) finish('passage');
       else {
+        if (typed.length === target.length) {
+          sealed = true;
+          input.readOnly = true;
+        }
         paint();
         onUpdate(snapshot());
       }
@@ -179,6 +192,7 @@
     // Native composition updates may arrive before or after compositionend.
     // Reconcile the final textarea once, and avoid counting interim candidates.
     input.addEventListener('compositionstart', () => {
+      if (completed || sealed) return;
       clearTimeout(pendingCommit);
       replacement = null;
       composition = { value: input.value, start: input.selectionStart, end: input.selectionEnd };
@@ -242,6 +256,7 @@
     });
 
     return {
+      begin: start,
       reset(text, seconds) {
         clearInterval(timer);
         clearTimeout(pendingCommit);
@@ -254,6 +269,7 @@
         correctAttempts = 0;
         startedAt = null;
         completed = false;
+        sealed = false;
         input.readOnly = false;
         input.value = '';
         cells = target.map((ch, i) => {
@@ -271,5 +287,5 @@
     };
   }
 
-  window.TypeNestTypingTest = { create, readResult };
+  window.TypeNestTypingTest = { create, readResult, scores };
 })();
