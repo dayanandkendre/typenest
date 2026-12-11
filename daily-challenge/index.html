@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
+  <script>try { document.documentElement.classList.toggle("dark", localStorage.getItem("tn_theme") !== "light"); } catch (_) {}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
@@ -13,22 +14,32 @@
   <meta property="og:description" content="A new English passage each day, one minute to type it, and personal progress saved in your browser.">
   <meta property="og:url" content="https://typenest.in/daily-challenge/">
   <link rel="icon" href="/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="/assets/css/daily-challenge.css">
   <script src="/assets/js/typing-test.js" defer></script>
   <script src="/assets/js/daily-challenge.js" defer></script>
 </head>
 <body class="daily-challenge">
   <a class="dc-skip" href="#challenge">Skip to challenge</a>
-  <header class="dc-header">
-    <div class="dc-wrap">
-      <a class="dc-brand" href="/"><span class="dc-brand-icon" aria-hidden="true">⌨</span>TypeNest</a>
-      <nav aria-label="Main navigation">
-        <a href="/">Typing Arena</a>
-        <a href="/tests.html">Timed Tests</a>
-        <a href="/daily-challenge/" aria-current="page">Daily Challenge</a>
-      </nav>
-    </div>
-  </header>
+  <nav id="tn-static-nav" aria-label="Main" class="bg-[#0f172a] border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="/" class="font-bold text-white">TypeNest Academy</a><a href="/">Typing Test</a><a href="/tests.html">Timed Tests</a><a href="/courses.html">Courses</a><a href="/learn/learn.html">Lessons</a><a href="/arcade/">Games</a><a href="/blog.html">Guides &amp; Tips</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
   <main id="challenge" class="dc-wrap" tabindex="-1">
     <header class="dc-intro">
       <div>
@@ -91,15 +102,7 @@
       </details>
     </div>
   </main>
-  <footer class="dc-footer">
-    <div class="dc-wrap">
-      <span>TypeNest</span>
-      <nav aria-label="Footer navigation">
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/contact.html">Contact</a>
-      </nav>
-    </div>
-  </footer>
+  <footer id="tn-static-footer" class="border-t border-slate-800 bg-[#0f172a] px-4 py-6 text-xs text-slate-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"><span>&copy; 2026 TypeNest Academy</span><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/faq.html">FAQ</a><a href="/blog.html">Guides</a></footer>
   <dialog class="dc-dialog" id="dc-result" aria-labelledby="dc-result-title">
     <header class="dc-result-header">
       <span class="dc-result-trophy" id="dc-result-trophy" aria-hidden="true">
@@ -189,5 +192,6 @@
     <p id="dc-no-history">Your best result from each completed day will appear here.</p>
     <ul class="dc-history" id="dc-history" aria-label="Recent challenge results"></ul>
   </dialog>
+  <script type="module" src="/assets/js/layout.js"></script>
 </body>
 </html>

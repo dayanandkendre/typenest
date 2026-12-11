@@ -1,4 +1,4 @@
-:root {
+:root:has(body.daily-vocabulary) {
   color-scheme: dark;
   font: 100%/1.45 system-ui, "Nirmala UI", sans-serif;
   color: #f1f3ff;
@@ -8,34 +8,34 @@
   --accent: #bcb8ff;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body {
+body.daily-vocabulary *, body.daily-vocabulary *::before, body.daily-vocabulary *::after { box-sizing: border-box; }
+body.daily-vocabulary [hidden] { display: none !important; }
+body.daily-vocabulary {
   margin: 0;
   min-height: 100vh;
   background: radial-gradient(ellipse at 50% 0%, #24234b, transparent 42rem), #0b1020;
 }
-.shell { width: min(54rem, calc(100% - 2rem)); margin-inline: auto; }
-.site-header { border-bottom: 1px solid var(--line); background: #10152a; }
-.site-header nav, .site-footer, .page-heading, .card-heading, .actions {
+body.daily-vocabulary .shell { width: min(54rem, calc(100% - 2rem)); margin-inline: auto; }
+body.daily-vocabulary :where(main, #result, #progress) .site-header { border-bottom: 1px solid var(--line); background: #10152a; }
+body.daily-vocabulary :where(main, #result, #progress) .site-header nav, body.daily-vocabulary :where(main, #result, #progress) .site-footer, body.daily-vocabulary :where(main, #result, #progress) .page-heading, body.daily-vocabulary :where(main, #result, #progress) .card-heading, body.daily-vocabulary :where(main, #result, #progress) .actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .5rem 1rem;
 }
-.site-header nav { min-height: 3rem; }
-a { color: var(--accent); text-underline-offset: .2em; }
-.brand { color: #f1f3ff; font-weight: 800; text-decoration: none; }
-.brand span, .meta, #schedule, .site-footer, #typing-help { color: var(--muted); }
-.brand span { font-weight: 500; }
-.page-heading { margin: .85rem 0 .65rem; }
-h1, h2, h3, p, ol, ul, dl, fieldset { margin: 0; }
-h1 { font-size: clamp(1.4rem, 4.5vw, 2rem); line-height: 1.2; }
-h2 { font-size: clamp(1.35rem, 4.5vw, 1.85rem); line-height: 1.2; }
-h3 { font-size: 1.03rem; }
-#schedule, .meta { font-size: .875rem; }
-.stages {
+body.daily-vocabulary :where(main, #result, #progress) .site-header nav { min-height: 3rem; }
+body.daily-vocabulary :where(main, #result, #progress) a { color: var(--accent); text-underline-offset: .2em; }
+body.daily-vocabulary :where(main, #result, #progress) .brand { color: #f1f3ff; font-weight: 800; text-decoration: none; }
+body.daily-vocabulary :where(main, #result, #progress) .brand span, body.daily-vocabulary :where(main, #result, #progress) .meta, body.daily-vocabulary :where(main, #result, #progress) #schedule, body.daily-vocabulary :where(main, #result, #progress) .site-footer, body.daily-vocabulary :where(main, #result, #progress) #typing-help { color: var(--muted); }
+body.daily-vocabulary :where(main, #result, #progress) .brand span { font-weight: 500; }
+body.daily-vocabulary :where(main, #result, #progress) .page-heading { margin: .85rem 0 .65rem; }
+body.daily-vocabulary :where(main, #result, #progress) h1, body.daily-vocabulary :where(main, #result, #progress) h2, body.daily-vocabulary :where(main, #result, #progress) h3, body.daily-vocabulary :where(main, #result, #progress) p, body.daily-vocabulary :where(main, #result, #progress) ol, body.daily-vocabulary :where(main, #result, #progress) ul, body.daily-vocabulary :where(main, #result, #progress) dl, body.daily-vocabulary :where(main, #result, #progress) fieldset { margin: 0; }
+body.daily-vocabulary :where(main, #result, #progress) h1 { font-size: clamp(1.4rem, 4.5vw, 2rem); line-height: 1.2; }
+body.daily-vocabulary :where(main, #result, #progress) h2 { font-size: clamp(1.35rem, 4.5vw, 1.85rem); line-height: 1.2; }
+body.daily-vocabulary :where(main, #result, #progress) h3 { font-size: 1.03rem; }
+body.daily-vocabulary :where(main, #result, #progress) #schedule, body.daily-vocabulary :where(main, #result, #progress) .meta { font-size: .875rem; }
+body.daily-vocabulary :where(main, #result, #progress) .stages {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .35rem;
@@ -43,7 +43,7 @@ h3 { font-size: 1.03rem; }
   padding: 0;
   margin-bottom: .65rem;
 }
-.stages li {
+body.daily-vocabulary :where(main, #result, #progress) .stages li {
   border: 1px solid var(--line);
   border-radius: .55rem;
   color: var(--muted);
@@ -51,8 +51,8 @@ h3 { font-size: 1.03rem; }
   text-align: center;
   font-size: .88rem;
 }
-.stages [aria-current="step"] { background: #38316d; border-color: #8c82f6; color: #fff; font-weight: 700; }
-.panel, dialog {
+body.daily-vocabulary :where(main, #result, #progress) .stages [aria-current="step"] { background: #38316d; border-color: #8c82f6; color: #fff; font-weight: 700; }
+body.daily-vocabulary .panel, body.daily-vocabulary dialog {
   border: 1px solid var(--line);
   border-radius: 1rem;
   padding: clamp(.85rem, 2.3vw, 1.25rem);
@@ -60,15 +60,15 @@ h3 { font-size: 1.03rem; }
   box-shadow: 0 12px 40px #02050e55;
   overflow-wrap: anywhere;
 }
-#content, #typing, .dialog-stack { display: grid; gap: .55rem; }
-.bilingual { padding: .48rem .7rem; border-left: 3px solid #7f77df; background: #1c2541; border-radius: .35rem; }
-.bilingual p + p { margin-top: .15rem; }
-.bilingual [lang="mr"] { color: #dfddff; }
-#content > [role="status"]:empty { position: absolute; }
-details { min-width: 0; }
-summary { color: var(--accent); cursor: pointer; padding: .25rem 0; }
-.actions { justify-content: flex-end; margin-top: .7rem; }
-button {
+body.daily-vocabulary :where(main, #result, #progress) #content, body.daily-vocabulary :where(main, #result, #progress) #typing, body.daily-vocabulary :where(main, #result, #progress) .dialog-stack { display: grid; gap: .55rem; }
+body.daily-vocabulary :where(main, #result, #progress) .bilingual { padding: .48rem .7rem; border-left: 3px solid #7f77df; background: #1c2541; border-radius: .35rem; }
+body.daily-vocabulary :where(main, #result, #progress) .bilingual p + p { margin-top: .15rem; }
+body.daily-vocabulary :where(main, #result, #progress) .bilingual [lang="mr"] { color: #dfddff; }
+body.daily-vocabulary :where(main, #result, #progress) #content > [role="status"]:empty { position: absolute; }
+body.daily-vocabulary :where(main, #result, #progress) details { min-width: 0; }
+body.daily-vocabulary :where(main, #result, #progress) summary { color: var(--accent); cursor: pointer; padding: .25rem 0; }
+body.daily-vocabulary :where(main, #result, #progress) .actions { justify-content: flex-end; margin-top: .7rem; }
+body.daily-vocabulary :where(main, #result, #progress) button {
   border: 1px solid #9186ff;
   border-radius: .55rem;
   padding: .45rem .8rem;
@@ -79,16 +79,16 @@ button {
   font-weight: 650;
   cursor: pointer;
 }
-button:hover:not(:disabled) { background: #6357cd; }
-button.secondary { background: #202947; border-color: #59678e; }
-button.secondary:hover:not(:disabled) { background: #303b5f; }
-button:disabled { opacity: .62; cursor: default; }
-:focus-visible, .typing-surface:focus-within { outline: 2px solid #d6caff; outline-offset: 3px; }
-h2[tabindex="-1"]:focus { outline-offset: .2rem; }
-fieldset { min-inline-size: 0; padding: 0; border: 0; }
-legend { padding: 0; margin-bottom: .45rem; font-weight: 650; }
-.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
-.option {
+body.daily-vocabulary :where(main, #result, #progress) button:hover:not(:disabled) { background: #6357cd; }
+body.daily-vocabulary :where(main, #result, #progress) button.secondary { background: #202947; border-color: #59678e; }
+body.daily-vocabulary :where(main, #result, #progress) button.secondary:hover:not(:disabled) { background: #303b5f; }
+body.daily-vocabulary :where(main, #result, #progress) button:disabled { opacity: .62; cursor: default; }
+body.daily-vocabulary :where(main, #result, #progress) :focus-visible, body.daily-vocabulary :where(main, #result, #progress) .typing-surface:focus-within { outline: 2px solid #d6caff; outline-offset: 3px; }
+body.daily-vocabulary :where(main, #result, #progress) h2[tabindex="-1"]:focus { outline-offset: .2rem; }
+body.daily-vocabulary :where(main, #result, #progress) fieldset { min-inline-size: 0; padding: 0; border: 0; }
+body.daily-vocabulary :where(main, #result, #progress) legend { padding: 0; margin-bottom: .45rem; font-weight: 650; }
+body.daily-vocabulary :where(main, #result, #progress) .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+body.daily-vocabulary :where(main, #result, #progress) .option {
   display: flex;
   align-items: center;
   gap: .55rem;
@@ -99,20 +99,20 @@ legend { padding: 0; margin-bottom: .45rem; font-weight: 650; }
   min-height: 2.65rem;
   cursor: pointer;
 }
-.option input { flex: none; margin: 0; accent-color: #a79aff; }
-.option:has(:checked) { border-color: #b7adff; background: #382e65; }
-.option.correct { border-color: #62d6a7; }
-.option.incorrect { border-color: #ff9bae; }
-.feedback { color: #e0dcff; }
-.typing-surface { position: relative; border: 1px solid #6876a1; border-radius: .65rem; background: #10172b; }
-#typing-display, #typing-input {
+body.daily-vocabulary :where(main, #result, #progress) .option input { flex: none; margin: 0; accent-color: #a79aff; }
+body.daily-vocabulary :where(main, #result, #progress) .option:has(:checked) { border-color: #b7adff; background: #382e65; }
+body.daily-vocabulary :where(main, #result, #progress) .option.correct { border-color: #62d6a7; }
+body.daily-vocabulary :where(main, #result, #progress) .option.incorrect { border-color: #ff9bae; }
+body.daily-vocabulary :where(main, #result, #progress) .feedback { color: #e0dcff; }
+body.daily-vocabulary :where(main, #result, #progress) .typing-surface { position: relative; border: 1px solid #6876a1; border-radius: .65rem; background: #10172b; }
+body.daily-vocabulary :where(main, #result, #progress) #typing-display, body.daily-vocabulary :where(main, #result, #progress) #typing-input {
   min-height: 3.4rem;
   padding: .65rem .8rem;
   font: 1.2rem/1.55 ui-monospace, Consolas, monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-#typing-input {
+body.daily-vocabulary :where(main, #result, #progress) #typing-input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -121,22 +121,22 @@ legend { padding: 0; margin-bottom: .45rem; font-weight: 650; }
   resize: none;
   border: 0;
 }
-.text-emerald-400 { color: #70edb4; }
-.text-rose-400 { color: #ffadba; background: #662842; text-decoration: underline; }
-.typing-cursor { border-radius: .13em; box-shadow: inset 2px 0 #d1c7ff; background-color: #3c3470; }
-#storage-notice { margin-bottom: .5rem; color: #ffe2aa; }
-.site-footer { padding-block: .35rem; font-size: .8rem; }
-dialog { color: inherit; width: min(36rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); }
-dialog::backdrop { background: #050816bb; }
-.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .4rem; }
-.metrics div { padding: .45rem .6rem; background: #202947; border-radius: .55rem; }
-.metrics dt { color: var(--muted); font-size: .85rem; }
-.metrics dd { margin: 0; font-weight: 700; }
-.badge { color: #f9da99; font-weight: 700; }
-.history-list { padding-left: 1.25rem; }
-.history-list li + li { margin-top: .35rem; }
-.review-list { display: flex; flex-wrap: wrap; gap: .35rem; }
-.sr-only {
+body.daily-vocabulary :where(main, #result, #progress) .text-emerald-400 { color: #70edb4; }
+body.daily-vocabulary :where(main, #result, #progress) .text-rose-400 { color: #ffadba; background: #662842; text-decoration: underline; }
+body.daily-vocabulary :where(main, #result, #progress) .typing-cursor { border-radius: .13em; box-shadow: inset 2px 0 #d1c7ff; background-color: #3c3470; }
+body.daily-vocabulary :where(main, #result, #progress) #storage-notice { margin-bottom: .5rem; color: #ffe2aa; }
+body.daily-vocabulary :where(main, #result, #progress) .site-footer { padding-block: .35rem; font-size: .8rem; }
+body.daily-vocabulary dialog { color: inherit; width: min(36rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); }
+body.daily-vocabulary dialog::backdrop { background: #050816bb; }
+body.daily-vocabulary :where(main, #result, #progress) .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .4rem; }
+body.daily-vocabulary :where(main, #result, #progress) .metrics div { padding: .45rem .6rem; background: #202947; border-radius: .55rem; }
+body.daily-vocabulary :where(main, #result, #progress) .metrics dt { color: var(--muted); font-size: .85rem; }
+body.daily-vocabulary :where(main, #result, #progress) .metrics dd { margin: 0; font-weight: 700; }
+body.daily-vocabulary :where(main, #result, #progress) .badge { color: #f9da99; font-weight: 700; }
+body.daily-vocabulary :where(main, #result, #progress) .history-list { padding-left: 1.25rem; }
+body.daily-vocabulary :where(main, #result, #progress) .history-list li + li { margin-top: .35rem; }
+body.daily-vocabulary :where(main, #result, #progress) .review-list { display: flex; flex-wrap: wrap; gap: .35rem; }
+body.daily-vocabulary :where(main, #result, #progress) .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -146,32 +146,50 @@ dialog::backdrop { background: #050816bb; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@media (max-width: 35rem) {
-  .shell { width: calc(100% - 1rem); }
-  .options { grid-template-columns: minmax(0, 1fr); }
-  button, .option { min-height: 2.75rem; }
+@media  (max-width: 35rem) {
+  body.daily-vocabulary .shell { width: calc(100% - 1rem); }
+  body.daily-vocabulary :where(main, #result, #progress) .options { grid-template-columns: minmax(0, 1fr); }
+  body.daily-vocabulary :where(main, #result, #progress) button, body.daily-vocabulary :where(main, #result, #progress) .option { min-height: 2.75rem; }
 }
 
 /* Scoped Daily Vocabulary polish — keyboard and result presentation. */
-.keyboard-hint { text-align: right; color: var(--muted); font-size: .8rem; margin-top: .35rem; }
-.brand::before { content: "⌨"; display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: .55rem; border-radius: .65rem; background: linear-gradient(135deg,#6366f1,#4338ca); color: white; vertical-align: middle; }
-.stages li { border-radius: .65rem; }
-.stages [aria-current="step"] { box-shadow: inset 0 -2px #a5b4fc; }
-.bilingual [lang="mr"] { color: #f9d98b; }
-.option.correct { background: #153b35; border-color: #62d6a7; }
-.option.incorrect { background: #48283b; border-color: #ff9bae; }
-#typing-display, #typing-input { font-size: clamp(1.15rem,2.1vw,1.45rem); }
-#result { width: min(43rem, calc(100% - 1.5rem)); background: #111827; }
-#result-title { color: #f8fafc; }
-.result-metrics { grid-template-columns: repeat(6,minmax(0,1fr)); gap: .5rem; }
-.result-metrics > div { grid-column: span 2; background: #19243a; border: 1px solid #34425d; }
-.result-metrics > div:nth-child(-n+2) { grid-column: span 3; min-height: 5.3rem; padding: .7rem; }
-.result-metrics > div:first-child { background: #25264c; }
-.result-metrics > div:nth-child(2) { background: #142f32; position: relative; padding-right: 4.3rem; }
-.result-metrics > div:nth-child(-n+2) dd { font-size: clamp(1.3rem,3vw,1.85rem); }
-.result-metrics > div:nth-child(6), .result-metrics > div:nth-child(7) { grid-column: span 3; }
-.accuracy-ring { position: absolute; right: .65rem; top: 50%; transform: translateY(-50%); width: 3.1rem; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#34d399 var(--accuracy), #31534f 0); }
-.accuracy-ring::after { content: ""; position: absolute; inset: .35rem; border-radius: 50%; background: #142f32; }
-#progress .metrics > div { border: 1px solid #34425d; }
-@media (min-width: 48rem) and (max-height: 650px) { .page-heading { margin-block: .55rem; } .panel { padding: .9rem 1.15rem; } #content, #typing { gap: .4rem; } .actions { margin-top: .5rem; } }
-@media (max-width: 35rem) { .result-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .result-metrics > div, .result-metrics > div:nth-child(n) { grid-column: span 1; } .result-metrics > div:nth-child(-n+2) { min-height: 0; } .result-metrics > div:nth-child(2) { padding-right: .6rem; } .accuracy-ring { display: none; } }
+body.daily-vocabulary :where(main, #result, #progress) .keyboard-hint { text-align: right; color: var(--muted); font-size: .8rem; margin-top: .35rem; }
+body.daily-vocabulary :where(main, #result, #progress) .brand::before { content: "⌨"; display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: .55rem; border-radius: .65rem; background: linear-gradient(135deg,#6366f1,#4338ca); color: white; vertical-align: middle; }
+body.daily-vocabulary :where(main, #result, #progress) .stages li { border-radius: .65rem; }
+body.daily-vocabulary :where(main, #result, #progress) .stages [aria-current="step"] { box-shadow: inset 0 -2px #a5b4fc; }
+body.daily-vocabulary :where(main, #result, #progress) .bilingual [lang="mr"] { color: #f9d98b; }
+body.daily-vocabulary :where(main, #result, #progress) .option.correct { background: #153b35; border-color: #62d6a7; }
+body.daily-vocabulary :where(main, #result, #progress) .option.incorrect { background: #48283b; border-color: #ff9bae; }
+body.daily-vocabulary :where(main, #result, #progress) #typing-display, body.daily-vocabulary :where(main, #result, #progress) #typing-input { font-size: clamp(1.15rem,2.1vw,1.45rem); }
+body.daily-vocabulary #result { width: min(43rem, calc(100% - 1.5rem)); background: #111827; }
+body.daily-vocabulary #result-title { color: #f8fafc; }
+body.daily-vocabulary :where(main, #result, #progress) .result-metrics { grid-template-columns: repeat(6,minmax(0,1fr)); gap: .5rem; }
+body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div { grid-column: span 2; background: #19243a; border: 1px solid #34425d; }
+body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div:nth-child(-n/**/+2) { grid-column: span 3; min-height: 5.3rem; padding: .7rem; }
+body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div:first-child { background: #25264c; }
+body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div:nth-child(2) { background: #142f32; position: relative; padding-right: 4.3rem; }
+body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div:nth-child(-n/**/+2) dd { font-size: clamp(1.3rem,3vw,1.85rem); }
+body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div:nth-child(6), body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div:nth-child(7) { grid-column: span 3; }
+body.daily-vocabulary :where(main, #result, #progress) .accuracy-ring { position: absolute; right: .65rem; top: 50%; transform: translateY(-50%); width: 3.1rem; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#34d399 var(--accuracy), #31534f 0); }
+body.daily-vocabulary :where(main, #result, #progress) .accuracy-ring::after { content: ""; position: absolute; inset: .35rem; border-radius: 50%; background: #142f32; }
+body.daily-vocabulary #progress .metrics > div { border: 1px solid #34425d; }
+@media  (min-width: 48rem) and (max-height: 650px) { body.daily-vocabulary :where(main, #result, #progress) .page-heading { margin-block: .55rem; } body.daily-vocabulary .panel { padding: .9rem 1.15rem; } body.daily-vocabulary :where(main, #result, #progress) #content, body.daily-vocabulary :where(main, #result, #progress) #typing { gap: .4rem; } body.daily-vocabulary :where(main, #result, #progress) .actions { margin-top: .5rem; } }
+@media  (max-width: 35rem) { body.daily-vocabulary :where(main, #result, #progress) .result-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div, body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div:nth-child(n) { grid-column: span 1; } body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div:nth-child(-n/**/+2) { min-height: 0; } body.daily-vocabulary :where(main, #result, #progress) .result-metrics > div:nth-child(2) { padding-right: .6rem; } body.daily-vocabulary :where(main, #result, #progress) .accuracy-ring { display: none; } }
+
+/* Shared layout compatibility */
+body.daily-vocabulary { display:flex; flex-direction:column; }
+body.daily-vocabulary main.shell { flex:1 0 auto; padding-bottom:1rem; }
+body.daily-vocabulary :is(main, #result, #progress) :is(h1,h2,h3) { font-weight:750; }
+body.daily-vocabulary :is(#result,#progress) { margin:auto; overflow:auto; }
+body.daily-vocabulary #siteFooter { margin-top:1rem; }
+html:not(.dark):has(body.daily-vocabulary) { color-scheme:light; background:#f8fafc; --muted:#475569; --line:#cbd5e1; --accent:#4338ca; }
+html:not(.dark) body.daily-vocabulary { background:#f8fafc; color:#0f172a; }
+html:not(.dark) body.daily-vocabulary :is(.panel,#result,#progress,.bilingual,.metrics div,.option,.typing-surface) { background:#fff; color:#0f172a; border-color:#cbd5e1; }
+html:not(.dark) body.daily-vocabulary .bilingual [lang=mr] { color:#854d0e; }
+html:not(.dark) body.daily-vocabulary .option.correct { background:#dcfce7; border-color:#15803d; }
+html:not(.dark) body.daily-vocabulary .option.incorrect { background:#ffe4e6; border-color:#be123c; }
+html:not(.dark) body.daily-vocabulary .feedback { color:#334155; }
+html:not(.dark) body.daily-vocabulary #typing-display .text-emerald-400 { color:#047857; }
+html:not(.dark) body.daily-vocabulary #typing-display .text-rose-400 { color:#be123c; background:#ffe4e6; }
+html:not(.dark) body.daily-vocabulary .badge, html:not(.dark) body.daily-vocabulary #storage-notice { color:#854d0e; }
+html:not(.dark) body.daily-vocabulary .typing-cursor { color:#fff; }

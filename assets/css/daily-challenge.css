@@ -18,8 +18,8 @@
 .daily-challenge [hidden] { display: none; }
 .daily-challenge:has(.dc-dialog[open]) { overflow: hidden; }
 .daily-challenge :focus-visible { outline: 2px solid var(--dc-indigo); outline-offset: 3px; }
-.daily-challenge a { color: var(--dc-indigo); }
-.daily-challenge h1, .daily-challenge h2, .daily-challenge h3, .daily-challenge p { margin: 0; }
+.daily-challenge :is(main, .dc-dialog) a { color: var(--dc-indigo); }
+.daily-challenge :is(main, .dc-dialog) h1, .daily-challenge :is(main, .dc-dialog) h2, .daily-challenge :is(main, .dc-dialog) h3, .daily-challenge :is(main, .dc-dialog) p { margin: 0; }
 
 .dc-wrap { width: min(calc(100% - 3rem), 76rem); margin-inline: auto; }
 .dc-header {
@@ -108,7 +108,7 @@
   gap: .8rem 1.4rem;
   padding-block: .75rem .65rem;
 }
-.daily-challenge h1 {
+.daily-challenge :is(main, .dc-dialog) h1 {
   font-size: clamp(1.6rem, 2.5vw, 2.05rem);
   line-height: 1.15;
   letter-spacing: -.04em;
@@ -542,7 +542,7 @@
 #dc-copy textarea { margin-top: .25rem; }
 .dc-progress { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .dc-progress div { grid-column: span 2; }
-.dc-progress div:nth-child(n+4) { grid-column: span 3; }
+.dc-progress div:nth-child(n/**/+4) { grid-column: span 3; }
 .dc-progress dd { margin-top: .2rem; font-size: .95rem; overflow-wrap: anywhere; }
 .dc-dialog h3 { margin-top: .9rem; margin-bottom: .3rem; font-size: .95rem; }
 .dc-history { margin: 0; padding: 0; list-style: none; }
@@ -556,11 +556,11 @@
   font-size: .85rem;
 }
 
-@media (min-width: 62rem) {
+@media  (min-width: 62rem) {
   #dc-copy textarea { padding-block: .25rem; font-size: .82rem; }
 }
 
-@media (max-width: 32rem) {
+@media  (max-width: 32rem) {
   .dc-result-header { gap: .45rem; }
   .dc-result-trophy { width: 2.35rem; height: 2.35rem; }
   .dc-result-trophy svg { width: 1.25rem; height: 1.25rem; }
@@ -569,11 +569,11 @@
   .dc-result-scores .dc-result-accuracy { flex-direction: column; justify-content: center; }
   .dc-result-metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .dc-result-metrics > div { grid-column: span 2; }
-  .dc-result-metrics > div:nth-child(n+4) { grid-column: span 3; }
+  .dc-result-metrics > div:nth-child(n/**/+4) { grid-column: span 3; }
   .dc-result-actions .dc-button { flex: 1 1 auto; }
 }
 
-@media (max-width: 39rem) {
+@media  (max-width: 39rem) {
   .dc-wrap { width: calc(100% - 1.5rem); }
   .dc-header .dc-wrap { justify-content: space-between; gap: .2rem .55rem; }
   .dc-header nav a { min-height: 2.1rem; padding-inline: .4rem; font-size: .75rem; }
@@ -589,10 +589,24 @@
   .dc-rules summary { padding-block: .67rem; }
 }
 
-@media (min-width: 62rem) and (min-height: 47rem) {
+@media  (min-width: 62rem) and (min-height: 47rem) {
   .dc-header .dc-wrap { min-height: 4.45rem; }
   .dc-intro { padding-block: 1.45rem 1.05rem; }
   .dc-stats div { padding-block: .7rem; }
   .dc-arena { padding: .9rem 1.15rem 1.05rem; }
   .dc-passage { block-size: clamp(9rem, 24vh, 15rem); }
 }
+
+/* Shared layout compatibility */
+body.daily-challenge { display:flex; flex-direction:column; min-height:100vh; }
+.daily-challenge main { flex:1 0 auto; padding-bottom:1rem; }
+.daily-challenge :is(main,.dc-dialog) :is(h1,h2,h3) { font-weight:750; }
+.daily-challenge .dc-dialog { margin:auto; }
+.daily-challenge .dc-skip:focus { z-index:100; }
+html:not(.dark) body.daily-challenge { color-scheme:light; --dc-bg:#f8fafc; --dc-surface:#fff; --dc-inset:#f1f5f9; --dc-border:#cbd5e1; --dc-text:#0f172a; --dc-muted:#475569; --dc-indigo:#4338ca; }
+html:not(.dark) .daily-challenge :is(.dc-panel,.dc-rules,.dc-dialog,#dc-result,.dc-result-metrics > div,.dc-result-progress > div,.dc-result-tip,.dc-result-empty,.dc-result-scores .dc-result-speed,.dc-result-scores .dc-result-accuracy) { background:#fff; color:#0f172a; border-color:#cbd5e1; }
+html:not(.dark) .daily-challenge :is(.dc-passage,.dc-result-meta,.dc-result-dashboard dt,.dc-rules summary,#dc-countdown,.dc-result-tip strong,#dc-copy label) { color:#334155; }
+html:not(.dark) .daily-challenge :is(#dc-netWpm,.dc-result-speed-value) { color:#4338ca; }
+html:not(.dark) .daily-challenge :is(#dc-accuracy,#dc-correctChars,.dc-result-gauge,.dc-passage .text-emerald-400) { color:#047857; }
+html:not(.dark) .daily-challenge #dc-seconds { color:#854d0e; }
+html:not(.dark) .daily-challenge :is(#dc-errors,.dc-passage .text-rose-400) { color:#be123c; }
