@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly Government Exam Typing Challenge | TypeNest</title>
+  <meta name="description" content="Practise English typing for government recruitment exams with a weekly passage, 30 or 40 WPM targets and 5 or 10 minute sessions.">
+  <link rel="canonical" href="https://typenest.in/weekly-exam/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TypeNest">
+  <meta property="og:title" content="Weekly Government Exam Typing Challenge | TypeNest">
+  <meta property="og:description" content="Practise English typing for government recruitment exams with a weekly passage, 30 or 40 WPM targets and 5 or 10 minute sessions.">
+  <meta property="og:url" content="https://typenest.in/weekly-exam/">
+  <link rel="icon" href="/favicon.ico">
+  <script>try { document.documentElement.classList.toggle("dark", localStorage.getItem("tn_theme") !== "light"); } catch (_) {}</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>if (window.tailwind) tailwind.config = {darkMode: "class"};</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/weekly-exam.css">
+  <script defer src="/assets/js/typing-test.js"></script>
+  <script defer src="/assets/js/weekly-exam.js"></script>
+  <script type="module" src="/assets/js/layout.js"></script>
+</head>
+<body class="weekly-exam">
+  <a class="we-skip" href="#weekly-main">Skip to practice</a>
+  <nav id="tn-static-nav" aria-label="Main">
+    <a href="/">TypeNest Academy</a>
+    <a href="/tests.html" aria-current="location">Timed Tests</a>
+    <a href="/courses.html">Courses</a>
+    <a href="/learn/learn.html">Lessons</a>
+    <a href="/arcade/">Games</a>
+    <a href="/blog.html">Guides &amp; Tips</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <main id="weekly-main" class="we-shell" tabindex="-1">
+    <header class="we-heading">
+      <div>
+        <h1>Weekly Government Exam</h1>
+        <p id="we-schedule">New English passage each Monday at 00:00 IST</p>
+      </div>
+      <button id="we-history-open" type="button" class="we-button" hidden>History &amp; streak</button>
+    </header>
+    <section class="we-panel" aria-label="Weekly practice">
+      <div class="we-toolbar">
+        <fieldset id="we-targets" class="we-choice" disabled>
+          <legend>Target</legend>
+          <label><input type="radio" name="target" value="30" checked><span>30 WPM</span></label>
+          <label><input type="radio" name="target" value="40"><span>40 WPM</span></label>
+        </fieldset>
+        <fieldset id="we-durations" class="we-choice" disabled>
+          <legend>Duration</legend>
+          <label><input type="radio" name="duration" value="300" checked><span>5 min</span></label>
+          <label><input type="radio" name="duration" value="600"><span>10 min</span></label>
+        </fieldset>
+        <div class="we-actions">
+          <button id="we-start" class="we-button we-primary" type="button" disabled>Start practice</button>
+          <button id="we-restart" class="we-button" type="button" hidden>Restart</button>
+          <button id="we-result-open" class="we-button" type="button" hidden>View result</button>
+          <button id="we-retry-load" class="we-button" type="button" hidden>Reload passage bank</button>
+        </div>
+      </div>
+      <dl class="we-metrics we-live">
+        <div><dt>Net WPM</dt><dd id="we-net">0</dd></div>
+        <div><dt>Accuracy</dt><dd id="we-accuracy">—</dd></div>
+        <div><dt>Time left</dt><dd id="we-time">5:00</dd></div>
+        <div><dt>Correct / typed</dt><dd id="we-count">0 / 0</dd></div>
+        <div><dt>Errors</dt><dd id="we-errors">0</dd></div>
+      </dl>
+      <div id="we-arena" class="we-arena">
+        <div id="we-frame" class="we-frame"><div id="we-display" aria-hidden="true">Weekly practice opens on the approved launch Monday.</div></div>
+        <p id="we-readable" class="we-sr"></p>
+        <textarea id="we-input" class="we-sr" rows="2" aria-label="Type the weekly English passage"
+          aria-describedby="we-instructions" autocomplete="off" autocapitalize="off" autocorrect="off"
+          spellcheck="false" inputmode="text" disabled></textarea>
+      </div>
+      <p id="we-status" class="we-status" role="status">Weekly practice opens on the approved launch Monday.</p>
+      <p id="we-instructions">Type spaces and punctuation as shown. Press Escape while typing to discard the attempt.</p>
+      <p id="we-storage" class="we-notice" role="status" hidden></p>
+      <noscript><p>Enable JavaScript to use the timer and save practice results in this browser.</p></noscript>
+    </section>
+    <details class="we-guide">
+      <summary>Practice rules and scoring</summary>
+      <p>Practise English passages for government recruitment typing exams. TypeNest offers 5- and 10-minute sessions with 30 and 40 WPM practice targets. Recruitment notices set their own exam rules.</p>
+      <p>Every five typed characters count as one word for gross speed. Net speed subtracts one word for each remaining error before dividing by the minutes used. Accuracy is the percentage of typed characters that match the passage. Final results use the full selected duration.</p>
+      <p>Practice is available to guests. Your device keeps your scores, weekly streak and history in this browser.</p>
+    </details>
+  </main>
+  <footer id="tn-static-footer"><span>TypeNest Academy</span><a href="/privacy.html">Privacy Policy</a><a href="/contact.html">Contact</a></footer>
+  <dialog id="we-result" class="we-dialog" aria-labelledby="we-result-title">
+    <h2 id="we-result-title" tabindex="-1">Practice result</h2>
+    <div id="we-result-content"></div>
+    <div class="we-actions">
+      <form method="dialog"><button class="we-button" type="submit">Close</button></form>
+      <button id="we-retry" class="we-button we-primary" type="button">Retry</button>
+    </div>
+  </dialog>
+  <dialog id="we-history" class="we-dialog" aria-labelledby="we-history-title">
+    <h2 id="we-history-title" tabindex="-1">Weekly history &amp; streak</h2>
+    <div id="we-history-content"></div>
+    <p id="we-history-notice" class="we-notice" role="status" hidden></p>
+    <div class="we-actions">
+      <button id="we-clear-open" class="we-button" type="button">Clear Weekly progress</button>
+      <form method="dialog"><button class="we-button we-primary" type="submit">Close</button></form>
+    </div>
+  </dialog>
+  <dialog id="we-clear" class="we-dialog" aria-labelledby="we-clear-title">
+    <h2 id="we-clear-title" tabindex="-1">Clear Weekly progress?</h2>
+    <p>This deletes Weekly attempts, personal bests and streaks for this mode from this browser.</p>
+    <div class="we-actions">
+      <form method="dialog"><button class="we-button" type="submit">Cancel</button></form>
+      <button id="we-clear-confirm" class="we-button we-danger" type="button">Clear progress</button>
+    </div>
+  </dialog>
+</body>
+</html>

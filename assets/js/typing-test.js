@@ -57,7 +57,7 @@
 
   function create({
     input, display, mode, onUpdate, onFinish, onCursor, onAttempt, onReset,
-    finishOnPassage = true, persistPracticeResult = true
+    finishOnPassage = true, persistPracticeResult = true, allowPassageEdits = false
   }) {
     let target = [];
     let typed = [];
@@ -180,7 +180,7 @@
       typed = next;
       if (typed.length === target.length && finishOnPassage) finish('passage');
       else {
-        if (typed.length === target.length) {
+        if (typed.length === target.length && !allowPassageEdits) {
           sealed = true;
           input.readOnly = true;
         }

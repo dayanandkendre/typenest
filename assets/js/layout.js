@@ -160,6 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // 4.3 ROUTE ACTIVE STATE DETECTORS (Including Master Arcade Hub & Games)
   const isVocabActive = (fullPath.includes("/vocab/") || fullPath.startsWith("/daily-vocabulary/")) && !fullPath.includes("/vocab-word-defender/");
   const isDailyTyping = fullPath.startsWith("/daily-challenge/");
+  const isWeeklyExam = fullPath === "/weekly-exam/" || fullPath === "/weekly-exam/index.html";
   const isArcadeActive = fullPath.includes("/arcade/") || fullPath.includes("/vocab-word-defender/") || currentPath.includes("arcade");
   const isLearnActive = fullPath.includes("/learn/") || currentPath.includes("row") || currentPath.includes("wordslevel") || currentPath.includes("numberslevel") || currentPath.includes("advancedlevel");
 
@@ -199,7 +200,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <!-- Desktop navigation -->
       <nav aria-label="Main" class="hidden xl:flex items-center gap-1 whitespace-nowrap bg-slate-800/60 p-1.5 rounded-2xl border border-slate-700/60 text-xs sm:text-sm font-medium">
-        <a href="/" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${currentPath === 'index.html' && !fullPath.includes('/daily-challenge/') && !isVocabActive && !isDailyTyping && !isArcadeActive && !fullPath.includes('/curriculum/') ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
+        <a href="/" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${currentPath === 'index.html' && !fullPath.includes('/daily-challenge/') && !isVocabActive && !isDailyTyping && !isWeeklyExam && !isArcadeActive && !fullPath.includes('/curriculum/') ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
           <i class="fa-solid fa-house text-xs"></i> Arena
         </a>
         <a href="/curriculum/" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${fullPath.includes('/curriculum/') ? 'text-indigo-400 bg-slate-700/70 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
@@ -214,7 +215,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <a href="/learn/learn.html" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${isLearnActive && !fullPath.includes('/curriculum/') ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
           <i class="fa-solid fa-bullseye text-xs"></i> Drills
         </a>
-        <a href="/tests.html" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${(currentPath === 'tests.html' || isDailyTyping) ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
+        <a href="/tests.html" ${isWeeklyExam ? 'aria-current="location" ' : ''}class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${(currentPath === 'tests.html' || isDailyTyping || isWeeklyExam) ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
           <i class="fa-solid fa-stopwatch text-xs"></i> Tests
         </a>
         <a href="/courses.html" class="px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${currentPath === 'courses.html' ? 'text-indigo-400 bg-slate-700/70 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-700/40'}">
@@ -271,7 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <!-- Mobile Slide-Down Menu -->
     <nav id="mobileNavMenu" aria-label="Main" class="hidden xl:hidden bg-[#0b0f19] border-b border-slate-800 px-5 py-5 space-y-2 text-base shadow-2xl">
-      <a href="/" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${currentPath === 'index.html' && !fullPath.includes('/daily-challenge/') && !isVocabActive && !isDailyTyping && !isArcadeActive && !fullPath.includes('/curriculum/') ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
+      <a href="/" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${currentPath === 'index.html' && !fullPath.includes('/daily-challenge/') && !isVocabActive && !isDailyTyping && !isWeeklyExam && !isArcadeActive && !fullPath.includes('/curriculum/') ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
         <i class="fa-solid fa-house text-sm w-5"></i> Typing Arena
       </a>
       <a href="/curriculum/" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${fullPath.includes('/curriculum/') ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
@@ -286,7 +287,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <a href="/learn/learn.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${isLearnActive && !fullPath.includes('/curriculum/') ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
         <i class="fa-solid fa-bullseye text-sm w-5"></i> Row Practice Drills
       </a>
-      <a href="/tests.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${(currentPath === 'tests.html' || isDailyTyping) ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
+      <a href="/tests.html" ${isWeeklyExam ? 'aria-current="location" ' : ''}class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${(currentPath === 'tests.html' || isDailyTyping || isWeeklyExam) ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
         <i class="fa-solid fa-stopwatch text-sm w-5"></i> Speed Tests
       </a>
       <a href="/courses.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl ${currentPath === 'courses.html' ? 'bg-indigo-600/20 text-indigo-400 font-bold' : 'text-slate-300 hover:bg-slate-800/60'}">
