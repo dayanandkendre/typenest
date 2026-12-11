@@ -28,3 +28,87 @@
 @keyframes star-pop { from { transform: scale(0) rotate(-40deg); } to { transform: scale(1) rotate(0); } }
 
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .typing-cursor { animation: none; } }
+
+/* =========================================
+   TypeNest Vocabulary Practice
+   Compact Desktop Arena
+   ========================================= */
+
+@media (min-width: 1024px) and (max-height: 900px) {
+
+    /* Main practice container */
+    #arena {
+        max-width: 960px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    /* Level heading */
+    #arena > div:first-child {
+        margin-bottom: 10px;
+    }
+
+    /* Statistics cards */
+    #arena > div.grid {
+        margin-bottom: 8px;
+    }
+
+    #arena > div.grid > div {
+        padding: 8px 12px;
+        border-radius: 14px;
+    }
+
+    /* Progress bar */
+    #arena > [role="progressbar"] {
+        height: 6px;
+        margin-bottom: 12px;
+    }
+
+    /* Vocabulary meaning card */
+    #arena #card {
+        padding: 16px 22px;
+        margin-bottom: 12px;
+        border-radius: 20px;
+    }
+
+    #arena #card-word {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    #arena #card-phonetic {
+        margin-top: 3px;
+        font-size: 14px;
+    }
+
+    #arena #card-en {
+        margin-top: 8px;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    #arena #card-mr {
+        margin-top: 3px;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    /* Typing practice card */
+    #arena #typing-wrap {
+        padding: 16px 22px;
+        border-radius: 20px;
+    }
+
+    #arena #typing-wrap > div:first-child {
+        margin-bottom: 10px;
+    }
+
+    #arena #typing {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    #arena #typing-wrap > p:last-child {
+        margin-top: 8px;
+    }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Vocabulary Challenge | TypeNest</title>
+  <meta name="description" content="Learn five English words with Marathi meanings, practise their spellings and sentences, and check what you remember in the TypeNest daily vocabulary quiz.">
+  <link rel="canonical" href="https://typenest.in/daily-vocabulary/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daily Vocabulary Challenge | TypeNest">
+  <meta property="og:description" content="Learn five English words with Marathi meanings, practise their spellings and sentences, and check what you remember in the TypeNest daily vocabulary quiz.">
+  <meta property="og:url" content="https://typenest.in/daily-vocabulary/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/daily-vocabulary.css">
+  <script defer src="../assets/js/typing-test.js"></script>
+  <script defer src="../assets/js/daily-vocabulary.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell" aria-label="Main">
+      <a class="brand" href="/">TypeNest <span>Academy</span></a>
+      <a href="/vocab/">Vocabulary</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <div class="page-heading">
+      <div><h1>Daily Vocabulary Challenge</h1><p id="schedule"></p></div>
+      <button id="progress-open" type="button" class="secondary" hidden>My progress</button>
+    </div>
+    <ol id="stages" class="stages" aria-label="Challenge stages">
+      <li>Learn</li><li>Typing</li><li>Quiz</li>
+    </ol>
+    <p id="storage-notice" role="status" hidden>Browser storage is unavailable. Progress stays in this tab until you reload or close it.</p>
+    <p id="announcement" class="sr-only" role="status"></p>
+    <section id="stage" class="panel" aria-label="Daily challenge">
+      <div id="content">
+        <h2>Five English words each day</h2>
+        <p>Read the English and Marathi meanings and examples, then type each spelling and English sentence. The quiz gives one point for each correct answer out of five.</p>
+        <p lang="mr">पाच इंग्रजी शब्दांचे मराठी अर्थ आणि उदाहरणे वाचा. मग शब्द व इंग्रजी वाक्य टाइप करा आणि प्रश्नमंजुषा सोडवा.</p>
+        <noscript><p>Enable JavaScript to load the daily set and play the challenge.</p></noscript>
+      </div>
+      <div id="typing" hidden>
+        <p id="typing-help">Tap or tab to the passage and type it as shown. Use Backspace or the arrow keys to edit.</p>
+        <div class="typing-surface">
+          <p id="typing-target" class="sr-only"></p>
+          <div id="typing-display" aria-hidden="true"></div>
+          <textarea id="typing-input" rows="2" aria-label="Type the passage" aria-describedby="typing-help typing-target" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text"></textarea>
+        </div>
+        <p id="typing-feedback"></p>
+      </div>
+      <div id="actions" class="actions" hidden></div>
+      <p id="keyboard-hint" class="keyboard-hint" hidden></p>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>TypeNest Academy</span><a href="/privacy.html">Privacy</a></footer>
+  <dialog id="result" aria-labelledby="result-title"><div id="result-content"></div></dialog>
+  <dialog id="progress" aria-labelledby="progress-title"><div id="progress-content"></div></dialog>
+</body>
+</html>
