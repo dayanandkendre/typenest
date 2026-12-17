@@ -192,7 +192,7 @@
                     </div>
                 </div>
 
-                <p class="text-lg sm:text-xl text-slate-200 font-normal leading-relaxed">Finish a timed test on TypeNest or any other site and you get a result like <strong class="text-white">65 WPM, 98% Accuracy, 320 CPM</strong>. Most people just take the numbers as they come, pleased with a jump or annoyed by a dip. But where do those numbers actually come from?</p>
+                <p class="text-lg sm:text-xl text-slate-200 font-normal leading-relaxed">A TypeNest result might show 60 gross WPM, 59 net WPM, 98% accuracy and 300 CPM. Here is how those values are calculated.</p>
 
                 <p>Does a short word like <em class="text-slate-200">"cat"</em> count the same as <em class="text-slate-200">"internationalization"</em>? And why can one typo drag your score down so hard?</p>
 
@@ -205,7 +205,7 @@
                         <span>The "Standard Word" Rule: Why 1 Word = 5 Keystrokes</span>
                     </h2>
                     <p>If tests simply counted words separated by spaces, someone typing short words (<em class="text-slate-200">"it is in on at"</em>) would look much faster than someone typing heavier text (<em class="text-slate-200">"extraordinary psychological phenomena"</em>).</p>
-                    <p>To keep scoring fair across different passages, the typing standard defines <strong class="text-white">1 Word as exactly 5 Keystrokes</strong>. Letters, numbers, punctuation and spaces all count.</p>
+                    <p>TypeNest uses five committed text characters (graphemes) per standard word, including spaces, punctuation and numerals.</p>
 
                     <!-- Formula Box -->
                     <div class="my-6 p-6 rounded-2xl bg-slate-900/90 border border-indigo-500/30 shadow-lg">
@@ -214,9 +214,9 @@
                             <span>Standard Word Formula</span>
                         </h3>
                         <p class="font-mono text-indigo-300 text-sm sm:text-base bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 mb-3">
-                            Total Standard Words = Total Keystrokes ÷ 5
+                            Total Standard Words = Character Attempts ÷ 5
                         </p>
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Say you press 1,250 keys in a 5-minute test. That is <strong class="text-white">250 Standard Words</strong> (1,250 ÷ 5 = 250), however many dictionary words were in the text.</p>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">For example, 1,250 character attempts in five minutes equal 250 standard words, or 50 gross WPM.</p>
                     </div>
                 </section>
 
@@ -231,13 +231,13 @@
                     <h3 class="text-xl font-bold text-white mt-6 mb-2">Gross WPM (Raw Speed)</h3>
                     <p>Gross WPM is your raw speed. It counts the standard words you typed per minute and takes nothing off for mistakes.</p>
                     <div class="p-3 my-3 bg-slate-800/60 rounded-xl border border-slate-700/60 font-mono text-indigo-300 text-sm">
-                        Gross WPM = (Total Keystrokes ÷ 5) ÷ Time in Minutes
+                        Gross WPM = (Character Attempts ÷ 5) ÷ Time in Minutes
                     </div>
 
                     <h3 class="text-xl font-bold text-white mt-6 mb-2">Net WPM (True Accuracy-Adjusted Speed)</h3>
-                    <p>Net WPM is the figure employers and certification bodies actually use. It subtracts uncorrected errors, so it reflects output you could really hand in.</p>
+                    <p>TypeNest deducts remaining incorrect characters from the unrounded standard-word total before dividing by minutes. Scores are rounded to the nearest integer and net WPM cannot be negative.</p>
                     <div class="p-3 my-3 bg-slate-800/60 rounded-xl border border-slate-700/60 font-mono text-indigo-300 text-sm">
-                        Net WPM = Gross WPM - (Uncorrected Errors ÷ Time in Minutes)
+                        Net WPM = max(0, (Character Attempts ÷ 5 - Remaining Errors) ÷ Time in Minutes), rounded
                     </div>
 
                     <!-- Practical Example Callout -->
@@ -246,7 +246,7 @@
                             <i class="fa-solid fa-calculator text-indigo-400"></i>
                             <span>Practical Example</span>
                         </p>
-                        <p class="text-slate-300 mb-3">Take 300 standard words in 5 minutes with 5 uncorrected errors:</p>
+                        <p class="text-slate-300 mb-3">Take 1,500 character attempts in five minutes, 1,470 correct attempts and five remaining incorrect characters:</p>
                         <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-300">
                             <li><strong class="text-white">Gross WPM:</strong> 300 ÷ 5 = <strong class="text-indigo-300">60 WPM</strong></li>
                             <li><strong class="text-white">Error Penalty:</strong> 5 ÷ 5 = <strong class="text-rose-400">1 WPM deduction</strong></li>
@@ -264,14 +264,12 @@
                         <span>How Accuracy Percentage Is Calculated</span>
                     </h2>
                     <p>Accuracy shows how precise you were. Software works it out either from individual characters or from whole-word matches.</p>
-                    <p class="text-slate-300 leading-relaxed">
-                        In the main TypeNest tests, one committed text character counts as one attempt, including a space or newline. A letter and its combining marks count as one character. Gross CPM uses all attempts, gross WPM divides that rate by five, and net WPM subtracts the rate of incorrect positions still in the passage. Accuracy uses correct attempts, including mistakes made before a correction. The test rounds rates only after calculating them.
-                    </p>
+                    <p class="text-slate-300 leading-relaxed">TypeNest counts each committed grapheme as one attempt, including spaces and newlines. Correct attempts are counted when entered; deleting an error does not erase the earlier attempt. Remaining errors are mismatched characters in the current text. CPM = attempts ÷ elapsed minutes; gross WPM = CPM ÷ 5 before rounding. Accuracy = 100 × correct attempts ÷ attempts. All displayed metrics use Math.round; with no attempts accuracy is 100%, and with zero elapsed time speed is zero.</p>
                     <h3 class="text-xl font-bold text-white mt-6 mb-2">Character-Based Accuracy Formula</h3>
                     <div class="p-3 my-3 bg-slate-800/60 rounded-xl border border-slate-700/60 font-mono text-indigo-300 text-sm">
-                        Accuracy (%) = [(Total Correct Keystrokes ÷ Total Keystrokes Pressed) × 100]
+                        Accuracy (%) = [(Correct Character Attempts ÷ Character Attempts) × 100]
                     </div>
-                    <p>If you press 1,000 keys and make 20 typos, your accuracy is <code class="px-2 py-0.5 rounded bg-slate-800 text-indigo-300 font-mono text-sm border border-slate-700">(980 ÷ 1,000) × 100 = 98%</code>.</p>
+                    <p>1,470 correct attempts out of 1,500 gives 98% accuracy. CPM is 1,500 ÷ 5 = 300; gross WPM is 60 and net WPM is 59.</p>
                     <p>Accurate typing keeps you focused and in a steady rhythm. To get better at catching typos before you make them, see the <a href="typing-accuracy-guide.html" class="text-indigo-400 hover:text-indigo-300 underline font-medium">Complete Typing Accuracy Guide</a> and the <a href="psychology-of-typing-train-brain-for-blind-typing.html" class="text-indigo-400 hover:text-indigo-300 underline font-medium">Psychology of Typing &amp; Muscle Memory</a>.</p>
                 </section>
 
@@ -282,7 +280,7 @@
                         <span>KPH (Keystrokes Per Hour): The Data Entry Metric</span>
                     </h2>
                     <p>General typists talk in WPM, but accounting, banking and data entry recruiters often care more about <strong class="text-white">KPH (Keystrokes Per Hour)</strong>.</p>
-                    <p>KPH counts all numeric and alphanumeric entries over an hour. The 5-keystroke rule makes converting from WPM easy:</p>
+                    <p>If each counted entry represents one text character, equivalent hourly character rate = WPM × 300. Physical keypresses and official key-depression counts may differ.</p>
                     <div class="p-3 my-3 bg-slate-800/60 rounded-xl border border-slate-700/60 font-mono text-indigo-300 text-sm">
                         KPH = WPM × 5 × 60 = WPM × 300
                     </div>
@@ -306,22 +304,22 @@
                                 <tr class="hover:bg-slate-800/30 transition-colors">
                                     <td class="p-4 sm:p-5 font-mono text-indigo-300 font-bold whitespace-nowrap">30 WPM</td>
                                     <td class="p-4 sm:p-5 font-mono text-slate-300">9,000 KPH</td>
-                                    <td class="p-4 sm:p-5"><a href="government-typing-exam-gcc-tbc-guide.html" class="text-indigo-400 hover:text-indigo-300 underline font-medium">GCC-TBC 30 WPM Qualification</a></td>
+                                    <td class="p-4 sm:p-5">Illustrative pace</td>
                                 </tr>
                                 <tr class="hover:bg-slate-800/30 transition-colors">
                                     <td class="p-4 sm:p-5 font-mono text-indigo-300 font-bold whitespace-nowrap">40 WPM</td>
                                     <td class="p-4 sm:p-5 font-mono text-slate-300">12,000 KPH</td>
-                                    <td class="p-4 sm:p-5">Standard Data Entry &amp; Office Admin</td>
+                                    <td class="p-4 sm:p-5">Illustrative pace</td>
                                 </tr>
                                 <tr class="hover:bg-slate-800/30 transition-colors">
                                     <td class="p-4 sm:p-5 font-mono text-indigo-300 font-bold whitespace-nowrap">60 WPM</td>
                                     <td class="p-4 sm:p-5 font-mono text-slate-300">18,000 KPH</td>
-                                    <td class="p-4 sm:p-5">Advanced Remote Assistant &amp; Transcription</td>
+                                    <td class="p-4 sm:p-5">Illustrative pace</td>
                                 </tr>
                                 <tr class="hover:bg-slate-800/30 transition-colors">
                                     <td class="p-4 sm:p-5 font-mono text-indigo-300 font-bold whitespace-nowrap">80+ WPM</td>
                                     <td class="p-4 sm:p-5 font-mono text-emerald-400 font-bold">24,000+ KPH</td>
-                                    <td class="p-4 sm:p-5 text-emerald-300 font-semibold">Elite Typist / Power User</td>
+                                    <td class="p-4 sm:p-5 text-emerald-300 font-semibold">Illustrative pace</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -338,8 +336,8 @@
                     </h2>
                     <p>Testing authorities tweak the standard Net WPM formula in their own ways:</p>
                     <ul class="list-disc pl-6 space-y-3 text-slate-300">
-                        <li><strong class="text-white">Disabled Backspace Mode:</strong> Many court clerk exams block the <code class="px-2 py-0.5 rounded bg-slate-800 text-indigo-300 font-mono text-xs border border-slate-700">Backspace</code> key completely. Every typo remains in the final text, severely reducing Net WPM. Read more in our <a href="government-typing-test-guide.html" class="text-indigo-400 hover:text-indigo-300 underline font-medium">Government Typing Test Guide</a>.</li>
-                        <li><strong class="text-white">Fixed Deduction Penalty:</strong> Some certification tests deduct 5 full words (25 keystrokes) for every omitted or substituted word, making accuracy far more critical than raw speed.</li>
+                        <li>Editing rules vary by exam; consult the applicable notice and candidate instructions.</li>
+                        <li>Error deductions depend on the official scoring instructions.</li>
                         <li><strong class="text-white">Game-Based Scoring:</strong> Arcade typing platforms often award bonus points for speed streaks while penalizing missed words. See how games compare to traditional practice in our analysis of <a href="typing-games-vs-traditional-practice.html" class="text-indigo-400 hover:text-indigo-300 underline font-medium">Typing Games vs. Traditional Practice</a>.</li>
                     </ul>
 
@@ -349,7 +347,7 @@
                             <i class="fa-solid fa-triangle-exclamation"></i>
                             <span>Pro-Tip: How Backspacing Destroys Your Net WPM</span>
                         </h3>
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-3">Fixing a mistake with <code class="px-2 py-0.5 rounded bg-slate-800 text-indigo-300 font-mono text-xs border border-slate-700">Backspace</code> costs at least 3 extra keys: <strong class="text-white">1 to backspace + 1 to type the correct key + 1 to move forward</strong>. In a 1-minute test, 20 backspaces waste 60 keystrokes, which is 12 Full WPM gone.</p>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-3">Correcting one wrong character normally involves the incorrect entry, deletion and correct entry. TypeNest counts the two character attempts but does not count the deletion as an attempt. Correction removes the remaining error but the original incorrect attempt remains in accuracy. Time spent correcting can affect speed.</p>
                         <p class="text-slate-300 text-sm sm:text-base leading-relaxed">If backspacing is a habit, the <a href="typing-mistakes-guide.html" class="text-indigo-400 hover:text-indigo-300 underline font-medium">Typing Mistakes &amp; Common Errors Guide</a> shows how to break it.</p>
                     </div>
                 </section>
@@ -363,7 +361,7 @@
                     <p>Knowing the maths will not help if your hardware or posture works against you. Stiff key switches, bad posture or an awkward layout can all hurt your timing.</p>
                     <ul class="list-disc pl-6 space-y-3 text-slate-300">
                         <li><strong class="text-white">Layout Optimization:</strong> Modern layouts like Colemak increase home-row efficiency, lowering finger travel distance. Compare layouts in <a href="qwerty-vs-dvorak-vs-colemak-keyboard-layouts.html" class="text-indigo-400 hover:text-indigo-300 underline font-medium">Qwerty vs. Dvorak vs. Colemak</a>.</li>
-                        <li><strong class="text-white">Keyboard Hardware:</strong> Responsive mechanical switches reduce actuation pressure, leading to faster CPM (Characters Per Minute). Explore switch types in our <a href="mechanical-vs-membrane-keyboards.html" class="text-indigo-400 hover:text-indigo-300 underline font-medium">Mechanical vs. Membrane Keyboard Breakdown</a>.</li>
+                        <li>Keyboard hardware varies. Compare the same passage on comfortable equipment.</li>
                         <li><strong class="text-white">Posture Alignment:</strong> Maintain wrist health during timed tests by following our <a href="typing-ergonomics-guide.html" class="text-indigo-400 hover:text-indigo-300 underline font-medium">Typing Ergonomics Guide</a>.</li>
                     </ul>
                 </section>
@@ -388,7 +386,7 @@
 
                         <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800">
                             <h3 class="text-base sm:text-lg font-bold text-white mb-2">Q3. What is considered a good accuracy score?</h3>
-                            <p class="text-slate-300 text-sm leading-relaxed">A professional baseline is <strong class="text-white">95% accuracy</strong>. Top data entry and court typing roles ask for <strong class="text-white">98% to 100% net accuracy</strong>.</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">Choose an accuracy target for practice and check any employer or exam-specific standard.</p>
                         </div>
                     </div>
                 </section>
@@ -437,7 +435,7 @@
                 <!-- CALL TO ACTION SECTION -->
                 <section class="pt-6">
                     <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-4">Track Your Real Metrics on TypeNest</h2>
-                    <p class="text-slate-300">TypeNest calculates your Net WPM, Gross WPM, KPH and live accuracy percentage with standardized formulas. Start on <a href=index.html class="text-indigo-400 hover:text-indigo-300 underline font-medium">TypeNest Practice</a>.</p>
+                    <p class="text-slate-300">TypeNest displays gross WPM, net WPM, CPM and accuracy using the formulas above.</p>
                 </section>
 
                 <!-- Meta Footer -->
