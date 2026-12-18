@@ -63,6 +63,11 @@ h1 em{font-style:normal;display:block;background:linear-gradient(90deg,var(--cya
 .card:hover::before{opacity:.9}
 .inner{position:relative;border-radius:21px;overflow:hidden;background:linear-gradient(170deg,#0c1426,#050914);height:100%;display:flex;flex-direction:column}
 :root[data-theme=light] .inner{background:linear-gradient(170deg,#fff,#eef3fb)}
+/* Keep the neon game previews readable; use darker accents on light information panels. */
+:root[data-theme=light] .pv{background-color:#0f172a}
+:root[data-theme=light] :is(.kicker,.bh small,.foot a){color:#0369a1}
+:root[data-theme=light] .board{--cyan:#0369a1;--sky:#0369a1;--green:#047857;--gold:#854d0e;--pink:#be123c}
+:root[data-theme=light] .board td b{color:#334155}
 .inner::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 14%,transparent),transparent 60%);pointer-events:none}
 .pv{position:relative;height:200px;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(70% 90% at 50% 100%,color-mix(in srgb,var(--c) 22%,transparent),transparent),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/100% 26px}
 .badge{position:absolute;top:14px;right:14px;z-index:3;font:700 .72rem Orbitron;letter-spacing:.1em;color:var(--c);border:1px solid var(--c);border-radius:8px;padding:4px 9px;background:rgba(3,7,18,.6)}

@@ -64,70 +64,102 @@ document.addEventListener("DOMContentLoaded", function () {
       /* Light Mode Base Settings */
       html:not(.dark) body { background-color: #f8fafc !important; color: #0f172a !important; }
 
-      /* Blog & Guide Headings & High Contrast Text */
-      html:not(.dark) h1, 
-      html:not(.dark) h2, 
-      html:not(.dark) h3, 
-      html:not(.dark) h4,
-      html:not(.dark) .text-white { 
-        color: #0f172a !important; 
+      /* Neutral surfaces across semantic cards, controls and typing panels. */
+      html:not(.dark) :is(main, #loginModal, #customTextModal, #resultsModal) :is([class~="bg-[#0f172a]"], [class~="bg-[#111827]"], [class~="bg-[#111827]/50"], [class~="bg-[#111827]/60"], [class~="bg-[#111827]/90"], [class~="bg-[#111827]/70"], [class~="bg-[#111827]/80"], [class~="bg-[#1e293b]"], [class~="bg-slate-900"], [class~="bg-slate-900/30"], [class~="bg-slate-900/40"], [class~="bg-slate-900/70"], [class~="bg-slate-900/90"], [class~="bg-slate-900/50"], [class~="bg-slate-900/60"], [class~="bg-slate-900/80"], [class~="bg-slate-800"], [class~="bg-slate-800/40"], [class~="bg-slate-800/90"], [class~="bg-slate-800/50"], [class~="bg-slate-800/60"], [class~="bg-slate-800/80"]) {
+        background-color: #ffffff !important;
+        border-color: #e2e8f0 !important;
+        color: #0f172a;
       }
-      
-      /* Fix Grey Faded Text in Light Mode Cards */
-      html:not(.dark) .text-slate-200,
-      html:not(.dark) .text-slate-300 { 
-        color: #1e293b !important; 
-      }
-      html:not(.dark) .text-slate-400 { 
-        color: #334155 !important; 
-      }
-      html:not(.dark) .text-slate-500 { 
-        color: #475569 !important; 
-      }
-
-      /* Cards & Containers in Light Mode */
-      html:not(.dark) main div[class*="bg-[#0f172a]"], 
-      html:not(.dark) main div[class*="bg-[#111827]"],
-      html:not(.dark) main div[class*="bg-[#1e293b]"], 
-      html:not(.dark) main div[class*="bg-slate-900"], 
-      html:not(.dark) main div[class*="bg-slate-800"] { 
-        background-color: #ffffff !important; 
-        border-color: #e2e8f0 !important; 
-        color: #0f172a !important; 
-      }
-
-      /* Fix Bottom CTA Banner Text & Background in Light Mode */
-      html:not(.dark) div[class*="from-indigo-950"],
-      html:not(.dark) div[class*="to-slate-900"],
-      html:not(.dark) .bg-gradient-to-r,
-      html:not(.dark) .bg-gradient-to-b {
-        color: #0f172a !important;
-      }
-      html:not(.dark) div[class*="bg-gradient-to"] p {
-        color: #334155 !important;
-      }
-
-      /* Secondary Buttons in Light Mode */
-      html:not(.dark) a[class*="bg-slate-800"],
-      html:not(.dark) button[class*="bg-slate-800"] {
+      html:not(.dark) :is(main, #loginModal, #customTextModal, #resultsModal) :is([class~="bg-[#0b0f19]/70"], [class~="bg-[#0b0f19]"], [class~="bg-slate-950"], [class~="bg-slate-950/40"], [class~="bg-slate-950/50"], [class~="bg-slate-950/60"], [class~="bg-slate-950/70"]:not(:where(.fixed)), [class~="bg-slate-950/80"]:not(:where(.fixed))) {
         background-color: #f1f5f9 !important;
-        color: #0f172a !important;
-        border-color: #cbd5e1 !important;
+        border-color: #e2e8f0 !important;
+        color: #0f172a;
+      }
+      html:not(.dark) :is(main, #loginModal, #customTextModal, #resultsModal) :is(input, textarea, select, button, summary)[class~="border"] {
+        border-color: #64748b !important;
+      }
+      html:not(.dark) :is(main, #siteHeader, #loginModal, #customTextModal, #resultsModal) :is([class~="border-slate-800"], [class~="border-slate-800/60"], [class~="border-slate-800/80"], [class~="border-slate-700/60"]) {
+        border-color: #e2e8f0;
       }
 
-      /* Header & Footer Rules */
-      html:not(.dark) #siteHeader { background-color: #ffffff !important; border-color: #e2e8f0 !important; }
-      html:not(.dark) #siteHeader span, 
-      html:not(.dark) #siteHeader a, 
-      html:not(.dark) #siteHeader button { color: #0f172a !important; }
-      html:not(.dark) #siteHeader .bg-slate-800, 
-      html:not(.dark) #siteHeader .bg-slate-800\\/90, 
-      html:not(.dark) #siteHeader .bg-slate-800\\/60 { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; }
-      html:not(.dark) #mobileNavMenu, 
-      html:not(.dark) #userDropdownMenu { background-color: #ffffff !important; border-color: #e2e8f0 !important; }
-      html:not(.dark) #mobileNavMenu a, 
-      html:not(.dark) #userDropdownMenu a, 
-      html:not(.dark) #userDropdownMenu button { color: #334155 !important; }
+      /* Text utilities on light surfaces. Explicit colored fills are handled below. */
+      html:not(.dark) :is(.text-white, .text-slate-100) { color: #0f172a !important; }
+      html:not(.dark) :is(.text-slate-200, .text-slate-300, .text-slate-400) { color: #334155 !important; }
+      html:not(.dark) :is(.text-slate-500, .text-slate-600) { color: #475569 !important; }
+      html:not(.dark) :is(.text-indigo-200, .text-indigo-300, .text-indigo-400, .text-indigo-500) { color: #4338ca !important; }
+      html:not(.dark) :is(.text-emerald-300, .text-emerald-400, .text-green-400) { color: #047857 !important; }
+      html:not(.dark) :is(.text-rose-300, .text-rose-400, .text-red-400, .text-pink-400) { color: #be123c !important; }
+      html:not(.dark) :is(.text-amber-300, .text-amber-400, .text-amber-500, .text-yellow-400) { color: #854d0e !important; }
+      html:not(.dark) :is(.text-sky-300, .text-sky-400, .text-blue-400, .text-cyan-400) { color: #0369a1 !important; }
+      html:not(.dark) :is(.text-purple-300, .text-purple-400, .text-violet-400) { color: #6d28d9 !important; }
+      html:not(.dark) :is(.text-teal-300, .text-teal-400) { color: #0f766e !important; }
+      html:not(.dark) .text-transparent.bg-clip-text { color: #4338ca !important; }
+
+      /* Filled controls and badges keep their foreground contrast, including nested labels. */
+      html:not(.dark) :is(.bg-indigo-600, .bg-indigo-500, .bg-indigo-700, [class~="bg-indigo-600/80"], [class~="bg-indigo-500/90"]) {
+        background-color: #4f46e5 !important;
+        color: #ffffff !important;
+      }
+      html:not(.dark) :is(.bg-indigo-600, .bg-indigo-500, .bg-indigo-700, [class~="bg-indigo-600/80"], [class~="bg-indigo-500/90"]) :is(span, i, .text-white) { color: #ffffff !important; }
+      html:not(.dark) :is(button, a):is(.bg-indigo-600, .bg-indigo-700):hover:not(:disabled) { background-color: #4338ca !important; color: #ffffff !important; }
+      html:not(.dark) :is(.bg-purple-600, .bg-blue-600, .bg-emerald-600, .bg-rose-600).text-white { color: #ffffff !important; }
+      html:not(.dark) .bg-emerald-600.text-white { background-color: #047857 !important; }
+      html:not(.dark) [class~="bg-rose-500/90"] { background-color: #be123c !important; color: #ffffff !important; }
+      html:not(.dark) :is([class~="bg-indigo-950/20"], [class~="bg-indigo-950/30"]) { background-color: #eef2ff !important; }
+      html:not(.dark) :is([class~="bg-rose-950/20"], [class~="bg-rose-950/30"]) { background-color: #fff1f2 !important; }
+      html:not(.dark) [class~="bg-amber-950/20"] { background-color: #fffbeb !important; }
+      html:not(.dark) .prose a { color: #4338ca !important; }
+      html:not(.dark) .prose th { color: #0f172a !important; }
+      html:not(.dark) .bg-sky-600.text-white { background-color: #0369a1 !important; color: #ffffff !important; }
+      html:not(.dark) .bg-sky-600.text-white:hover { background-color: #075985 !important; }
+      html:not(.dark) [class~="bg-indigo-950"] { background-color: #eef2ff !important; color: #3730a3 !important; }
+      html:not(.dark) [class~="bg-indigo-950"]:hover { background-color: #e0e7ff !important; }
+      /* Light Theme Drills Banner Fix */
+      html:not(.dark) div[class~="from-indigo-950/40"][class~="via-purple-950/20"][class~="to-slate-900/60"] {
+        background-image: linear-gradient(135deg, #eef2ff, #f5f3ff, #f8fafc) !important;
+        background-color: #eef2ff !important;
+        border-color: #c7d2fe !important;
+      }
+
+      html:not(.dark) :is([class~="from-indigo-950"], [class~="to-slate-900"]) { background-image: linear-gradient(135deg, #eef2ff, #f1f5f9) !important; }
+      html:not(.dark) :is(button, a):is([class~="bg-slate-900"], [class~="bg-slate-800"], [class~="bg-slate-800/80"], [class~="bg-slate-800/60"]):hover { background-color: #e2e8f0 !important; }
+      html:not(.dark) :is(button, a)[class~="bg-transparent"]:hover { color: #4338ca !important; }
+      html:not(.dark) :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+        outline: 2px solid #4338ca !important;
+        outline-offset: 2px;
+      }
+      html:not(.dark) :is(button, input, select, textarea):disabled { opacity: .65; }
+      html:not(.dark) .key-cap[class~="bg-emerald-950/40"] { background-color: #d1fae5 !important; color: #047857 !important; }
+      html:not(.dark) :is(main, #loginModal, #customTextModal, #resultsModal) .key-cap.key-active { background-color: #4f46e5 !important; color: #ffffff !important; }
+      html:not(.dark) :is(main, #loginModal, #customTextModal) :is(input, textarea)::placeholder { color: #475569 !important; opacity: 1; }
+      html:not(.dark) #typingArea[class~="border"] { color: #334155 !important; border-color: #64748b !important; }
+      html:not(.dark) #typingArea .text-emerald-400 { color: #047857 !important; }
+      html:not(.dark) #typingArea .text-rose-400 { color: #be123c !important; }
+      html:not(.dark) #typingArea[class~="border"]:focus-within { border-color: #4338ca !important; }
+
+      /* Canvas game stages deliberately retain their dark playfield and readable HUD. */
+      html:not(.dark) body:has(> canvas#c), html:not(.dark) body:has(> #game > canvas#c) { background-color: #030712 !important; color: #e8eefc !important; }
+      html:not(.dark) body:has(> canvas#c) #hud .st small { color: #cbd5e1; }
+      html:not(.dark) body:has(> canvas#c):has(#hp) .md button { background-color: #be123c; color: #ffffff; }
+      html:not(.dark) .game-shell .game-title small { color: #0369a1; }
+
+      /* Shared navigation and account controls. */
+      html:not(.dark) #siteHeader { background-color: #ffffff !important; border-color: #e2e8f0 !important; color: #0f172a; }
+      html:not(.dark) #siteHeader :is(.bg-slate-800, [class~="bg-slate-800/90"], [class~="bg-slate-800/60"]) { background-color: #f1f5f9 !important; border-color: #64748b !important; }
+      html:not(.dark) #siteHeader nav:is([class~="bg-slate-800/60"]) { border-color: #e2e8f0 !important; }
+      html:not(.dark) #siteHeader nav a[class~="bg-slate-700/70"],
+      html:not(.dark) #mobileNavMenu a[class~="bg-indigo-600/20"] { background-color: #e0e7ff !important; color: #3730a3 !important; }
+      html:not(.dark) #siteHeader nav a[class~="bg-slate-700/70"].text-amber-400,
+      html:not(.dark) #mobileNavMenu a[class~="bg-amber-500/20"] { background-color: #fef3c7 !important; color: #854d0e !important; }
+      html:not(.dark) #siteHeader nav a:hover { color: #3730a3 !important; }
+      html:not(.dark) #siteHeader nav a[class~="hover:bg-slate-700/40"]:hover,
+      html:not(.dark) #mobileNavMenu a[class~="hover:bg-slate-800/60"]:hover,
+      html:not(.dark) #userDropdownMenu a:hover { background-color: #e2e8f0 !important; }
+      html:not(.dark) #siteHeader .bg-gradient-to-tr .text-white { color: #ffffff !important; }
+      html:not(.dark) #mobileNavMenu, html:not(.dark) #userDropdownMenu { background-color: #ffffff !important; border-color: #e2e8f0 !important; }
+      html:not(.dark) #siteHeader :is(#loginBtn, #mobileLoginBtn),
+      html:not(.dark) #siteHeader :is(#loginBtn, #mobileLoginBtn) :is(span, i) { color: #ffffff !important; }
+      html:not(.dark) #siteHeader :is(a, button):focus-visible, html:not(.dark) #loginModal :is(button, input):focus-visible { outline-color: #4338ca !important; }
 
       html:not(.dark) footer#siteFooter { background-color: #f8fafc !important; border-color: #e2e8f0 !important; color: #475569 !important; }
       html:not(.dark) footer#siteFooter div { background-color: transparent !important; box-shadow: none !important; border-color: #e2e8f0 !important; }
@@ -135,8 +167,41 @@ document.addEventListener("DOMContentLoaded", function () {
       html:not(.dark) footer#siteFooter strong { color: #0f172a !important; }
       html:not(.dark) footer#siteFooter a { color: #475569 !important; }
       html:not(.dark) footer#siteFooter a:hover { color: #4f46e5 !important; }
+      /* Light Theme Social Icons Fix */
+      html:not(.dark) footer#siteFooter a[title="Follow TypeNest on Facebook"] {
+        background-color: #eff6ff !important;
+        border-color: #93c5fd !important;
+        color: #1d4ed8 !important;
+      }
+
+      html:not(.dark) footer#siteFooter a[title="Follow TypeNest on Instagram"] {
+        background-color: #fdf2f8 !important;
+        border-color: #f9a8d4 !important;
+        color: #be185d !important;
+      }
+
+      html:not(.dark) footer#siteFooter a[title="Follow TypeNest on Facebook"]:hover {
+        background-color: #1d4ed8 !important;
+        border-color: #1d4ed8 !important;
+        color: #ffffff !important;
+      }
+
+      html:not(.dark) footer#siteFooter a[title="Follow TypeNest on Instagram"]:hover {
+        background-color: #be185d !important;
+        background-image: none !important;
+        border-color: #be185d !important;
+        color: #ffffff !important;
+      }
+
+      html:not(.dark) footer#siteFooter a[title^="Follow TypeNest on"] i {
+        color: inherit !important;
+      }
+
+      html:not(.dark) footer#siteFooter .text-indigo-400 { color: #4338ca !important; }
+      html:not(.dark) footer#siteFooter .text-emerald-400 { color: #047857 !important; }
+      html:not(.dark) footer#siteFooter .bg-gradient-to-tr .text-white { color: #ffffff !important; }
       html:not(.dark) footer#siteFooter p, 
-      html:not(.dark) footer#siteFooter span { color: #64748b !important; }
+      html:not(.dark) footer#siteFooter span { color: #475569 !important; }
     `;
     document.head.appendChild(styleEl);
   }
@@ -167,6 +232,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // 4.4 THEME TOGGLE HANDLER FUNCTION
   const applyTheme = (theme) => {
     const isDark = theme === "dark";
+    if (document.documentElement.hasAttribute("data-theme")) {
+      document.documentElement.dataset.theme = theme;
+    }
     if (isDark) {
       document.documentElement.classList.add("dark");
     } else {

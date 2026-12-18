@@ -55,3 +55,25 @@ h1{margin:0;font-size:clamp(1.4rem,4vw,2.2rem);background:linear-gradient(90deg,
 @media(max-width:1100px){.lesson-grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:800px){.lesson-grid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.textbox{font-size:1.2rem;line-height:2rem}}
 @media(max-width:560px){.lesson-grid{grid-template-columns:repeat(2,1fr)}.key{height:30px;font-size:.6rem}.key small{display:none}.hands{display:none}}
+
+/* Light theme colors for the curriculum matrix and its lesson surfaces. */
+:root:not(.dark)[data-theme=light]{--bg:#f8fafc;--cy:#0369a1;--in:#4338ca;--em:#047857;--gold:#854d0e;--pk:#be185d;--tx:#0f172a;--mut:#475569}
+:root:not(.dark)[data-theme=light] body{background:#f8fafc;color:var(--tx)}
+:root:not(.dark)[data-theme=light] :is(.glass,.tab,.card,.btn,.key){background:#fff;border-color:#cbd5e1;color:var(--tx)}
+:root:not(.dark)[data-theme=light] .tab.on{background:#e0e7ff;border-color:#4338ca;color:#3730a3}
+:root:not(.dark)[data-theme=light] .card.current{border-color:#0369a1}
+:root:not(.dark)[data-theme=light] .card.open{border-color:#4338ca}
+:root:not(.dark)[data-theme=light] .card.cleared{border-color:#047857}
+:root:not(.dark)[data-theme=light] .sub{color:#475569}
+:root:not(.dark)[data-theme=light] .badge{background:#f1f5f9}
+:root:not(.dark)[data-theme=light] .b-intro{--c:#0369a1}
+:root:not(.dark)[data-theme=light] .b-new{--c:#854d0e}
+:root:not(.dark)[data-theme=light] .b-review{--c:#6d28d9}
+:root:not(.dark)[data-theme=light] .b-timed{--c:#be185d}
+:root:not(.dark)[data-theme=light] .b-arcade{--c:#3f6212}
+:root:not(.dark)[data-theme=light] .b-boss{--c:#92400e}
+:root:not(.dark)[data-theme=light] .btn:hover{background:#e0e7ff;color:#3730a3;border-color:#4338ca}
+:root:not(.dark)[data-theme=light] #text span{color:#475569}
+:root:not(.dark)[data-theme=light] #text .ok{color:#047857}
+:root:not(.dark)[data-theme=light] #text .bad{color:#be123c}
+:root:not(.dark)[data-theme=light] #text .cur{color:#0f172a}
