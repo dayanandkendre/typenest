@@ -186,8 +186,30 @@ html:not(.dark):has(body.daily-vocabulary) { color-scheme:light; background:#f8f
 html:not(.dark) body.daily-vocabulary { background:#f8fafc; color:#0f172a; }
 html:not(.dark) body.daily-vocabulary :is(.panel,#result,#progress,.bilingual,.metrics div,.option,.typing-surface) { background:#fff; color:#0f172a; border-color:#cbd5e1; }
 html:not(.dark) body.daily-vocabulary .bilingual [lang=mr] { color:#854d0e; }
-html:not(.dark) body.daily-vocabulary .option.correct { background:#dcfce7; border-color:#15803d; }
-html:not(.dark) body.daily-vocabulary .option.incorrect { background:#ffe4e6; border-color:#be123c; }
+/* Light Theme Quiz Feedback Fix */
+html:not(.dark) body.daily-vocabulary :is(main,#result,#progress) .option:has(:checked):not(.correct):not(.incorrect) {
+  background-color: #eef2ff !important;
+  border-color: #4338ca !important;
+}
+
+html:not(.dark) body.daily-vocabulary :is(main,#result,#progress) .option.correct {
+  background-color: #dcfce7 !important;
+  border-color: #15803d !important;
+  color: #166534 !important;
+}
+
+html:not(.dark) body.daily-vocabulary :is(main,#result,#progress) .option input {
+  accent-color: #4338ca;
+}
+
+html:not(.dark) body.daily-vocabulary :is(main,#result,#progress) .option input:disabled {
+  opacity: 1;
+}
+html:not(.dark) body.daily-vocabulary :is(main,#result,#progress) .option.incorrect {
+  background-color: #ffe4e6 !important;
+  border-color: #be123c !important;
+  color: #9f1239 !important;
+}
 html:not(.dark) body.daily-vocabulary .feedback { color:#334155; }
 html:not(.dark) body.daily-vocabulary #typing-display .text-emerald-400 { color:#047857; }
 html:not(.dark) body.daily-vocabulary #typing-display .text-rose-400 { color:#be123c; background:#ffe4e6; }
