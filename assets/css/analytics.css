@@ -1,0 +1,70 @@
+
+#tn-cookie-banner {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    z-index: 10000;
+    box-sizing: border-box;
+    width: min(400px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    padding: 20px;
+    background: #111827;
+    color: #f8fafc;
+    border: 1px solid #64748b;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px #0004;
+    font: 14px/1.5 system-ui, sans-serif;
+}
+#tn-cookie-banner[hidden] {
+    display: none !important;
+}
+#tn-cookie-banner h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+#tn-cookie-banner p {
+    margin: 0 0 8px;
+}
+#tn-cookie-banner small {
+    display: block;
+    font-size: 12px;
+}
+#tn-cookie-banner .tn-cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+#tn-cookie-banner button {
+    flex: 1 1 130px;
+    min-height: 44px;
+    border: 1px solid #818cf8;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font-weight: 600;
+    padding: 8px;
+    cursor: pointer;
+}
+#tn-cookie-banner button:hover {
+    background: #818cf822;
+}
+#tn-cookie-banner button:focus-visible,
+#tn-cookie-banner a:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+}
+#tn-cookie-banner a {
+    color: #a5b4fc;
+    text-decoration: underline;
+}
+html:not(.dark) #tn-cookie-banner {
+    background: #fff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+html:not(.dark) #tn-cookie-banner a {
+    color: #4338ca;
+}
